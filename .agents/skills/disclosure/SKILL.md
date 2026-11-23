@@ -75,7 +75,8 @@ disclosure/
 ├── package.json
 ├── pnpm-workspace.yaml
 ├── tsconfig.base.json
-└── biome.json
+├── .oxlintrc.json                # Oxlint rules
+└── .oxfmtrc.json                 # Oxfmt options
 ```
 
 Typical `src/` (per package):

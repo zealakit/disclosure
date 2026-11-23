@@ -88,6 +88,7 @@ function AccordionRoot(props: AccordionProps) {
       }
       return singleValue === itemValue;
     },
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- array identity changes every render; the contents drive invalidation
     [type, multipleValue, singleValue],
   );
 
@@ -122,6 +123,7 @@ function AccordionRoot(props: AccordionProps) {
     [
       disabled,
       type,
+      // oxlint-disable-next-line react-hooks/exhaustive-deps -- array identity changes every render; the contents drive invalidation
       multipleValue,
       singleValue,
       collapsible,

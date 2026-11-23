@@ -43,8 +43,11 @@ pnpm install
 pnpm build           # build all four packages (tsc; svelte-package for Svelte)
 pnpm test            # Node test runner + happy-dom; builds each package first
 pnpm typecheck       # source + tests type check
-pnpm lint            # Biome
-pnpm check           # build + typecheck + test + lint + animation parity
+pnpm lint            # oxlint
+pnpm lint:fix        # oxlint --fix
+pnpm format          # oxfmt (write)
+pnpm format:check    # oxfmt --check (CI)
+pnpm check           # build + typecheck + test + lint + format check + animation parity
 pnpm check:animation # shared animation.ts files match each other and ../overlay
 pnpm clean           # remove build output and local tarballs
 pnpm pack:packages   # pack the four tarballs into artifacts/ (no publish)
@@ -67,6 +70,15 @@ pnpm monitor         # local dependency UI at http://127.0.0.1:4177
 
 Keep EN / VI / CN READMEs in sync when changing API or usage; structure and link rules are in
 the [readme-system skill](skills/readme-system/SKILL.md).
+
+## Tooling
+
+- **Lint** with Oxlint (`pnpm lint`, `pnpm lint:fix`); **format** with Oxfmt (`pnpm format`,
+  `pnpm format:check`). Do not add a second linter or formatter.
+- **Suppressions need a reason:** use `// oxlint-disable-next-line <rule> -- <reason>` on the
+  line before the finding. Unused suppressions fail lint (`reportUnusedDisableDirectives: error`).
+- Oxfmt formats JS/TS/JSON/CSS. Markdown, YAML, HTML, Svelte and Vue files stay unformatted.
+  `format:check` runs in CI and in `pnpm check`.
 
 ## Hard boundaries
 

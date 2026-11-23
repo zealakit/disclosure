@@ -9,7 +9,8 @@ alwaysApply: true
 - Headless only: no colors, icons, or layout opinions in packages.
 - Prefer `data-slot` / `data-state` hooks for styling; put chrome on the content wrapper, not the animated viewport.
 - When changing public API or usage, update `README.md`, `README_VI.md`, and `README_CN.md` together.
-- Use Biome for lint (`pnpm lint` / `pnpm lint:fix`).
+- Use Oxlint for lint (`pnpm lint` / `pnpm lint:fix`) and Oxfmt for format (`pnpm format` / `pnpm format:check`).
+- Suppressions must include a reason: `// oxlint-disable-next-line <rule> -- <reason>`.
 - SSR safety: no `window` / `document` at module init or during render.
 - TypeScript only: `type` aliases, `import type`, strict mode, ESM with explicit `.js` relative specifiers. Files are `kebab-case`.
 - No `.vue` SFCs in `packages/vue/src`, and no bundler (`tsc` / `svelte-package`, ESM only).

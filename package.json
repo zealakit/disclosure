@@ -39,11 +39,11 @@
     "dev:nextjs": "pnpm --filter @zealakit/disclosure-nextjs-example run dev",
     "test": "pnpm --filter @zealakit/disclosure-vanilla run test && pnpm --filter @zealakit/disclosure-react run test && pnpm --filter @zealakit/disclosure-vue run test && pnpm --filter @zealakit/disclosure-svelte run test",
     "typecheck": "pnpm -r --filter './packages/*' run typecheck",
-    "lint": "biome check .",
-    "lint:fix": "biome check --write .",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
     "check:animation": "node scripts/check-animation-parity.mjs",
-    "format": "biome format --write .",
-    "check": "pnpm build && pnpm typecheck && pnpm test && pnpm lint && pnpm check:animation",
+    "format": "oxfmt",
+    "check": "pnpm build && pnpm typecheck && pnpm test && pnpm lint && pnpm format:check && pnpm check:animation",
     "clean": "pnpm -r exec rm -rf dist .next && rm -rf artifacts",
     "npm:publish:check": "node --strip-types scripts/npm-publish.ts check",
     "npm:publish:react": "node --strip-types scripts/npm-publish.ts react",
@@ -54,11 +54,13 @@
     "monitor": "node --strip-types monitor/server.ts",
     "readme:check": "node scripts/check-readmes.mjs",
     "pack:packages": "node scripts/pack-packages.mjs",
-    "release:check": "pnpm check && pnpm pack:packages"
+    "release:check": "pnpm check && pnpm pack:packages",
+    "format:check": "oxfmt --check"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.8",
     "@types/node": "^24.19.0",
+    "oxfmt": "0.79.0",
+    "oxlint": "1.94.0",
     "typescript": "^6.0.3"
   }
 }

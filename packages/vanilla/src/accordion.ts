@@ -120,6 +120,7 @@ export function initAccordion(root: HTMLElement): AccordionInstance {
       multipleValue = exists
         ? multipleValue.filter((entry) => entry !== value)
         : [...multipleValue, value];
+      // oxlint-disable-next-line no-use-before-define -- const arrow is defined below but only invoked after setup completes
       applyAll();
       return;
     }
@@ -130,6 +131,7 @@ export function initAccordion(root: HTMLElement): AccordionInstance {
       return;
     }
     singleValue = next;
+    // oxlint-disable-next-line no-use-before-define -- const arrow is defined below but only invoked after setup completes
     applyAll();
   };
 
