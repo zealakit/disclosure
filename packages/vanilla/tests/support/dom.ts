@@ -18,6 +18,10 @@ function fail(what: string): never {
   throw new Error(`Unable to find ${what}`);
 }
 
+export function must<T>(value: T | null | undefined, what: string): T {
+  return value ?? fail(what);
+}
+
 export function getByRole(
   role: "button",
   options: { name: string },

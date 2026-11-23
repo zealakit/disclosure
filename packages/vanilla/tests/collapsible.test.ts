@@ -9,6 +9,7 @@ import {
   assertText,
   click,
   fireTransitionEnd,
+  must,
   waitFor,
 } from "./support/dom.ts";
 
@@ -32,7 +33,7 @@ describe("@zealakit/disclosure-vanilla Collapsible", () => {
     `);
     createDisclosure();
 
-    const trigger = document.querySelector("button")!;
+    const trigger = must(document.querySelector("button"), "trigger button");
     assertAttr(trigger, "aria-expanded", "false");
     assert.ok(!document.body.textContent.includes("Panel"));
   });
@@ -59,7 +60,7 @@ describe("@zealakit/disclosure-vanilla Collapsible", () => {
     `);
     createDisclosure();
 
-    const trigger = document.querySelector("button")!;
+    const trigger = must(document.querySelector("button"), "trigger button");
     click(trigger);
     assertAttr(trigger, "aria-expanded", "true");
     assert.ok(document.body.textContent.includes("Panel"));
@@ -78,7 +79,7 @@ describe("@zealakit/disclosure-vanilla Collapsible", () => {
     `);
     createDisclosure();
 
-    const trigger = document.querySelector("button")!;
+    const trigger = must(document.querySelector("button"), "trigger button");
     assertDisabled(trigger);
     click(trigger);
     assertAttr(trigger, "aria-expanded", "false");
@@ -94,14 +95,15 @@ describe("@zealakit/disclosure-vanilla Collapsible", () => {
     `);
     createDisclosure();
 
-    const content = document.querySelector(
-      '[data-slot="collapsible-content"]',
-    )!;
+    const content = must(
+      document.querySelector('[data-slot="collapsible-content"]'),
+      "force-mounted content",
+    );
     assertConnected(content);
     assertAttr(content, "hidden");
     assertAttr(content, "data-state", "closed");
 
-    click(document.querySelector("button")!);
+    click(must(document.querySelector("button"), "trigger button"));
     await waitFor(() => {
       assertNoAttr(content, "hidden");
       assertAttr(content, "data-state", "open");
@@ -117,7 +119,7 @@ describe("@zealakit/disclosure-vanilla Collapsible", () => {
     `);
     createDisclosure();
 
-    const trigger = document.querySelector("button")!;
+    const trigger = must(document.querySelector("button"), "trigger button");
     assert.equal(trigger.getAttribute("aria-controls"), "panel-1");
     assertText(document.getElementById("panel-1"), "Panel");
   });
@@ -138,17 +140,23 @@ describe("@zealakit/disclosure-vanilla Collapsible", () => {
     createDisclosure();
 
     click(
-      Array.from(document.querySelectorAll("button")).find(
-        (button) => button.textContent === "Outer",
-      )!,
+      must(
+        Array.from(document.querySelectorAll("button")).find(
+          (button) => button.textContent === "Outer",
+        ),
+        'button "Outer"',
+      ),
     );
     assert.ok(document.body.textContent.includes("Outer panel"));
     assert.ok(!document.body.textContent.includes("Inner panel"));
 
     click(
-      Array.from(document.querySelectorAll("button")).find(
-        (button) => button.textContent === "Inner",
-      )!,
+      must(
+        Array.from(document.querySelectorAll("button")).find(
+          (button) => button.textContent === "Inner",
+        ),
+        'button "Inner"',
+      ),
     );
     assert.ok(document.body.textContent.includes("Inner panel"));
   });
@@ -167,9 +175,12 @@ describe("@zealakit/disclosure-vanilla Collapsible", () => {
     createDisclosure();
 
     click(
-      Array.from(document.querySelectorAll("button")).find(
-        (button) => button.textContent === "One",
-      )!,
+      must(
+        Array.from(document.querySelectorAll("button")).find(
+          (button) => button.textContent === "One",
+        ),
+        'button "One"',
+      ),
     );
     assert.ok(document.body.textContent.includes("First"));
     assert.ok(!document.body.textContent.includes("Second"));
@@ -184,7 +195,7 @@ describe("@zealakit/disclosure-vanilla Collapsible", () => {
     `);
     createDisclosure();
 
-    const trigger = document.querySelector("button")!;
+    const trigger = must(document.querySelector("button"), "trigger button");
     click(trigger);
     await waitFor(() => {
       assert.ok(document.body.textContent.includes("Panel"));
@@ -213,14 +224,17 @@ describe("@zealakit/disclosure-vanilla Collapsible", () => {
       </div>
     `);
     const controller = createDisclosure();
-    const trigger = document.querySelector("button")!;
+    const trigger = must(document.querySelector("button"), "trigger button");
 
     controller.destroy();
     assertNoAttr(trigger, "aria-expanded");
     click(trigger);
     assertNoAttr(trigger, "aria-expanded");
 
-    const content = document.querySelector("[data-disclosure-content]")!;
+    const content = must(
+      document.querySelector("[data-disclosure-content]"),
+      "disclosure content",
+    );
     assertAttr(content, "hidden");
 
     createDisclosure();
@@ -239,7 +253,7 @@ describe("@zealakit/disclosure-vanilla Collapsible", () => {
     createDisclosure();
     createDisclosure();
 
-    const trigger = document.querySelector("button")!;
+    const trigger = must(document.querySelector("button"), "trigger button");
     click(trigger);
     assertAttr(trigger, "aria-expanded", "true");
     click(trigger);
@@ -250,7 +264,7 @@ describe("@zealakit/disclosure-vanilla Collapsible", () => {
     mount(`<div id="host"></div>`);
     const controller = createDisclosure(document.getElementById("host"));
 
-    document.getElementById("host")!.innerHTML = `
+    must(document.getElementById("host"), "#host").innerHTML = `
       <div data-disclosure data-animation="false">
         <button type="button" data-disclosure-trigger>Dynamic</button>
         <div data-disclosure-content>Inserted</div>
@@ -258,7 +272,7 @@ describe("@zealakit/disclosure-vanilla Collapsible", () => {
     `;
     controller.refresh();
 
-    click(document.querySelector("button")!);
+    click(must(document.querySelector("button"), "trigger button"));
     assert.ok(document.body.textContent.includes("Inserted"));
   });
 

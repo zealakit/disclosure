@@ -4,7 +4,7 @@ import { type Component, flushSync, mount, tick, unmount } from "svelte";
 const mounted: Array<() => void> = [];
 
 export function render(
-  component: Component<any>,
+  component: Component<Record<string, unknown>>,
   options: { props?: Record<string, unknown> } = {},
 ) {
   const target = document.createElement("div");
