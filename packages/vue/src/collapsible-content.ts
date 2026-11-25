@@ -1,5 +1,5 @@
 import { computed, defineComponent, h, inject, onMounted, toRef } from "vue";
-import { getAnimationStyle } from "./animation.js";
+import { getAnimationStyle } from "@zealakit/disclosure-core";
 import { CollapsibleContextKey } from "./collapsible-context.js";
 import { ensureCollapsibleStyles } from "./styles.js";
 import { usePresence } from "./use-presence.js";

@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from "react";
-import type { AnimationSetting } from "./animation.js";
+import type { AnimationSetting } from "@zealakit/disclosure-core";
 
 export type {
   AnimationConfig,
@@ -7,7 +7,7 @@ export type {
   AnimationSetting,
   AnimationTimingFunction,
   ResolvedAnimationConfig,
-} from "./animation.js";
+} from "@zealakit/disclosure-core";
 
 type AccordionSharedProps = {
   /**

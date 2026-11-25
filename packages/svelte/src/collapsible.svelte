@@ -3,7 +3,7 @@ import { untrack } from "svelte";
 import {
   normalizeAnimationConfig,
   type AnimationSetting,
-} from "./animation.js";
+} from "@zealakit/disclosure-core";
 import { setCollapsibleContext } from "./collapsible-context.js";
 
 type Props = {

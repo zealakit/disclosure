@@ -3,7 +3,7 @@ import {
   type AnimationConfig,
   type ResolvedAnimationConfig,
   getAnimationStyle,
-} from "./animation.js";
+} from "@zealakit/disclosure-core";
 import { prefersReducedMotion } from "./styles.js";
 
 /**

@@ -47,10 +47,11 @@ function rewrite(dir, vendorPath) {
     if (!source.includes("@zealakit/disclosure-core")) {
       continue;
     }
+    // Keep the `.js` extension: the emitted code is ESM and Node resolves the
+    // relative specifier literally.
     const replacement = relative(dirname(full), join(vendorPath, "index.js"))
       .split(sep)
-      .join("/")
-      .replace(/\.js$/, "");
+      .join("/");
     const next = source.replace(
       SPECIFIER_RE,
       JSON.stringify(

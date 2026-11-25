@@ -3,7 +3,7 @@ import { untrack } from "svelte";
 import {
   normalizeAnimationConfig,
   type AnimationSetting,
-} from "./animation.js";
+} from "@zealakit/disclosure-core";
 import { setAccordionContext } from "./accordion-context.js";
 
 type Props = {

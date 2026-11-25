@@ -23,7 +23,10 @@ import type {
   AccordionSingleProps,
   AccordionTriggerProps,
 } from "./accordion-types.js";
-import { getAnimationStyle, normalizeAnimationConfig } from "./animation.js";
+import {
+  getAnimationStyle,
+  normalizeAnimationConfig,
+} from "@zealakit/disclosure-core";
 import { ensureCollapsibleStyles } from "./styles.js";
 import { usePresence } from "./use-presence.js";
 

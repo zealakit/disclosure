@@ -9,12 +9,12 @@ export type {
   AnimationSetting,
   AnimationTimingFunction,
   ResolvedAnimationConfig,
-} from "./animation.js";
+} from "@zealakit/disclosure-core";
 export {
   DEFAULT_ANIMATION_DELAY,
   DEFAULT_ANIMATION_DURATION,
   DEFAULT_ANIMATION_EASING,
   getAnimationStyle,
   normalizeAnimationConfig,
-} from "./animation.js";
+} from "@zealakit/disclosure-core";
 export { ensureCollapsibleStyles, prefersReducedMotion } from "./styles.js";

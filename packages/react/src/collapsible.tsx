@@ -6,7 +6,10 @@ import {
   type CSSProperties,
   type MouseEvent,
 } from "react";
-import { getAnimationStyle, normalizeAnimationConfig } from "./animation.js";
+import {
+  getAnimationStyle,
+  normalizeAnimationConfig,
+} from "@zealakit/disclosure-core";
 import {
   CollapsibleContext,
   useCollapsibleContext,

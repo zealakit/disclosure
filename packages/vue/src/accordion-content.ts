@@ -3,7 +3,7 @@ import {
   AccordionContextKey,
   AccordionItemContextKey,
 } from "./accordion-context.js";
-import { getAnimationStyle } from "./animation.js";
+import { getAnimationStyle } from "@zealakit/disclosure-core";
 import { ensureCollapsibleStyles } from "./styles.js";
 import { usePresence } from "./use-presence.js";
 

@@ -6,4 +6,4 @@
  * `scripts/vendor-core.mjs`), so a packed adapter is self-contained and no
  * published package lists this one as a dependency.
  */
-export {};
+export * from "./animation.js";

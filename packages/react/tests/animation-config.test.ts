@@ -17,7 +17,8 @@ import {
   DEFAULT_ANIMATION_EASING,
 } from "../dist/index.js";
 import { assertMatchObject } from "./support/dom.ts";
-import { normalizeAnimationConfig } from "../dist/animation.js";
+// The animation config lives in the private core; the built adapter vendors it.
+import { normalizeAnimationConfig } from "../dist/vendor/core/animation.js";
 afterEach(() => {
   cleanup();
 });

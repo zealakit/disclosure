@@ -14,7 +14,7 @@ import {
 import {
   type AnimationSetting,
   normalizeAnimationConfig,
-} from "./animation.js";
+} from "@zealakit/disclosure-core";
 import {
   CollapsibleContextKey,
   type CollapsibleContextValue,

@@ -1,4 +1,4 @@
-import { normalizeAnimationConfig } from "./animation.js";
+import { normalizeAnimationConfig } from "@zealakit/disclosure-core";
 import {
   applyAnimationStyle,
   createPresence,

@@ -1,7 +1,7 @@
 import {
   getAnimationStyle,
   type ResolvedAnimationConfig,
-} from "./animation.js";
+} from "@zealakit/disclosure-core";
 
 /** Serializes the animation CSS variables into an inline `style` string. */
 export function getAnimationStyleText(config: ResolvedAnimationConfig): string {

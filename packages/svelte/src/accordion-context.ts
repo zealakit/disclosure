@@ -1,5 +1,5 @@
 import { getContext, setContext } from "svelte";
-import type { ResolvedAnimationConfig } from "./animation.js";
+import type { ResolvedAnimationConfig } from "@zealakit/disclosure-core";
 
 export type AccordionContextValue = {
   get type(): "single" | "multiple";

@@ -7,7 +7,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const packages = ["react", "vue", "svelte", "vanilla"];
+const adapters = ["react", "vue", "svelte", "vanilla"];
 const overlayPath = resolve(
   root,
   "../overlay/packages/core/src/types/animation.ts",
@@ -30,22 +30,25 @@ const fail = (message) => {
 
 const read = (path) => readFileSync(path, "utf8");
 
-// 1. Intra-repo parity
-const normalizeImports = (source) =>
-  source.replace(/(from\s+"\.[^"]*?)\.js"/g, '$1"');
-const sources = packages.map((name) => {
-  const path = join(root, "packages", name, "src", "animation.ts");
-  return { name, text: normalizeImports(read(path)) };
-});
-for (const source of sources.slice(1)) {
-  if (source.text !== sources[0].text) {
+// 1. Intra-repo parity: the animation contract lives in the private core only.
+//    An adapter keeping its own copy is the regression this guards against.
+const corePath = join(root, "packages", "core", "src", "animation.ts");
+if (!existsSync(corePath)) {
+  fail(
+    "packages/core/src/animation.ts is missing: the shared animation contract lives there",
+  );
+}
+for (const name of adapters) {
+  const copy = join(root, "packages", name, "src", "animation.ts");
+  if (existsSync(copy)) {
     fail(
-      `packages/${source.name}/src/animation.ts differs from packages/${sources[0].name}/src/animation.ts`,
+      `packages/${name}/src/animation.ts exists again; import it from @zealakit/disclosure-core`,
     );
   }
 }
+const coreSource = existsSync(corePath) ? read(corePath) : "";
 if (!failed) {
-  console.log("✓ packages/*/src/animation.ts are identical");
+  console.log("✓ the animation contract lives in packages/core only");
 }
 
 // 2. Cross-repo parity
@@ -125,7 +128,7 @@ if (!existsSync(overlayPath)) {
   console.log("overlay not found, skipping cross-repo check");
 } else {
   const overlay = read(overlayPath);
-  const disclosure = sharedBlock(sources[0].text);
+  const disclosure = sharedBlock(coreSource);
   const before = failed;
   for (const name of SHARED_TYPES) {
     const a = extractDeclaration(overlay, name);
@@ -144,13 +147,13 @@ if (!existsSync(overlayPath)) {
     "DEFAULT_ANIMATION_EASING",
   ]) {
     const re = new RegExp(`export const ${constant}\\b`);
-    if (!re.test(overlay) || !re.test(sources[0].text)) {
+    if (!re.test(overlay) || !re.test(coreSource)) {
       fail(`${constant}: missing in one of the repos`);
     }
   }
   if (
     !/export function normalizeAnimationConfig\(\s*setting: AnimationSetting \| undefined,?\s*\): ResolvedAnimationConfig/.test(
-      sources[0].text,
+      coreSource,
     )
   ) {
     fail("normalizeAnimationConfig signature changed");

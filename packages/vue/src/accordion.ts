@@ -16,7 +16,7 @@ import {
 import {
   type AnimationSetting,
   normalizeAnimationConfig,
-} from "./animation.js";
+} from "@zealakit/disclosure-core";
 
 export const Accordion = defineComponent({
   name: "Accordion",
