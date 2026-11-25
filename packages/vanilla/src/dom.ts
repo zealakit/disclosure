@@ -74,13 +74,18 @@ export function parseNumberAttribute(
  * - `data-animation-duration`, `data-animation-delay`, `data-animation-easing`
  */
 export function readAnimationSetting(root: Element): AnimationConfig {
+  const enabled = root.hasAttribute("data-animation")
+    ? parseBooleanAttribute(root, "data-animation", true)
+    : undefined;
+  const duration = parseNumberAttribute(root, "data-animation-duration");
+  const delay = parseNumberAttribute(root, "data-animation-delay");
+  const easing = root.getAttribute("data-animation-easing") || undefined;
+  // An absent attribute leaves its key out, so the default applies.
   return {
-    enabled: root.hasAttribute("data-animation")
-      ? parseBooleanAttribute(root, "data-animation", true)
-      : undefined,
-    duration: parseNumberAttribute(root, "data-animation-duration"),
-    delay: parseNumberAttribute(root, "data-animation-delay"),
-    easing: root.getAttribute("data-animation-easing") || undefined,
+    ...(enabled === undefined ? {} : { enabled }),
+    ...(duration === undefined ? {} : { duration }),
+    ...(delay === undefined ? {} : { delay }),
+    ...(easing === undefined ? {} : { easing }),
   };
 }
 
