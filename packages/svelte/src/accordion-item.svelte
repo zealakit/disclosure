@@ -21,7 +21,7 @@ let {
 }: Props = $props();
 
 const accordion = getAccordionContext();
-const instanceId = crypto.randomUUID();
+const instanceId = $props.id();
 
 const open = $derived(accordion.isItemOpen(value));
 const disabled = $derived(Boolean(accordion.disabled || disabledProp));

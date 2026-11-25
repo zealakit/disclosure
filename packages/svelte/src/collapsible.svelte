@@ -29,7 +29,7 @@ let {
 }: Props = $props();
 
 let uncontrolledOpen = $state(untrack(() => defaultOpen));
-const instanceId = crypto.randomUUID();
+const instanceId = $props.id();
 
 const resolvedAnimation = $derived(normalizeAnimationConfig(animation));
 

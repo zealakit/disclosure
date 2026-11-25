@@ -22,7 +22,7 @@ Behavior and accessibility only — no colors, icons, or layout. Height animatio
 | --- | --- | --- |
 | `@zealakit/disclosure-react` | React 18+ | [packages/react/README.md](https://github.com/zealakit/disclosure/blob/main/packages/react/README.md) |
 | `@zealakit/disclosure-vue` | Vue 3.5+ | [packages/vue/README.md](https://github.com/zealakit/disclosure/blob/main/packages/vue/README.md) |
-| `@zealakit/disclosure-svelte` | Svelte 5 | [packages/svelte/README.md](https://github.com/zealakit/disclosure/blob/main/packages/svelte/README.md) |
+| `@zealakit/disclosure-svelte` | Svelte 5.20+ | [packages/svelte/README.md](https://github.com/zealakit/disclosure/blob/main/packages/svelte/README.md) |
 | `@zealakit/disclosure-vanilla` | Vanilla JS / static HTML | [packages/vanilla/README.md](https://github.com/zealakit/disclosure/blob/main/packages/vanilla/README.md) |
 
 Each package is independently installable. There is no shared runtime package.

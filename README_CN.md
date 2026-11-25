@@ -22,7 +22,7 @@
 | --- | --- | --- |
 | `@zealakit/disclosure-react` | React 18+ | [packages/react/README_CN.md](https://github.com/zealakit/disclosure/blob/main/packages/react/README_CN.md) |
 | `@zealakit/disclosure-vue` | Vue 3.5+ | [packages/vue/README_CN.md](https://github.com/zealakit/disclosure/blob/main/packages/vue/README_CN.md) |
-| `@zealakit/disclosure-svelte` | Svelte 5 | [packages/svelte/README_CN.md](https://github.com/zealakit/disclosure/blob/main/packages/svelte/README_CN.md) |
+| `@zealakit/disclosure-svelte` | Svelte 5.20+ | [packages/svelte/README_CN.md](https://github.com/zealakit/disclosure/blob/main/packages/svelte/README_CN.md) |
 | `@zealakit/disclosure-vanilla` | Vanilla JS / 静态 HTML | [packages/vanilla/README_CN.md](https://github.com/zealakit/disclosure/blob/main/packages/vanilla/README_CN.md) |
 
 每个 package 可独立安装。没有共享 runtime package。

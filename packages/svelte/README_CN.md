@@ -4,7 +4,7 @@
 
 ![Disclosure cover](https://github.com/zealakit/disclosure/blob/main/assets/images/disclosure-cover.jpg?raw=true)
 
-适用于 Svelte 5 的无样式（headless）Collapsible 和 Accordion。内置高度动画，默认启用。视觉样式完全由你掌控。
+适用于 Svelte 5.20 及以上版本的无样式（headless）Collapsible 和 Accordion。内置高度动画，默认启用。视觉样式完全由你掌控。
 
 通过 `CollapsibleContent` / `AccordionContent` 上的 `class`（或 `[data-collapsible-content-wrapper]`）来设置内边距、边框和背景。这些样式会作用在被裁剪的内容面板上，从而让收起动画平滑收拢。
 

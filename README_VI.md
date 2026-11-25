@@ -22,7 +22,7 @@ Chỉ cung cấp hành vi và accessibility — không màu, icon hay layout. An
 | --- | --- | --- |
 | `@zealakit/disclosure-react` | React 18+ | [packages/react/README_VI.md](https://github.com/zealakit/disclosure/blob/main/packages/react/README_VI.md) |
 | `@zealakit/disclosure-vue` | Vue 3.5+ | [packages/vue/README_VI.md](https://github.com/zealakit/disclosure/blob/main/packages/vue/README_VI.md) |
-| `@zealakit/disclosure-svelte` | Svelte 5 | [packages/svelte/README_VI.md](https://github.com/zealakit/disclosure/blob/main/packages/svelte/README_VI.md) |
+| `@zealakit/disclosure-svelte` | Svelte 5.20+ | [packages/svelte/README_VI.md](https://github.com/zealakit/disclosure/blob/main/packages/svelte/README_VI.md) |
 | `@zealakit/disclosure-vanilla` | Vanilla JS / HTML tĩnh | [packages/vanilla/README_VI.md](https://github.com/zealakit/disclosure/blob/main/packages/vanilla/README_VI.md) |
 
 Mỗi package cài độc lập. Không có shared runtime package.

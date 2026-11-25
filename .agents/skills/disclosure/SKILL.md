@@ -46,7 +46,7 @@ READMEs (EN/VI/CN) -> product documentation
 | --- | --- | --- |
 | `packages/react/` | `@zealakit/disclosure-react` | No `"use client"` in the package — apps add it. Peers: React `^18.0.0 \|\| ^19.0.0` |
 | `packages/vue/` | `@zealakit/disclosure-vue` | Vue `^3.5.0` |
-| `packages/svelte/` | `@zealakit/disclosure-svelte` | Svelte `^5.0.0` |
+| `packages/svelte/` | `@zealakit/disclosure-svelte` | Svelte `^5.20.0` |
 | `packages/vanilla/` | `@zealakit/disclosure-vanilla` | Declarative `data-*` + `createDisclosure()`; ESM only; no framework peers |
 
 Do **not** add a shared runtime package. Mirror behavior across packages when it is shared (animation config, `forceMount`, presence lifecycle, a11y). Vanilla uses HTML attributes instead of framework props — keep the contract aligned, not the implementation.
@@ -135,7 +135,7 @@ pnpm check
 
 ## Release
 
-- All four packages share one version. Peer ranges: React `^18.0.0 || ^19.0.0`, Vue `^3.5.0`, Svelte `^5.0.0`.
+- All four packages share one version. Peer ranges: React `^18.0.0 || ^19.0.0`, Vue `^3.5.0`, Svelte `^5.20.0`.
 - Preflight: `pnpm install --frozen-lockfile`, `pnpm clean`, `pnpm check`, `pnpm readme:check`, build every example, then `pnpm pack:packages` (tarballs in `artifacts/`, no publish).
 - Inspect each tarball: only `dist/**`, `README*.md`, `LICENSE`, and `package.json`; `main`/`module`/`types`/`exports` point into `dist`.
 - Publishing is manual and needs explicit authorization: `pnpm npm:publish:check`, then `pnpm npm:publish:<pkg>` or `npm:publish:all`. No CI publishing. Tag `vX.Y.Z` only after preflight.

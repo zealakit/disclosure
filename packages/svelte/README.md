@@ -4,7 +4,7 @@
 
 ![Disclosure cover](https://github.com/zealakit/disclosure/blob/main/assets/images/disclosure-cover.jpg?raw=true)
 
-Headless Collapsible and Accordion for Svelte 5. Built-in height animation is enabled by default. You own visual styling.
+Headless Collapsible and Accordion for Svelte 5.20 or newer. Built-in height animation is enabled by default. You own visual styling.
 
 Apply padding, borders, and backgrounds via `class` on `CollapsibleContent` / `AccordionContent` (or `[data-collapsible-content-wrapper]`). Those styles land on the clipped content panel so exit animations collapse cleanly.
 

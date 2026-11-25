@@ -21,7 +21,7 @@ Use Svelte 5 runes (`$state`, `$bindable`) and `bind:` — do not apply React or
 npm i @zealakit/disclosure-svelte
 ```
 
-Peer dependency: `svelte` (^5.0.0).
+Peer dependency: `svelte` (^5.20.0).
 
 ## Import
 
