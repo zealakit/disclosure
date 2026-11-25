@@ -1,3 +1,4 @@
+import { createId as engineCreateId } from "@zealakit/ui-engine";
 import {
   type AnimationConfig,
   type ResolvedAnimationConfig,
@@ -5,11 +6,35 @@ import {
 } from "./animation.js";
 import { prefersReducedMotion } from "./styles.js";
 
-let idCounter = 0;
-
+/**
+ * Id source for the vanilla adapter.
+ *
+ * Plan 07-1 (X11): the engine owns the one page-wide counter, so generated ids
+ * are `zealakit-<prefix>-<n>` and two adapters never collide. Framework
+ * adapters keep their own `useId()` for SSR.
+ */
 export function nextId(prefix: string): string {
-  idCounter += 1;
-  return `${prefix}-${idCounter}`;
+  return engineCreateId(prefix);
+}
+
+/** Move inline declarations from one element to another without an HTML sink. */
+function copyInlineStyle(from: HTMLElement, to: HTMLElement): void {
+  const declarations = from.style;
+  if (declarations.length === 0) {
+    return;
+  }
+  for (let index = 0; index < declarations.length; index += 1) {
+    const name = declarations.item(index);
+    if (name === "") {
+      continue;
+    }
+    to.style.setProperty(
+      name,
+      declarations.getPropertyValue(name),
+      declarations.getPropertyPriority(name),
+    );
+  }
+  from.removeAttribute("style");
 }
 
 export function parseBooleanAttribute(
@@ -120,10 +145,10 @@ export function ensureContentWrapper(content: HTMLElement): HTMLElement {
     wrapper.className = content.className;
     content.removeAttribute("class");
   }
-  if (content.getAttribute("style")) {
-    wrapper.setAttribute("style", content.getAttribute("style") ?? "");
-    content.removeAttribute("style");
-  }
+  // Copy the consumer's inline style property by property through CSSOM: writing
+  // a whole inline style attribute is a Trusted-Types/CSP sink (NS3), and the
+  // engine's source rules ban that form outright.
+  copyInlineStyle(content, wrapper);
 
   while (content.firstChild) {
     wrapper.appendChild(content.firstChild);
