@@ -250,3 +250,45 @@ describe("@zealakit/disclosure-svelte", () => {
     assertConnected(getByText("Panel"));
   });
 });
+
+test("[APG-disclosure-1] the trigger reports aria-expanded for the real open state", async () => {
+  render(BasicFixture);
+  const trigger = getByRole("button", { name: "Toggle" });
+  assertAttr(trigger, "aria-expanded", "false");
+  assert.equal(queryByText("Panel"), null);
+
+  await click(trigger);
+  assertConnected(getByText("Panel"));
+  assertAttr(trigger, "aria-expanded", "true");
+
+  await click(trigger);
+  assert.equal(queryByText("Panel"), null);
+  assertAttr(trigger, "aria-expanded", "false");
+});
+
+test("[APG-disclosure-2] aria-controls names the panel of each instance", async () => {
+  render(MultipleFixture);
+  const one = getByRole("button", { name: "One" });
+  const two = getByRole("button", { name: "Two" });
+  const oneId = one.getAttribute("aria-controls");
+  const twoId = two.getAttribute("aria-controls");
+  assert.ok(oneId && twoId, "both triggers must declare aria-controls");
+  assert.notEqual(oneId, twoId, "each instance must own a distinct panel id");
+
+  await click(one);
+  assertText(document.getElementById(oneId), "First");
+  await click(two);
+  assertText(document.getElementById(twoId), "Second");
+});
+
+test("[APG-disclosure-3] collapsed force-mounted content is hidden", async () => {
+  render(ForceMountFixture);
+  const content = getByText("Panel").closest(
+    '[data-slot="collapsible-content"]',
+  );
+  assertConnected(content);
+  assertAttr(content, "hidden");
+
+  await click(getByRole("button", { name: "Toggle" }));
+  assertNoAttr(content, "hidden");
+});

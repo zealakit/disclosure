@@ -19,6 +19,7 @@ import {
   assertNoAttr,
   assertDisabled,
   assertConnected,
+  assertText,
   assertCalledWith,
 } from "./support/dom.ts";
 
@@ -251,4 +252,71 @@ describe("@zealakit/disclosure-vue", () => {
     await fireTransitionEnd(viewport, "grid-template-rows");
     assertConnected(getByText("Panel"));
   });
+});
+
+test("[APG-disclosure-1] the trigger reports aria-expanded for the real open state", async () => {
+  render({
+    components: { Collapsible, CollapsibleTrigger, CollapsibleContent },
+    template: `
+      <Collapsible :animation="false">
+        <CollapsibleTrigger>Toggle</CollapsibleTrigger>
+        <CollapsibleContent>Panel</CollapsibleContent>
+      </Collapsible>
+    `,
+  });
+  const trigger = getByRole("button", { name: "Toggle" });
+  assertAttr(trigger, "aria-expanded", "false");
+  assert.equal(queryByText("Panel"), null);
+
+  await click(trigger);
+  assertConnected(getByText("Panel"));
+  assertAttr(trigger, "aria-expanded", "true");
+
+  await click(trigger);
+  assert.equal(queryByText("Panel"), null);
+  assertAttr(trigger, "aria-expanded", "false");
+});
+
+test("[APG-disclosure-2] aria-controls names the panel of each instance", async () => {
+  render({
+    components: { Collapsible, CollapsibleTrigger, CollapsibleContent },
+    template: `
+      <Collapsible default-open :animation="false">
+        <CollapsibleTrigger>One</CollapsibleTrigger>
+        <CollapsibleContent>First</CollapsibleContent>
+      </Collapsible>
+      <Collapsible default-open :animation="false">
+        <CollapsibleTrigger>Two</CollapsibleTrigger>
+        <CollapsibleContent>Second</CollapsibleContent>
+      </Collapsible>
+    `,
+  });
+  const one = getByRole("button", { name: "One" });
+  const two = getByRole("button", { name: "Two" });
+  const oneId = one.getAttribute("aria-controls");
+  const twoId = two.getAttribute("aria-controls");
+  assert.ok(oneId && twoId, "both triggers must declare aria-controls");
+  assert.notEqual(oneId, twoId, "each instance must own a distinct panel id");
+  assertText(document.getElementById(oneId), "First");
+  assertText(document.getElementById(twoId), "Second");
+});
+
+test("[APG-disclosure-3] collapsed force-mounted content is hidden", async () => {
+  render({
+    components: { Collapsible, CollapsibleTrigger, CollapsibleContent },
+    template: `
+      <Collapsible :animation="false">
+        <CollapsibleTrigger>Toggle</CollapsibleTrigger>
+        <CollapsibleContent force-mount>Panel</CollapsibleContent>
+      </Collapsible>
+    `,
+  });
+  const content = getByText("Panel").closest(
+    '[data-slot="collapsible-content"]',
+  );
+  assertConnected(content);
+  assertAttr(content, "hidden");
+
+  await click(getByRole("button", { name: "Toggle" }));
+  assertNoAttr(content, "hidden");
 });

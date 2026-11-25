@@ -294,3 +294,72 @@ describe("@zealakit/disclosure-vanilla Collapsible", () => {
     assert.ok(css.includes("minmax(0, 1fr)"));
   });
 });
+
+test("[APG-disclosure-1] the trigger reports aria-expanded for the real open state", () => {
+  mount(`
+    <div data-disclosure data-animation="false">
+      <button type="button" data-disclosure-trigger>Toggle</button>
+      <div data-disclosure-content>Panel</div>
+    </div>
+  `);
+  createDisclosure();
+
+  const trigger = must(document.querySelector("button"), "trigger button");
+  assertAttr(trigger, "aria-expanded", "false");
+  assert.ok(!document.body.textContent.includes("Panel"));
+
+  click(trigger);
+  assertAttr(trigger, "aria-expanded", "true");
+  assertText(
+    document.getElementById(trigger.getAttribute("aria-controls") ?? ""),
+    "Panel",
+  );
+
+  click(trigger);
+  assertAttr(trigger, "aria-expanded", "false");
+  assert.ok(!document.body.textContent.includes("Panel"));
+});
+
+test("[APG-disclosure-2] aria-controls names the panel of each instance", () => {
+  mount(`
+    <div data-disclosure data-default-open data-animation="false">
+      <button type="button" data-disclosure-trigger>One</button>
+      <div data-disclosure-content>First</div>
+    </div>
+    <div data-disclosure data-default-open data-animation="false">
+      <button type="button" data-disclosure-trigger>Two</button>
+      <div data-disclosure-content>Second</div>
+    </div>
+  `);
+  createDisclosure();
+
+  const triggers = Array.from(document.querySelectorAll("button"));
+  const [one, two] = triggers;
+  assert.ok(one && two, "two triggers");
+  const oneId = one.getAttribute("aria-controls");
+  const twoId = two.getAttribute("aria-controls");
+  assert.ok(oneId && twoId, "both triggers must declare aria-controls");
+  assert.notEqual(oneId, twoId, "each instance must own a distinct panel id");
+  assertText(document.getElementById(oneId), "First");
+  assertText(document.getElementById(twoId), "Second");
+});
+
+test("[APG-disclosure-3] collapsed force-mounted content is hidden", () => {
+  mount(`
+    <div data-disclosure data-animation="false">
+      <button type="button" data-disclosure-trigger>Toggle</button>
+      <div data-disclosure-content data-force-mount>Panel</div>
+    </div>
+  `);
+  createDisclosure();
+
+  const content = must(
+    document.querySelector('[data-slot="collapsible-content"]'),
+    "force-mounted content",
+  );
+  assertConnected(content);
+  assertAttr(content, "hidden");
+
+  click(must(document.querySelector("button"), "trigger button"));
+  assertNoAttr(content, "hidden");
+});

@@ -345,3 +345,71 @@ describe("@zealakit/disclosure-react", () => {
     assertAttr(viewport, "data-state", "open");
   });
 });
+
+test("[APG-disclosure-1] the trigger reports aria-expanded for the real open state", () => {
+  render(
+    h(
+      Collapsible,
+      { animation: false },
+      h(CollapsibleTrigger, null, "Toggle"),
+      h(CollapsibleContent, null, "Panel"),
+    ),
+  );
+  const trigger = screen.getByRole("button", { name: "Toggle" });
+  assertAttr(trigger, "aria-expanded", "false");
+  assert.equal(screen.queryByText("Panel"), null);
+
+  fireEvent.click(trigger);
+  assertConnected(screen.getByText("Panel"));
+  assertAttr(trigger, "aria-expanded", "true");
+
+  fireEvent.click(trigger);
+  assert.equal(screen.queryByText("Panel"), null);
+  assertAttr(trigger, "aria-expanded", "false");
+});
+
+test("[APG-disclosure-2] aria-controls names the panel of each instance", () => {
+  render(
+    h(
+      Fragment,
+      null,
+      h(
+        Collapsible,
+        { defaultOpen: true, animation: false },
+        h(CollapsibleTrigger, null, "One"),
+        h(CollapsibleContent, null, "First"),
+      ),
+      h(
+        Collapsible,
+        { defaultOpen: true, animation: false },
+        h(CollapsibleTrigger, null, "Two"),
+        h(CollapsibleContent, null, "Second"),
+      ),
+    ),
+  );
+  const one = screen.getByRole("button", { name: "One" });
+  const two = screen.getByRole("button", { name: "Two" });
+  const oneId = one.getAttribute("aria-controls");
+  const twoId = two.getAttribute("aria-controls");
+  assert.ok(oneId && twoId, "both triggers must declare aria-controls");
+  assert.notEqual(oneId, twoId, "each instance must own a distinct panel id");
+  assertText(document.getElementById(oneId), "First");
+  assertText(document.getElementById(twoId), "Second");
+});
+
+test("[APG-disclosure-3] collapsed force-mounted content is hidden", () => {
+  render(
+    h(
+      Collapsible,
+      { animation: false },
+      h(CollapsibleTrigger, null, "Toggle"),
+      h(CollapsibleContent, { forceMount: true }, "Panel"),
+    ),
+  );
+  const content = document.querySelector('[data-slot="collapsible-content"]');
+  assertConnected(content);
+  assertAttr(content, "hidden");
+
+  fireEvent.click(screen.getByRole("button", { name: "Toggle" }));
+  assertNoAttr(content, "hidden");
+});

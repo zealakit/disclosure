@@ -31,6 +31,30 @@
       "keys": "—",
       "status": "covered",
       "owner": "07-1"
+    },
+    {
+      "component": "disclosure",
+      "behaviour": "The trigger's aria-expanded tracks the panel through a real open/close toggle",
+      "keys": "—",
+      "status": "covered",
+      "owner": "07-1",
+      "test": "packages/react/tests/collapsible.test.ts :: [APG-disclosure-1]; packages/vue/tests/collapsible.test.ts :: [APG-disclosure-1]; packages/svelte/tests/collapsible.test.ts :: [APG-disclosure-1]; packages/vanilla/tests/collapsible.test.ts :: [APG-disclosure-1]"
+    },
+    {
+      "component": "disclosure",
+      "behaviour": "aria-controls names the instance's own content id; two instances never share one",
+      "keys": "—",
+      "status": "covered",
+      "owner": "07-1",
+      "test": "packages/react/tests/collapsible.test.ts :: [APG-disclosure-2]; packages/vue/tests/collapsible.test.ts :: [APG-disclosure-2]; packages/svelte/tests/collapsible.test.ts :: [APG-disclosure-2]; packages/vanilla/tests/collapsible.test.ts :: [APG-disclosure-2]"
+    },
+    {
+      "component": "disclosure",
+      "behaviour": "Collapsed force-mounted content is hidden from the accessibility tree",
+      "keys": "—",
+      "status": "covered",
+      "owner": "07-1",
+      "test": "packages/react/tests/collapsible.test.ts :: [APG-disclosure-3]; packages/vue/tests/collapsible.test.ts :: [APG-disclosure-3]; packages/svelte/tests/collapsible.test.ts :: [APG-disclosure-3]; packages/vanilla/tests/collapsible.test.ts :: [APG-disclosure-3]"
     }
   ]
 }
