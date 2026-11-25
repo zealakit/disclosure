@@ -256,3 +256,93 @@ test("[NQ14] arrow keys in a nested accordion stay within its own headers", () =
   fireEvent.keyDown(header("Outer one"), { key: "ArrowDown" });
   assertFocused(header("Outer two"));
 });
+
+/**
+ * Characterization for the rules plan 07-1 Step 2 moves into `disclosure-core`.
+ * Written against the current React adapter and asserted identically in vanilla,
+ * Vue and Svelte.
+ */
+function ThreeFixture({ type = "single" }: { type?: "single" | "multiple" }) {
+  const item = (value: string, name: string, disabled = false) =>
+    h(
+      AccordionItem,
+      { value, disabled },
+      h(AccordionTrigger, null, name),
+      h(AccordionContent, null, `${name} content`),
+    );
+  return h(
+    Accordion,
+    { type, animation: false } as never,
+    item("a", "Alpha"),
+    item("b", "Beta", true),
+    item("c", "Gamma"),
+  );
+}
+
+describe("[DS-KEY] accordion keyboard rules moved into core", () => {
+  test("[DS-KEY-1] arrow keys wrap around the enabled headers", () => {
+    render(h(ThreeFixture, null));
+    const alpha = screen.getByRole("button", { name: "Alpha" });
+    const gamma = screen.getByRole("button", { name: "Gamma" });
+
+    alpha.focus();
+    fireEvent.keyDown(alpha, { key: "ArrowUp" });
+    assertFocused(gamma);
+
+    fireEvent.keyDown(gamma, { key: "ArrowDown" });
+    assertFocused(alpha);
+  });
+
+  test("[DS-KEY-2] arrow keys skip a disabled header", () => {
+    render(h(ThreeFixture, null));
+    const alpha = screen.getByRole("button", { name: "Alpha" });
+    const gamma = screen.getByRole("button", { name: "Gamma" });
+
+    alpha.focus();
+    fireEvent.keyDown(alpha, { key: "ArrowDown" });
+    assertFocused(gamma);
+  });
+
+  test("[DS-KEY-3] Home and End reach the first and last enabled header", () => {
+    render(h(ThreeFixture, null));
+    const alpha = screen.getByRole("button", { name: "Alpha" });
+    const gamma = screen.getByRole("button", { name: "Gamma" });
+
+    gamma.focus();
+    fireEvent.keyDown(gamma, { key: "Home" });
+    assertFocused(alpha);
+
+    fireEvent.keyDown(alpha, { key: "End" });
+    assertFocused(gamma);
+  });
+});
+
+test("[DS-VAL-1] multiple mode appends then removes, keeping the order", () => {
+  const changes: (string | string[] | null)[] = [];
+  render(
+    h(
+      Accordion,
+      {
+        type: "multiple",
+        animation: false,
+        onValueChange: (next: string[]) => changes.push(next),
+      } as never,
+      h(
+        AccordionItem,
+        { value: "a" },
+        h(AccordionTrigger, null, "Alpha"),
+        h(AccordionContent, null, "Alpha content"),
+      ),
+      h(
+        AccordionItem,
+        { value: "b" },
+        h(AccordionTrigger, null, "Beta"),
+        h(AccordionContent, null, "Beta content"),
+      ),
+    ),
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Beta" }));
+  fireEvent.click(screen.getByRole("button", { name: "Alpha" }));
+  fireEvent.click(screen.getByRole("button", { name: "Beta" }));
+  assert.deepEqual(changes, [["b"], ["b", "a"], ["a"]]);
+});

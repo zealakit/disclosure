@@ -199,3 +199,90 @@ describe("@zealakit/disclosure-vanilla Accordion", () => {
     assert.ok(!document.body.textContent.includes("General content"));
   });
 });
+
+/**
+ * Characterization for the rules plan 07-1 Step 2 moves into `disclosure-core`.
+ * Same assertions as the React, Vue and Svelte suites.
+ */
+const threeFixture = `
+  <div data-accordion data-accordion-type="single" data-animation="false">
+    <section data-accordion-item data-value="a">
+      <h3><button type="button" data-accordion-trigger>Alpha</button></h3>
+      <div data-accordion-content>Alpha content</div>
+    </section>
+    <section data-accordion-item data-value="b" data-disabled>
+      <h3><button type="button" data-accordion-trigger>Beta</button></h3>
+      <div data-accordion-content>Beta content</div>
+    </section>
+    <section data-accordion-item data-value="c">
+      <h3><button type="button" data-accordion-trigger>Gamma</button></h3>
+      <div data-accordion-content>Gamma content</div>
+    </section>
+  </div>
+`;
+
+describe("[DS-KEY] accordion keyboard rules moved into core", () => {
+  test("[DS-KEY-1] arrow keys wrap around the enabled headers", () => {
+    mount(threeFixture);
+    createDisclosure();
+    const alpha = button("Alpha");
+    const gamma = button("Gamma");
+
+    alpha.focus();
+    keydown(alpha, "ArrowUp");
+    assertFocused(gamma);
+
+    keydown(gamma, "ArrowDown");
+    assertFocused(alpha);
+  });
+
+  test("[DS-KEY-2] arrow keys skip a disabled header", () => {
+    mount(threeFixture);
+    createDisclosure();
+    const alpha = button("Alpha");
+    const gamma = button("Gamma");
+
+    alpha.focus();
+    keydown(alpha, "ArrowDown");
+    assertFocused(gamma);
+
+    keydown(gamma, "ArrowUp");
+    assertFocused(alpha);
+  });
+
+  test("[DS-KEY-3] Home and End reach the first and last enabled header", () => {
+    mount(threeFixture);
+    createDisclosure();
+    const alpha = button("Alpha");
+    const gamma = button("Gamma");
+
+    gamma.focus();
+    keydown(gamma, "Home");
+    assertFocused(alpha);
+
+    keydown(alpha, "End");
+    assertFocused(gamma);
+  });
+});
+
+test("[DS-VAL-1] multiple mode appends then removes, keeping the order", () => {
+  mount(`
+    <div data-accordion data-accordion-type="multiple" data-animation="false">
+      <section data-accordion-item data-value="a">
+        <h3><button type="button" data-accordion-trigger>Alpha</button></h3>
+        <div data-accordion-content>Alpha content</div>
+      </section>
+      <section data-accordion-item data-value="b">
+        <h3><button type="button" data-accordion-trigger>Beta</button></h3>
+        <div data-accordion-content>Beta content</div>
+      </section>
+    </div>
+  `);
+  createDisclosure();
+  click(button("Beta"));
+  click(button("Alpha"));
+  click(button("Beta"));
+
+  assertAttr(button("Alpha"), "aria-expanded", "true");
+  assertAttr(button("Beta"), "aria-expanded", "false");
+});

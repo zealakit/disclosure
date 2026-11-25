@@ -6,6 +6,7 @@ import AccordionDisabledItemFixture from "./fixtures/accordion-disabled-item.sve
 import AccordionMultipleFixture from "./fixtures/accordion-multiple.svelte";
 import AccordionNestedFixture from "./fixtures/accordion-nested.svelte";
 import AccordionSingleFixture from "./fixtures/accordion-single.svelte";
+import AccordionThreeFixture from "./fixtures/accordion-three.svelte";
 import {
   render,
   cleanup,
@@ -156,4 +157,64 @@ describe("@zealakit/disclosure-svelte Accordion", () => {
       assert.equal(queryByText("General content"), null);
     });
   });
+});
+
+/**
+ * Characterization for the rules plan 07-1 Step 2 moves into `disclosure-core`.
+ * Same assertions as the React, vanilla and Vue suites.
+ */
+describe("[DS-KEY] accordion keyboard rules moved into core", () => {
+  test("[DS-KEY-1] arrow keys wrap around the enabled headers", async () => {
+    render(AccordionThreeFixture);
+    const alpha = getByRole("button", { name: "Alpha" });
+    const gamma = getByRole("button", { name: "Gamma" });
+
+    alpha.focus();
+    await keydown(alpha, "ArrowUp");
+    assertFocused(gamma);
+
+    await keydown(gamma, "ArrowDown");
+    assertFocused(alpha);
+  });
+
+  test("[DS-KEY-2] arrow keys skip a disabled header", async () => {
+    render(AccordionThreeFixture);
+    const alpha = getByRole("button", { name: "Alpha" });
+    const gamma = getByRole("button", { name: "Gamma" });
+
+    alpha.focus();
+    await keydown(alpha, "ArrowDown");
+    assertFocused(gamma);
+  });
+
+  test("[DS-KEY-3] Home and End reach the first and last enabled header", async () => {
+    render(AccordionThreeFixture);
+    const alpha = getByRole("button", { name: "Alpha" });
+    const gamma = getByRole("button", { name: "Gamma" });
+
+    gamma.focus();
+    await keydown(gamma, "Home");
+    assertFocused(alpha);
+
+    await keydown(alpha, "End");
+    assertFocused(gamma);
+  });
+});
+
+test("[DS-VAL-1] multiple mode appends then removes, keeping the order", async () => {
+  render(AccordionMultipleFixture);
+  const general = getByRole("button", { name: "General" });
+  const advanced = getByRole("button", { name: "Advanced" });
+
+  await click(advanced);
+  assertAttr(advanced, "aria-expanded", "true");
+  assertAttr(general, "aria-expanded", "false");
+
+  await click(general);
+  assertAttr(advanced, "aria-expanded", "true");
+  assertAttr(general, "aria-expanded", "true");
+
+  await click(advanced);
+  assertAttr(advanced, "aria-expanded", "false");
+  assertAttr(general, "aria-expanded", "true");
 });

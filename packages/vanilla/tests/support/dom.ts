@@ -117,7 +117,20 @@ export function assertNoAttr(element: Element | null, name: string): void {
 }
 
 export function assertFocused(element: Element | null): void {
-  assert.equal(document.activeElement, element);
+  // Compare by identity with a message: `assert.equal` on two Elements makes
+  // node print both in the diff, which takes ~60 s and hides the failure.
+  assert.ok(
+    document.activeElement === element,
+    `expected ${describe(element)} to have focus, focus is on ${describe(document.activeElement)}`,
+  );
+}
+
+function describe(element: Element | null): string {
+  if (element === null) {
+    return "nothing";
+  }
+  const name = element.textContent?.trim().slice(0, 24) ?? "";
+  return `<${element.tagName.toLowerCase()}>${name === "" ? "" : ` "${name}"`}`;
 }
 
 export function assertDisabled(element: Element | null): void {
