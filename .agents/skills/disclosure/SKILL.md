@@ -11,7 +11,7 @@ description: >-
 
 Read `.agents/AGENTS.md` first. Keep this file compact; add separate skills only for other source trees.
 
-This repo ships **framework-specific** headless primitives. Keep APIs and behavior aligned across packages without introducing a shared runtime.
+This repo ships **framework-specific** headless primitives. Framework-free rules live once in the private `packages/core` and are vendored into each adapter at build time; keep APIs and behavior aligned across adapters.
 
 ## What it is
 
@@ -49,7 +49,7 @@ READMEs (EN/VI/CN) -> product documentation
 | `packages/svelte/` | `@zealakit/disclosure-svelte` | Svelte `^5.20.0` |
 | `packages/vanilla/` | `@zealakit/disclosure-vanilla` | Declarative `data-*` + `createDisclosure()`; ESM only; no framework peers |
 
-Do **not** add a shared runtime package. Mirror behavior across packages when it is shared (animation config, `forceMount`, presence lifecycle, a11y). Vanilla uses HTML attributes instead of framework props — keep the contract aligned, not the implementation.
+Put genuinely shared, framework-free rules in `packages/core` (animation config, the accordion value model, the keyboard rules, the injected styles) and keep framework plumbing per adapter. Presence lifecycle and ids stay per adapter (07-2 and X11). Vanilla uses HTML attributes instead of framework props — keep the contract aligned, not the implementation.
 
 ## Tree
 
