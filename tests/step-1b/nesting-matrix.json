@@ -1,0 +1,17 @@
+{
+  "note": "NQ14 nesting rows. Each row names the composition and the Escape/focus rule it must hold.",
+  "rows": [
+    {
+      "composition": "Accordion > Collapsible",
+      "rule": "Nested headers keep their own arrow-key scope",
+      "status": "todo",
+      "owner": "07-2"
+    },
+    {
+      "composition": "Dialog > Accordion",
+      "rule": "Escape closes the dialog, not the panel",
+      "status": "todo",
+      "owner": "07-2"
+    }
+  ]
+}

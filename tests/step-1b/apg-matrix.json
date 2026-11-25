@@ -1,0 +1,33 @@
+{
+  "note": "APG rows (00-foundation-3 \u00a74). status: covered | todo; owner is the plan that fills a todo row.",
+  "rows": [
+    {
+      "component": "accordion",
+      "behaviour": "Up/Down move between headers, Home/End to the ends",
+      "keys": "ArrowUp",
+      "status": "todo",
+      "owner": "07-1"
+    },
+    {
+      "component": "accordion",
+      "behaviour": "Enter/Space toggle the focused header",
+      "keys": "Enter",
+      "status": "todo",
+      "owner": "07-1"
+    },
+    {
+      "component": "accordion",
+      "behaviour": "Single mode closes the other panel (X8)",
+      "keys": "Enter",
+      "status": "todo",
+      "owner": "07-1"
+    },
+    {
+      "component": "collapsible",
+      "behaviour": "The trigger controls the panel with aria-expanded",
+      "keys": "\u2014",
+      "status": "covered",
+      "owner": "07-1"
+    }
+  ]
+}
