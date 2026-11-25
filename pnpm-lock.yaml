@@ -292,6 +292,12 @@ importers:
         specifier: ^3.1.1
         version: 3.3.14(typescript@5.9.3)
 
+  packages/core:
+    devDependencies:
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
+
   packages/react:
     devDependencies:
       '@testing-library/react':
