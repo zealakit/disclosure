@@ -11,6 +11,17 @@ export type PresenceState = { mounted: boolean; present: boolean };
 
 export type PresenceStep = { state: PresenceState; frame: boolean };
 
+// Same object when nothing changed, so a framework can skip the update.
+function settle(
+  current: PresenceState,
+  mounted: boolean,
+  present: boolean,
+): PresenceState {
+  return current.mounted === mounted && current.present === present
+    ? current
+    : { mounted, present };
+}
+
 /** `animated && !prefers-reduced-motion`. */
 export function resolveAnimated(
   animated: boolean,
@@ -38,22 +49,25 @@ export function nextPresenceState(
 ): PresenceStep {
   if (open) {
     return {
-      state: { mounted: true, present: current.present || !options.animated },
+      state: settle(current, true, current.present || !options.animated),
       frame: options.animated && !current.present,
     };
   }
   return {
-    state: {
-      mounted: options.forceMount || (options.animated && current.mounted),
-      present: false,
-    },
+    // Never sets `mounted`: adapters OR `forceMount` in themselves, so removing
+    // it from a closed panel must not leave a mount no transition can end.
+    state: settle(
+      current,
+      current.mounted && (options.animated || options.forceMount),
+      false,
+    ),
     frame: false,
   };
 }
 
 /** State applied when the scheduled enter frame runs. */
-export function enterFrameState(_current: PresenceState): PresenceState {
-  return { mounted: true, present: true };
+export function enterFrameState(current: PresenceState): PresenceState {
+  return settle(current, true, true);
 }
 
 /** Only the element's own `grid-template-rows` transition ends the exit. */
@@ -84,7 +98,7 @@ export function exitPresenceState(
   if (!canFinishExit(options.open, options.forceMount)) {
     return current;
   }
-  return { mounted: false, present: false };
+  return settle(current, false, false);
 }
 
 /** State when the `forceMount` value changes. */
@@ -93,10 +107,10 @@ export function forceMountPresenceState(
   options: { open: boolean; animated: boolean; forceMount: boolean },
 ): PresenceState {
   if (options.forceMount) {
-    return { ...current, mounted: true };
+    return settle(current, true, current.present);
   }
   if (!options.open && !options.animated) {
-    return { ...current, mounted: false };
+    return settle(current, false, current.present);
   }
   return current;
 }

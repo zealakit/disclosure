@@ -99,6 +99,14 @@ describe("[DS-PRES-RULES] presence rules in disclosure-core", () => {
       { state: { mounted: true, present: false }, frame: false },
       "forceMount keeps it mounted",
     );
+    assert.deepEqual(
+      nextPresenceState({ mounted: false, present: false }, false, {
+        animated: true,
+        forceMount: true,
+      }).state,
+      { mounted: false, present: false },
+      "forceMount alone is the adapter's override, not stored state",
+    );
   });
 
   test("[DS-PRES-RULES-4] only the element's own grid-template-rows transition ends the exit", () => {
@@ -181,6 +189,27 @@ describe("[DS-PRES-RULES] presence rules in disclosure-core", () => {
       ),
       { mounted: true, present: false },
       "an animated exit is not cut short when forceMount is removed",
+    );
+  });
+
+  test("[DS-PRES-RULES-8] an unchanged state is returned as the same object", () => {
+    const open = { mounted: true, present: true };
+    const closed = { mounted: false, present: false };
+    const options = { animated: true, forceMount: false };
+    assert.equal(nextPresenceState(open, true, options).state, open);
+    assert.equal(nextPresenceState(closed, false, options).state, closed);
+    assert.equal(enterFrameState(open), open);
+    assert.equal(
+      exitPresenceState(closed, { open: false, forceMount: false }),
+      closed,
+    );
+    assert.equal(
+      forceMountPresenceState(open, {
+        open: true,
+        animated: true,
+        forceMount: true,
+      }),
+      open,
     );
   });
 

@@ -8,6 +8,7 @@ import AnimationOptionFixture from "./fixtures/animation-option.svelte";
 import BasicFixture from "./fixtures/basic.svelte";
 import DefaultOpenFixture from "./fixtures/default-open.svelte";
 import ForceMountFixture from "./fixtures/force-mount.svelte";
+import ForceMountToggleFixture from "./fixtures/force-mount-toggle.svelte";
 import {
   render,
   cleanup,
@@ -250,5 +251,19 @@ describe("[DS-PRES] presence in the Svelte adapter", () => {
     assertNoAttr(element, "hidden");
     assertNoAttr(element, "data-animated");
     assert.ok(element?.textContent?.includes("Panel"));
+  });
+
+  test("[DS-PRES-9] removing forceMount from a closed animated panel unmounts it", async () => {
+    render(ForceMountToggleFixture);
+    assert.ok(content() === null, "starts unmounted");
+
+    await click(getByRole("button", { name: "Force" }));
+    assertConnected(content());
+
+    await click(getByRole("button", { name: "Force" }));
+    assert.ok(
+      content() === null,
+      "no transition will ever end, so unmount now",
+    );
   });
 });

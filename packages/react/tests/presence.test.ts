@@ -6,7 +6,7 @@ import {
   screen,
   waitFor,
 } from "@testing-library/react";
-import { createElement as h } from "react";
+import { createElement as h, Profiler } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import assert from "node:assert/strict";
 import { afterEach, describe, mock, test } from "node:test";
@@ -256,5 +256,35 @@ describe("[DS-PRES] presence in the React adapter", () => {
     assertNoAttr(element, "hidden");
     assertNoAttr(element, "data-animated");
     assert.ok(element?.textContent?.includes("Panel"));
+  });
+
+  test("[DS-PRES-9] removing forceMount from a closed animated panel unmounts it", () => {
+    const closed = (forceMount: boolean) => tree({}, { forceMount });
+    const view = render(closed(false));
+    assert.ok(content() === null, "starts unmounted");
+
+    view.rerender(closed(true));
+    assertConnected(content());
+
+    view.rerender(closed(false));
+    assert.ok(
+      content() === null,
+      "no transition will ever end, so unmount now",
+    );
+  });
+
+  test("[DS-PRES-10] mounting commits once, open or closed", () => {
+    for (const defaultOpen of [true, false]) {
+      let commits = 0;
+      render(
+        h(
+          Profiler,
+          { id: "presence", onRender: () => void (commits += 1) },
+          tree({ defaultOpen }),
+        ),
+      );
+      assert.equal(commits, 1, `commits with defaultOpen=${defaultOpen}`);
+      cleanup();
+    }
   });
 });
