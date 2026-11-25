@@ -1,4 +1,14 @@
-import { prefersReducedMotion } from "@zealakit/disclosure-core";
+import { untrack } from "svelte";
+import {
+  canFinishExit,
+  enterFrameState,
+  exitPresenceState,
+  initialPresenceState,
+  isExitTransitionEnd,
+  nextPresenceState,
+  resolveAnimated,
+  type PresenceState,
+} from "@zealakit/disclosure-core";
 
 export type PresenceOptions = {
   open: () => boolean;
@@ -16,57 +26,70 @@ export type Presence = {
 /**
  * Tracks mount/present state so content can stay mounted while its
  * close animation runs. Must be called during component initialisation.
+ *
+ * The rules live in `@zealakit/disclosure-core`; this is the Svelte state
+ * container plus its frame scheduling (07-2 Step 2).
  */
 export function createPresence(options: PresenceOptions): Presence {
   const isOpen = () => options.open();
   const isForceMount = () => options.forceMount?.() ?? false;
-  const shouldAnimate = () =>
-    (options.animated?.() ?? true) && !prefersReducedMotion();
+  const shouldAnimate = () => resolveAnimated(options.animated?.() ?? true);
 
-  let mountedState = $state(isOpen() || isForceMount());
-  let presentState = $state(isOpen());
+  let state = $state<PresenceState>(
+    initialPresenceState(isOpen(), isForceMount()),
+  );
+  let frame = 0;
 
   $effect.pre(() => {
     const open = isOpen();
     const animate = shouldAnimate();
     const forceMount = isForceMount();
 
-    if (open) {
-      mountedState = true;
-      if (!animate) {
-        presentState = true;
-        return;
-      }
-      const frame = requestAnimationFrame(() => {
-        presentState = true;
-      });
-      return () => cancelAnimationFrame(frame);
-    }
+    const current = untrack(() => state);
+    const step = nextPresenceState(current, open, {
+      animated: animate,
+      forceMount,
+    });
+    state = step.state;
 
-    presentState = false;
-    if (!animate && !forceMount) {
-      mountedState = false;
+    if (frame) {
+      cancelAnimationFrame(frame);
+      frame = 0;
     }
+    if (step.frame) {
+      frame = requestAnimationFrame(() => {
+        state = enterFrameState(untrack(() => state));
+        frame = 0;
+      });
+      return () => {
+        if (frame) {
+          cancelAnimationFrame(frame);
+          frame = 0;
+        }
+      };
+    }
+    return undefined;
   });
 
   const onTransitionEnd = (event: TransitionEvent) => {
-    if (event.currentTarget != null && event.target !== event.currentTarget) {
+    if (
+      !isExitTransitionEnd(event) ||
+      !canFinishExit(isOpen(), isForceMount())
+    ) {
       return;
     }
-    if (event.propertyName && event.propertyName !== "grid-template-rows") {
-      return;
-    }
-    if (!isOpen() && !isForceMount()) {
-      mountedState = false;
-    }
+    state = exitPresenceState(state, {
+      open: isOpen(),
+      forceMount: isForceMount(),
+    });
   };
 
   return {
     get mounted() {
-      return isForceMount() || mountedState;
+      return isForceMount() || state.mounted;
     },
     get present() {
-      return presentState;
+      return state.present;
     },
     get animated() {
       return shouldAnimate();

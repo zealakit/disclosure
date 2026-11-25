@@ -9,4 +9,5 @@
 export * from "./animation.js";
 export * from "./accordion-value.js";
 export * from "./keyboard.js";
+export * from "./presence.js";
 export * from "./styles.js";

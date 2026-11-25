@@ -1,5 +1,15 @@
-import { computed, onMounted, ref, watch, type Ref } from "vue";
-import { prefersReducedMotion } from "@zealakit/disclosure-core";
+import { computed, onUnmounted, ref, watch, type Ref } from "vue";
+import {
+  canFinishExit,
+  enterFrameState,
+  exitPresenceState,
+  forceMountPresenceState,
+  initialPresenceState,
+  isExitTransitionEnd,
+  nextPresenceState,
+  resolveAnimated,
+  type PresenceState,
+} from "@zealakit/disclosure-core";
 
 export function usePresence(
   open: Ref<boolean>,
@@ -19,68 +29,64 @@ export function usePresence(
       : (options.forceMount?.value ?? false),
   );
 
-  const shouldAnimate = computed(
-    () => animatedOption.value && !prefersReducedMotion(),
+  const shouldAnimate = computed(() => resolveAnimated(animatedOption.value));
+  const state = ref<PresenceState>(
+    initialPresenceState(open.value, forceMount.value),
   );
 
-  const mounted = ref(open.value || forceMount.value);
-  const present = ref(open.value);
+  let frame = 0;
+  const cancelFrame = () => {
+    if (frame) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
+  };
 
   watch(
     open,
     (isOpen) => {
-      if (isOpen) {
-        mounted.value = true;
-        if (!shouldAnimate.value) {
-          present.value = true;
-          return;
-        }
-        requestAnimationFrame(() => {
-          present.value = true;
+      const step = nextPresenceState(state.value, isOpen, {
+        animated: shouldAnimate.value,
+        forceMount: forceMount.value,
+      });
+      state.value = step.state;
+      cancelFrame();
+      if (step.frame) {
+        frame = requestAnimationFrame(() => {
+          state.value = enterFrameState(state.value);
+          frame = 0;
         });
-        return;
-      }
-
-      present.value = false;
-      if (!shouldAnimate.value || forceMount.value) {
-        if (!forceMount.value) {
-          mounted.value = false;
-        }
       }
     },
     { flush: "post" },
   );
 
   watch(forceMount, (value) => {
-    if (value) {
-      mounted.value = true;
-    } else if (!open.value && !shouldAnimate.value) {
-      mounted.value = false;
-    }
+    state.value = forceMountPresenceState(state.value, {
+      open: open.value,
+      animated: shouldAnimate.value,
+      forceMount: value,
+    });
   });
 
-  onMounted(() => {
-    if (open.value) {
-      present.value = true;
-      mounted.value = true;
-    }
-  });
+  onUnmounted(cancelFrame);
 
   const onTransitionEnd = (event: TransitionEvent) => {
-    if (event.currentTarget != null && event.target !== event.currentTarget) {
+    if (
+      !isExitTransitionEnd(event) ||
+      !canFinishExit(open.value, forceMount.value)
+    ) {
       return;
     }
-    if (event.propertyName && event.propertyName !== "grid-template-rows") {
-      return;
-    }
-    if (!open.value && !forceMount.value) {
-      mounted.value = false;
-    }
+    state.value = exitPresenceState(state.value, {
+      open: open.value,
+      forceMount: forceMount.value,
+    });
   };
 
   return {
-    mounted: computed(() => forceMount.value || mounted.value),
-    present,
+    mounted: computed(() => forceMount.value || state.value.mounted),
+    present: computed(() => state.value.present),
     animated: shouldAnimate,
     onTransitionEnd,
   };

@@ -1,0 +1,102 @@
+/**
+ * Presence rules shared by every adapter (07-2 Step 2). Framework-free: each
+ * adapter keeps its state container and asks these helpers for the next
+ * `mounted`/`present` pair. The engine's `/presence` is not used because it has
+ * no property filter and always races a timeout; see
+ * `_plans/evidence/07/PRESENCE-DIFF.md`.
+ */
+import { prefersReducedMotion } from "./styles.js";
+
+export type PresenceState = { mounted: boolean; present: boolean };
+
+export type PresenceStep = { state: PresenceState; frame: boolean };
+
+/** `animated && !prefers-reduced-motion`. */
+export function resolveAnimated(
+  animated: boolean,
+  reducedMotion: boolean = prefersReducedMotion(),
+): boolean {
+  return animated && !reducedMotion;
+}
+
+/** State before any effect has run. */
+export function initialPresenceState(
+  open: boolean,
+  forceMount: boolean,
+): PresenceState {
+  return { mounted: open || forceMount, present: open };
+}
+
+/**
+ * Next state for a new `open` value. `frame` asks the adapter to apply the
+ * enter frame; an already-present panel never replays the enter transition.
+ */
+export function nextPresenceState(
+  current: PresenceState,
+  open: boolean,
+  options: { animated: boolean; forceMount: boolean },
+): PresenceStep {
+  if (open) {
+    return {
+      state: { mounted: true, present: current.present || !options.animated },
+      frame: options.animated && !current.present,
+    };
+  }
+  return {
+    state: {
+      mounted: options.forceMount || (options.animated && current.mounted),
+      present: false,
+    },
+    frame: false,
+  };
+}
+
+/** State applied when the scheduled enter frame runs. */
+export function enterFrameState(_current: PresenceState): PresenceState {
+  return { mounted: true, present: true };
+}
+
+/** Only the element's own `grid-template-rows` transition ends the exit. */
+export function isExitTransitionEnd(event: {
+  target: EventTarget | null;
+  currentTarget: EventTarget | null;
+  propertyName?: string;
+}): boolean {
+  if (event.currentTarget != null && event.target !== event.currentTarget) {
+    return false;
+  }
+  if (event.propertyName && event.propertyName !== "grid-template-rows") {
+    return false;
+  }
+  return true;
+}
+
+/** Whether a finished exit may unmount (re-open and forceMount block it). */
+export function canFinishExit(open: boolean, forceMount: boolean): boolean {
+  return !open && !forceMount;
+}
+
+/** State after a qualifying exit. */
+export function exitPresenceState(
+  current: PresenceState,
+  options: { open: boolean; forceMount: boolean },
+): PresenceState {
+  if (!canFinishExit(options.open, options.forceMount)) {
+    return current;
+  }
+  return { mounted: false, present: false };
+}
+
+/** State when the `forceMount` value changes. */
+export function forceMountPresenceState(
+  current: PresenceState,
+  options: { open: boolean; animated: boolean; forceMount: boolean },
+): PresenceState {
+  if (options.forceMount) {
+    return { ...current, mounted: true };
+  }
+  if (!options.open && !options.animated) {
+    return { ...current, mounted: false };
+  }
+  return current;
+}

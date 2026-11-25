@@ -4,16 +4,21 @@ import {
   useState,
   type TransitionEvent,
 } from "react";
-import { prefersReducedMotion } from "@zealakit/disclosure-core";
+import {
+  canFinishExit,
+  enterFrameState,
+  exitPresenceState,
+  initialPresenceState,
+  isExitTransitionEnd,
+  nextPresenceState,
+  resolveAnimated,
+  type PresenceState,
+} from "@zealakit/disclosure-core";
 
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
-export type PresenceState = {
-  mounted: boolean;
-  present: boolean;
-  animated: boolean;
-};
+export type PresenceSnapshot = PresenceState & { animated: boolean };
 
 export function usePresence(
   open: boolean,
@@ -21,53 +26,47 @@ export function usePresence(
     animated?: boolean;
     forceMount?: boolean;
   } = {},
-): PresenceState & {
+): PresenceSnapshot & {
   onTransitionEnd: (event: TransitionEvent<HTMLElement>) => void;
 } {
   const animatedProp = options.animated ?? true;
   const forceMount = options.forceMount ?? false;
-  const shouldAnimate = animatedProp && !prefersReducedMotion();
+  const shouldAnimate = resolveAnimated(animatedProp);
 
-  const [mounted, setMounted] = useState(() => open || forceMount);
-  const [present, setPresent] = useState(open);
+  const [state, setState] = useState<PresenceState>(() =>
+    initialPresenceState(open, forceMount),
+  );
 
   useIsomorphicLayoutEffect(() => {
-    if (open) {
-      setMounted(true);
-      if (!shouldAnimate) {
-        setPresent(true);
-        return;
-      }
+    setState(
+      (current: PresenceState) =>
+        nextPresenceState(current, open, {
+          animated: shouldAnimate,
+          forceMount,
+        }).state,
+    );
+
+    if (open && shouldAnimate) {
       const frame = requestAnimationFrame(() => {
-        setPresent(true);
+        setState((current: PresenceState) => enterFrameState(current));
       });
       return () => cancelAnimationFrame(frame);
     }
-
-    setPresent(false);
-
-    if (!shouldAnimate || forceMount) {
-      if (!forceMount) {
-        setMounted(false);
-      }
-    }
+    return undefined;
   }, [open, shouldAnimate, forceMount]);
 
   const onTransitionEnd = (event: TransitionEvent<HTMLElement>) => {
-    if (event.currentTarget != null && event.target !== event.currentTarget) {
+    if (!isExitTransitionEnd(event) || !canFinishExit(open, forceMount)) {
       return;
     }
-    if (event.propertyName && event.propertyName !== "grid-template-rows") {
-      return;
-    }
-    if (!open && !forceMount) {
-      setMounted(false);
-    }
+    setState((current: PresenceState) =>
+      exitPresenceState(current, { open, forceMount }),
+    );
   };
 
   return {
-    mounted: forceMount || mounted,
-    present,
+    mounted: forceMount || state.mounted,
+    present: state.present,
     animated: shouldAnimate,
     onTransitionEnd,
   };

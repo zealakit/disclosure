@@ -1,10 +1,16 @@
 import { createId as engineCreateId } from "@zealakit/ui-engine";
 import {
+  enterFrameState,
+  exitPresenceState,
+  initialPresenceState,
+  isExitTransitionEnd,
+  nextPresenceState,
+  resolveAnimated,
   type AnimationConfig,
+  type PresenceState,
   type ResolvedAnimationConfig,
   getAnimationStyle,
 } from "@zealakit/disclosure-core";
-import { prefersReducedMotion } from "@zealakit/disclosure-core";
 
 /**
  * Id source for the vanilla adapter.
@@ -178,29 +184,30 @@ export function createPresence(options: {
   getOpen: () => boolean;
 }): PresenceController {
   const { content, forceMount, getOpen } = options;
-  let shouldAnimate = options.animated && !prefersReducedMotion();
-  let present = getOpen();
+  const shouldAnimate = (): boolean => resolveAnimated(options.animated);
+  let state: PresenceState = initialPresenceState(getOpen(), forceMount);
   let frame = 0;
   // Use parentNode (not isConnected) so nested instances inside a detached
   // ancestor can still swap themselves for a placeholder comment.
   let placeholder: Comment | null = null;
 
   const applyDom = (): void => {
-    setDataState(content, present);
+    const animated = shouldAnimate();
+    setDataState(content, state.present);
     const wrapper = content.querySelector<HTMLElement>(
       "[data-collapsible-content-wrapper]",
     );
     if (wrapper) {
-      setDataState(wrapper, present);
+      setDataState(wrapper, state.present);
     }
 
-    if (shouldAnimate) {
+    if (animated) {
       content.setAttribute("data-animated", "");
     } else {
       content.removeAttribute("data-animated");
     }
 
-    const hide = !present && !shouldAnimate;
+    const hide = !state.present && !animated;
     if (hide) {
       content.setAttribute("hidden", "");
     } else {
@@ -229,13 +236,11 @@ export function createPresence(options: {
   };
 
   const onTransitionEnd = (event: TransitionEvent): void => {
-    if (event.target !== content) {
+    if (!isExitTransitionEnd(event)) {
       return;
     }
-    if (event.propertyName && event.propertyName !== "grid-template-rows") {
-      return;
-    }
-    if (!getOpen() && !forceMount) {
+    state = exitPresenceState(state, { open: getOpen(), forceMount });
+    if (!state.mounted) {
       detach();
     }
   };
@@ -243,8 +248,6 @@ export function createPresence(options: {
   content.addEventListener("transitionend", onTransitionEnd);
 
   const sync = (open: boolean): void => {
-    shouldAnimate = options.animated && !prefersReducedMotion();
-
     if (frame) {
       cancelAnimationFrame(frame);
       frame = 0;
@@ -252,29 +255,31 @@ export function createPresence(options: {
 
     if (open) {
       attach();
-      if (!shouldAnimate) {
-        present = true;
+      if (!shouldAnimate()) {
+        state = { mounted: true, present: true };
         applyDom();
         return;
       }
-      present = false;
+      // Vanilla keeps its long-standing enter step: an animated open starts
+      // closed and becomes present on the next frame, including on init.
+      state = { mounted: true, present: false };
       applyDom();
       frame = requestAnimationFrame(() => {
-        present = true;
+        state = enterFrameState(state);
         applyDom();
         frame = 0;
       });
       return;
     }
 
-    present = false;
-    applyDom();
-
-    if (!shouldAnimate || forceMount) {
-      if (!forceMount) {
-        detach();
-      }
+    state = nextPresenceState(state, false, {
+      animated: shouldAnimate(),
+      forceMount,
+    }).state;
+    if (!state.mounted) {
+      detach();
     }
+    applyDom();
   };
 
   const initiallyOpen = getOpen();

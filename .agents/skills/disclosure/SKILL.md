@@ -49,7 +49,7 @@ READMEs (EN/VI/CN) -> product documentation
 | `packages/svelte/` | `@zealakit/disclosure-svelte` | Svelte `^5.20.0` |
 | `packages/vanilla/` | `@zealakit/disclosure-vanilla` | Declarative `data-*` + `createDisclosure()`; ESM only; no framework peers |
 
-Put genuinely shared, framework-free rules in `packages/core` (animation config, the accordion value model, the keyboard rules, the injected styles) and keep framework plumbing per adapter. Presence lifecycle and ids stay per adapter (07-2 and X11). Vanilla uses HTML attributes instead of framework props — keep the contract aligned, not the implementation.
+Put genuinely shared, framework-free rules in `packages/core` (animation config, the accordion value model, the keyboard rules, the presence rules, the injected styles) and keep framework plumbing per adapter. Ids stay per adapter (X11). The presence *state container* is adapter-specific, but the `mounted`/`present`/`animated`, exit-filter and `forceMount` rules come from core (07-2). Vanilla uses HTML attributes instead of framework props — keep the contract aligned, not the implementation.
 
 ## Tree
 

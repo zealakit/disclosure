@@ -87,9 +87,10 @@ the [readme-system skill](skills/readme-system/SKILL.md).
 - **Package independence:** adapters never import each other. The one shared package is the private `packages/core`: framework-free rules only, vendored into every adapter's `dist` by `scripts/vendor-core.mjs`, listed as a devDependency so no published adapter depends on it.
 - **Headless:** no colors, icons, or layout opinions. The only CSS shipped is the structural
   height-animation stylesheet (`styles.ts`).
-- **Shared behavior is mirrored, not shared:** animation config, `forceMount`, the presence
-  lifecycle, and a11y stay aligned across the four packages. Vanilla mirrors them through
-  `data-*` attributes. The animation config itself lives in `packages/core`.
+- **Shared behavior is mirrored, not shared:** the framework-free rules — the animation config,
+  the presence rules (`mounted`/`present`/`animated`, the exit transition filter, `forceMount`,
+  reduced motion) and a11y mappings — live in `packages/core`; each adapter keeps only its own
+  state container and template. Vanilla mirrors them through `data-*` attributes.
 - **Shared animation contract:** the shared block in `packages/core/src/animation.ts` mirrors
   `@zealakit/overlay`, so change both repos together and run `pnpm check:animation`.
 - **SSR safety:** never touch `window`, `document`, or `matchMedia` during module
