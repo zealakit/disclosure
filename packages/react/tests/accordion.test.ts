@@ -207,3 +207,52 @@ describe("@zealakit/disclosure-react Accordion", () => {
     assertConnected(screen.getByText("Inner content"));
   });
 });
+
+test("[APG-accordion] headers are native buttons, so Enter and Space activate them", () => {
+  render(h(SingleFixture, null));
+  for (const name of ["General", "Advanced"]) {
+    const header = screen.getByRole("button", { name });
+    assert.equal(header.tagName, "BUTTON");
+    assert.equal(header.getAttribute("type"), "button");
+    assert.equal(
+      header.getAttribute("tabindex"),
+      null,
+      "every header stays in the Tab order (X8)",
+    );
+  }
+});
+
+test("[NQ14] arrow keys in a nested accordion stay within its own headers", () => {
+  const item = (value: string, name: string, content?: unknown) =>
+    h(
+      AccordionItem,
+      { value },
+      h(AccordionTrigger, null, name),
+      h(AccordionContent, null, content as never),
+    );
+  const inner = h(
+    Accordion,
+    { type: "single", animation: false },
+    item("a", "Inner A", "a"),
+    item("b", "Inner B", "b"),
+  );
+  render(
+    h(
+      Accordion,
+      { type: "single", defaultValue: "one", animation: false },
+      item("one", "Outer one", inner),
+      item("two", "Outer two", "two"),
+    ),
+  );
+  const header = (name: string) => screen.getByRole("button", { name });
+
+  header("Inner A").focus();
+  fireEvent.keyDown(header("Inner A"), { key: "ArrowDown" });
+  assertFocused(header("Inner B"));
+  fireEvent.keyDown(header("Inner B"), { key: "ArrowDown" });
+  assertFocused(header("Inner A"));
+
+  header("Outer one").focus();
+  fireEvent.keyDown(header("Outer one"), { key: "ArrowDown" });
+  assertFocused(header("Outer two"));
+});

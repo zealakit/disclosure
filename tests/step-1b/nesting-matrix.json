@@ -4,8 +4,9 @@
     {
       "composition": "Accordion > Collapsible",
       "rule": "Nested headers keep their own arrow-key scope",
-      "status": "todo",
-      "owner": "07-2"
+      "status": "covered",
+      "owner": "07-2",
+      "test": "packages/react/tests/accordion.test.ts :: [NQ14] arrow keys in a nested accordion stay within its own headers"
     },
     {
       "composition": "Dialog > Accordion",

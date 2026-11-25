@@ -1,31 +1,34 @@
 {
-  "note": "APG rows (00-foundation-3 \u00a74). status: covered | todo; owner is the plan that fills a todo row.",
+  "note": "APG rows (00-foundation-3 §4). status: covered | todo; owner is the plan that fills a todo row.",
   "rows": [
     {
       "component": "accordion",
       "behaviour": "Up/Down move between headers, Home/End to the ends",
       "keys": "ArrowUp",
-      "status": "todo",
-      "owner": "07-1"
+      "status": "covered",
+      "owner": "07-1",
+      "test": "packages/react/tests/accordion.test.ts :: supports keyboard navigation with Home and End"
     },
     {
       "component": "accordion",
       "behaviour": "Enter/Space toggle the focused header",
       "keys": "Enter",
-      "status": "todo",
-      "owner": "07-1"
+      "status": "covered",
+      "owner": "07-1",
+      "test": "packages/react/tests/accordion.test.ts :: [APG-accordion] headers are native buttons, so Enter and Space activate them"
     },
     {
       "component": "accordion",
       "behaviour": "Single mode closes the other panel (X8)",
       "keys": "Enter",
-      "status": "todo",
-      "owner": "07-1"
+      "status": "covered",
+      "owner": "07-1",
+      "test": "packages/react/tests/accordion.test.ts :: single mode opens one item and keeps it open when collapsible is false"
     },
     {
       "component": "collapsible",
       "behaviour": "The trigger controls the panel with aria-expanded",
-      "keys": "\u2014",
+      "keys": "—",
       "status": "covered",
       "owner": "07-1"
     }
