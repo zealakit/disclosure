@@ -15,6 +15,9 @@ import {
 } from "./accordion-context.js";
 import {
   type AnimationSetting,
+  isItemOpen as readItemOpen,
+  nextMultipleValue,
+  nextSingleValue,
   normalizeAnimationConfig,
 } from "@zealakit/disclosure-core";
 
@@ -104,10 +107,12 @@ export const Accordion = defineComponent({
           : false;
       },
       isItemOpen(itemValue: string) {
-        if (resolvedType.value === "multiple") {
-          return multipleValue.value.includes(itemValue);
-        }
-        return singleValue.value === itemValue;
+        return readItemOpen(
+          resolvedType.value,
+          singleValue.value,
+          multipleValue.value,
+          itemValue,
+        );
       },
       toggleItem(itemValue: string) {
         if (context.disabled) {
@@ -115,10 +120,7 @@ export const Accordion = defineComponent({
         }
 
         if (resolvedType.value === "multiple") {
-          const exists = multipleValue.value.includes(itemValue);
-          const next = exists
-            ? multipleValue.value.filter((value) => value !== itemValue)
-            : [...multipleValue.value, itemValue];
+          const next = nextMultipleValue(multipleValue.value, itemValue);
           if (!isControlled()) {
             uncontrolledMultiple.value = next;
           }
@@ -127,12 +129,11 @@ export const Accordion = defineComponent({
           return;
         }
 
-        const isOpen = singleValue.value === itemValue;
-        const next = isOpen
-          ? context.collapsible
-            ? null
-            : singleValue.value
-          : itemValue;
+        const next = nextSingleValue(
+          singleValue.value,
+          itemValue,
+          context.collapsible,
+        );
         if (next === singleValue.value) {
           return;
         }

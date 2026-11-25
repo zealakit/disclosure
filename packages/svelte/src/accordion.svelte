@@ -1,6 +1,9 @@
 <script lang="ts">
 import { untrack } from "svelte";
 import {
+  isItemOpen as readItemOpen,
+  nextMultipleValue,
+  nextSingleValue,
   normalizeAnimationConfig,
   type AnimationSetting,
 } from "@zealakit/disclosure-core";
@@ -78,10 +81,7 @@ function toggleItem(itemValue: string) {
   }
 
   if (type === "multiple") {
-    const exists = multipleValue.includes(itemValue);
-    const next = exists
-      ? multipleValue.filter((entry) => entry !== itemValue)
-      : [...multipleValue, itemValue];
+    const next = nextMultipleValue(multipleValue, itemValue);
     if (isControlled) {
       value = next;
     } else {
@@ -91,8 +91,7 @@ function toggleItem(itemValue: string) {
     return;
   }
 
-  const isOpen = singleValue === itemValue;
-  const next = isOpen ? (resolvedCollapsible ? null : singleValue) : itemValue;
+  const next = nextSingleValue(singleValue, itemValue, resolvedCollapsible);
   if (next === singleValue) {
     return;
   }
@@ -118,10 +117,7 @@ setAccordionContext({
     return resolvedCollapsible;
   },
   isItemOpen(itemValue: string) {
-    if (type === "multiple") {
-      return multipleValue.includes(itemValue);
-    }
-    return singleValue === itemValue;
+    return readItemOpen(type, singleValue, multipleValue, itemValue);
   },
   toggleItem,
   registerTrigger(itemValue: string, node: HTMLButtonElement | null) {

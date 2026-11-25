@@ -24,10 +24,14 @@ import type {
   AccordionTriggerProps,
 } from "./accordion-types.js";
 import {
+  ensureCollapsibleStyles,
   getAnimationStyle,
+  isItemOpen as readItemOpen,
+  nextMultipleValue,
+  nextSingleValue,
+  nextTriggerIndex,
   normalizeAnimationConfig,
 } from "@zealakit/disclosure-core";
-import { ensureCollapsibleStyles } from "@zealakit/disclosure-core";
 import { usePresence } from "./use-presence.js";
 
 export type {
@@ -85,12 +89,8 @@ function AccordionRoot(props: AccordionProps) {
     : uncontrolledMultiple;
 
   const isItemOpen = useCallback(
-    (itemValue: string) => {
-      if (type === "multiple") {
-        return multipleValue.includes(itemValue);
-      }
-      return singleValue === itemValue;
-    },
+    (itemValue: string) =>
+      readItemOpen(type, singleValue, multipleValue, itemValue),
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- array identity changes every render; the contents drive invalidation
     [type, multipleValue, singleValue],
   );
@@ -102,10 +102,7 @@ function AccordionRoot(props: AccordionProps) {
       }
 
       if (type === "multiple") {
-        const exists = multipleValue.includes(itemValue);
-        const next = exists
-          ? multipleValue.filter((value) => value !== itemValue)
-          : [...multipleValue, itemValue];
+        const next = nextMultipleValue(multipleValue, itemValue);
         if (!isMultipleControlled) {
           setUncontrolledMultiple(next);
         }
@@ -113,8 +110,7 @@ function AccordionRoot(props: AccordionProps) {
         return;
       }
 
-      const isOpen = singleValue === itemValue;
-      const next = isOpen ? (collapsible ? null : singleValue) : itemValue;
+      const next = nextSingleValue(singleValue, itemValue, collapsible);
       if (next === singleValue) {
         return;
       }
@@ -287,33 +283,11 @@ function AccordionTrigger({
 
     const enabled = accordion.getEnabledTriggerValues();
     const currentIndex = enabled.indexOf(item.value);
-    if (currentIndex === -1 || enabled.length === 0) {
-      return;
-    }
-
-    const focusAt = (index: number) => {
-      const next = enabled[index];
-      if (next) {
-        event.preventDefault();
-        accordion.focusTrigger(next);
-      }
-    };
-
-    switch (event.key) {
-      case "ArrowDown":
-        focusAt((currentIndex + 1) % enabled.length);
-        break;
-      case "ArrowUp":
-        focusAt((currentIndex - 1 + enabled.length) % enabled.length);
-        break;
-      case "Home":
-        focusAt(0);
-        break;
-      case "End":
-        focusAt(enabled.length - 1);
-        break;
-      default:
-        break;
+    const target = nextTriggerIndex(event.key, currentIndex, enabled.length);
+    const next = target === null ? undefined : enabled[target];
+    if (next !== undefined) {
+      event.preventDefault();
+      accordion.focusTrigger(next);
     }
   };
 

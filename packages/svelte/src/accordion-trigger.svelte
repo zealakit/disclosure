@@ -1,4 +1,5 @@
 <script lang="ts">
+import { nextTriggerIndex } from "@zealakit/disclosure-core";
 import {
   getAccordionContext,
   getAccordionItemContext,
@@ -63,29 +64,11 @@ function handleKeyDown(event: KeyboardEvent) {
     return;
   }
 
-  const focusAt = (index: number) => {
-    const next = enabled[index];
-    if (next) {
-      event.preventDefault();
-      accordion.focusTrigger(next);
-    }
-  };
-
-  switch (event.key) {
-    case "ArrowDown":
-      focusAt((currentIndex + 1) % enabled.length);
-      break;
-    case "ArrowUp":
-      focusAt((currentIndex - 1 + enabled.length) % enabled.length);
-      break;
-    case "Home":
-      focusAt(0);
-      break;
-    case "End":
-      focusAt(enabled.length - 1);
-      break;
-    default:
-      break;
+  const target = nextTriggerIndex(event.key, currentIndex, enabled.length);
+  const next = target === null ? undefined : enabled[target];
+  if (next !== undefined) {
+    event.preventDefault();
+    accordion.focusTrigger(next);
   }
 }
 </script>

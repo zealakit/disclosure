@@ -7,4 +7,6 @@
  * published package lists this one as a dependency.
  */
 export * from "./animation.js";
+export * from "./accordion-value.js";
+export * from "./keyboard.js";
 export * from "./styles.js";

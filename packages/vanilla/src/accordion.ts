@@ -1,4 +1,10 @@
-import { normalizeAnimationConfig } from "@zealakit/disclosure-core";
+import {
+  isItemOpen as readItemOpen,
+  nextMultipleValue,
+  nextSingleValue,
+  nextTriggerIndex,
+  normalizeAnimationConfig,
+} from "@zealakit/disclosure-core";
 import {
   applyAnimationStyle,
   createPresence,
@@ -89,12 +95,8 @@ export function initAccordion(root: HTMLElement): AccordionInstance {
   const items: AccordionItemState[] = [];
   const enabledOrder: string[] = [];
 
-  const isItemOpen = (value: string): boolean => {
-    if (type === "multiple") {
-      return multipleValue.includes(value);
-    }
-    return singleValue === value;
-  };
+  const isItemOpen = (value: string): boolean =>
+    readItemOpen(type, singleValue, multipleValue, value);
 
   const getEnabledTriggerValues = (): string[] =>
     enabledOrder.filter((value) => {
@@ -116,17 +118,13 @@ export function initAccordion(root: HTMLElement): AccordionInstance {
     }
 
     if (type === "multiple") {
-      const exists = multipleValue.includes(value);
-      multipleValue = exists
-        ? multipleValue.filter((entry) => entry !== value)
-        : [...multipleValue, value];
+      multipleValue = nextMultipleValue(multipleValue, value);
       // oxlint-disable-next-line no-use-before-define -- const arrow is defined below but only invoked after setup completes
       applyAll();
       return;
     }
 
-    const open = singleValue === value;
-    const next = open ? (collapsible ? null : singleValue) : value;
+    const next = nextSingleValue(singleValue, value, collapsible);
     if (next === singleValue) {
       return;
     }
@@ -240,29 +238,11 @@ export function initAccordion(root: HTMLElement): AccordionInstance {
         return;
       }
 
-      const focusAt = (index: number): void => {
-        const next = enabled[index];
-        if (next) {
-          event.preventDefault();
-          focusTrigger(next);
-        }
-      };
-
-      switch (event.key) {
-        case "ArrowDown":
-          focusAt((currentIndex + 1) % enabled.length);
-          break;
-        case "ArrowUp":
-          focusAt((currentIndex - 1 + enabled.length) % enabled.length);
-          break;
-        case "Home":
-          focusAt(0);
-          break;
-        case "End":
-          focusAt(enabled.length - 1);
-          break;
-        default:
-          break;
+      const target = nextTriggerIndex(event.key, currentIndex, enabled.length);
+      const next = target === null ? undefined : enabled[target];
+      if (next !== undefined) {
+        event.preventDefault();
+        focusTrigger(next);
       }
     };
 
