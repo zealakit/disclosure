@@ -1,4 +1,4 @@
-import { prefersReducedMotion } from "./styles.js";
+import { prefersReducedMotion } from "@zealakit/disclosure-core";
 
 export type PresenceOptions = {
   open: () => boolean;

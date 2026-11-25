@@ -10,7 +10,7 @@ import {
   setDataState,
   setDisabledAttr,
 } from "./dom.js";
-import { ensureCollapsibleStyles } from "./styles.js";
+import { ensureCollapsibleStyles } from "@zealakit/disclosure-core";
 
 export type CollapsibleInstance = {
   root: HTMLElement;

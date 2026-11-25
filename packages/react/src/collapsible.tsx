@@ -14,7 +14,7 @@ import {
   CollapsibleContext,
   useCollapsibleContext,
 } from "./collapsible-context.js";
-import { ensureCollapsibleStyles } from "./styles.js";
+import { ensureCollapsibleStyles } from "@zealakit/disclosure-core";
 import type {
   CollapsibleContentProps,
   CollapsibleProps,

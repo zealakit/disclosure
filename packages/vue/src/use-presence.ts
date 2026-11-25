@@ -1,5 +1,5 @@
 import { computed, onMounted, ref, watch, type Ref } from "vue";
-import { prefersReducedMotion } from "./styles.js";
+import { prefersReducedMotion } from "@zealakit/disclosure-core";
 
 export function usePresence(
   open: Ref<boolean>,

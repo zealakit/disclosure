@@ -7,3 +7,4 @@
  * published package lists this one as a dependency.
  */
 export * from "./animation.js";
+export * from "./styles.js";

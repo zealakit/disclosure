@@ -27,7 +27,7 @@ import {
   getAnimationStyle,
   normalizeAnimationConfig,
 } from "@zealakit/disclosure-core";
-import { ensureCollapsibleStyles } from "./styles.js";
+import { ensureCollapsibleStyles } from "@zealakit/disclosure-core";
 import { usePresence } from "./use-presence.js";
 
 export type {

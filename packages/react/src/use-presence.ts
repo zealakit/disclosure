@@ -4,7 +4,7 @@ import {
   useState,
   type TransitionEvent,
 } from "react";
-import { prefersReducedMotion } from "./styles.js";
+import { prefersReducedMotion } from "@zealakit/disclosure-core";
 
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;

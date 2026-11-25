@@ -17,4 +17,7 @@ export {
   getAnimationStyle,
   normalizeAnimationConfig,
 } from "@zealakit/disclosure-core";
-export { ensureCollapsibleStyles, prefersReducedMotion } from "./styles.js";
+export {
+  ensureCollapsibleStyles,
+  prefersReducedMotion,
+} from "@zealakit/disclosure-core";

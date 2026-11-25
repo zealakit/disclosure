@@ -1,7 +1,7 @@
 import { computed, defineComponent, h, inject, onMounted, toRef } from "vue";
 import { getAnimationStyle } from "@zealakit/disclosure-core";
 import { CollapsibleContextKey } from "./collapsible-context.js";
-import { ensureCollapsibleStyles } from "./styles.js";
+import { ensureCollapsibleStyles } from "@zealakit/disclosure-core";
 import { usePresence } from "./use-presence.js";
 
 export const CollapsibleContent = defineComponent({

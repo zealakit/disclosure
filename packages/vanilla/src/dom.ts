@@ -4,7 +4,7 @@ import {
   type ResolvedAnimationConfig,
   getAnimationStyle,
 } from "@zealakit/disclosure-core";
-import { prefersReducedMotion } from "./styles.js";
+import { prefersReducedMotion } from "@zealakit/disclosure-core";
 
 /**
  * Id source for the vanilla adapter.
