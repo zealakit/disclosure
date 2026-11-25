@@ -49,7 +49,8 @@ pnpm lint:fix        # oxlint --fix
 pnpm format          # oxfmt (write)
 pnpm format:check    # oxfmt --check (CI)
 pnpm check           # build + typecheck + test + lint + format check + animation parity
-pnpm check:animation # shared animation.ts files match each other and ../overlay
+pnpm check:animation # core's animation contract matches ../overlay; no adapter keeps a copy
+pnpm check:vendored-core # no adapter's dist imports the private core
 pnpm clean           # remove build output and local tarballs
 pnpm pack:packages   # pack the four tarballs into artifacts/ (no publish)
 pnpm release:check   # full checks + tarballs (no publish)
@@ -88,8 +89,8 @@ the [readme-system skill](skills/readme-system/SKILL.md).
   height-animation stylesheet (`styles.ts`).
 - **Shared behavior is mirrored, not shared:** animation config, `forceMount`, the presence
   lifecycle, and a11y stay aligned across the four packages. Vanilla mirrors them through
-  `data-*` attributes. `pnpm check:animation` enforces that the `animation.ts` files match.
-- **Shared animation contract:** the shared block in `packages/*/src/animation.ts` mirrors
+  `data-*` attributes. The animation config itself lives in `packages/core`.
+- **Shared animation contract:** the shared block in `packages/core/src/animation.ts` mirrors
   `@zealakit/overlay`, so change both repos together and run `pnpm check:animation`.
 - **SSR safety:** never touch `window`, `document`, or `matchMedia` during module
   initialization or during React/Vue/Svelte render. Guard DOM work behind lifecycle effects.

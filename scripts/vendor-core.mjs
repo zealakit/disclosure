@@ -6,8 +6,8 @@
  * in source and their build vendors the compiled core next to their own output:
  *
  *   - copies `packages/core/dist` to `<adapter>/dist/vendor/core`,
- *   - rewrites every `@zealakit/disclosure-core` specifier in the emitted `.js`
- *     and `.d.ts` to the matching relative path,
+ *   - rewrites every `@zealakit/disclosure-core` specifier in the emitted `.js`,
+ *     `.d.ts` and `.svelte` files to the matching relative path,
  *   - leaves the package manifest alone: core is a devDependency, so a packed
  *     adapter has no dependency on it.
  *
@@ -40,7 +40,8 @@ function rewrite(dir, vendorPath) {
       rewrite(full, vendorPath);
       continue;
     }
-    if (!entry.endsWith(".js") && !entry.endsWith(".d.ts")) {
+    // `.svelte` too: svelte-package ships components as source.
+    if (!/\.(?:js|d\.ts|svelte)$/.test(entry)) {
       continue;
     }
     const source = readFileSync(full, "utf8");
