@@ -11,7 +11,7 @@ Bộ primitive disclosure headless cho các UI framework hiện đại.
 - **Collapsible** — một panel mở/đóng
 - **Accordion** — nhóm panel với chế độ chọn một hoặc nhiều
 
-Chỉ cung cấp hành vi và accessibility — không màu, icon hay layout. Animation chiều cao bật sẵn theo mặc định. Tự style bằng CSS qua `data-slot` và `data-state`.
+Chỉ cung cấp hành vi và accessibility — không màu, icon hay layout. Animation chiều cao bật sẵn theo mặc định; core dùng chung nội bộ không đổi hành vi của nó. Tự style bằng CSS qua `data-slot` và `data-state`.
 
 > **Note**
 > Disclosure không thay thế một UI library đầy đủ. Dùng khi Accordion/Collapsible trong kit khó custom — hoặc khi bạn chỉ cần một primitive đó và không muốn kéo cả design system lớn.
@@ -38,6 +38,7 @@ npm i @zealakit/disclosure-react
 npm i @zealakit/disclosure-vue
 npm i @zealakit/disclosure-svelte
 npm i @zealakit/disclosure-vanilla
+npm i @zealakit/ui-engine   # peer of @zealakit/disclosure-vanilla
 ```
 
 ## Examples

@@ -11,7 +11,7 @@
 - **Collapsible** — 单个开合面板
 - **Accordion** — 支持单选/多选的分组面板
 
-只提供交互行为与无障碍能力 — 不含颜色、图标或布局。默认内置高度动画。通过 `data-slot` 和 `data-state` 自行编写样式。
+只提供交互行为与无障碍能力 — 不含颜色、图标或布局。默认内置高度动画，内部共享 core 不会改变其行为。通过 `data-slot` 和 `data-state` 自行编写样式。
 
 > **Note**
 > Disclosure 不是完整 UI 库的替代品。适合在组件库里的 Accordion/Collapsible 难以定制时使用 — 或者你只需要这一个基础组件，而不想引入整套大型设计系统。
@@ -38,6 +38,7 @@ npm i @zealakit/disclosure-react
 npm i @zealakit/disclosure-vue
 npm i @zealakit/disclosure-svelte
 npm i @zealakit/disclosure-vanilla
+npm i @zealakit/ui-engine   # peer of @zealakit/disclosure-vanilla
 ```
 
 ## Examples

@@ -17,10 +17,11 @@ Viết HTML ngữ nghĩa với thuộc tính `data-*`, rồi gọi `createDisclo
 
 ```bash
 npm i @zealakit/disclosure-vanilla
+npm i @zealakit/ui-engine   # peer
 # or: pnpm add / yarn add / bun add
 ```
 
-Không có peer dependency. Dùng với bundler (Vite, esbuild, …) hoặc import map trỏ tới bản ESM.
+Peer dependency: `@zealakit/ui-engine` (`^1.0.0-beta.1`), dùng cho id được sinh ra. Dùng với bundler (Vite, esbuild, …) hoặc import map trỏ tới bản ESM.
 
 ### CDN (static HTML)
 

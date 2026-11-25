@@ -11,7 +11,7 @@ Headless disclosure primitives for modern UI frameworks.
 - **Collapsible** — a single open/closed panel
 - **Accordion** — grouped panels with single or multiple selection
 
-Behavior and accessibility only — no colors, icons, or layout. Height animation is built in and enabled by default. Style with your own CSS via `data-slot` and `data-state`.
+Behavior and accessibility only — no colors, icons, or layout. Height animation is built in and enabled by default; the internal shared core does not change its behaviour. Style with your own CSS via `data-slot` and `data-state`.
 
 > **Note**
 > Disclosure is not a replacement for a full UI library. Use it when Accordion or Collapsible in your kit is hard to restyle — or when you only need that one primitive and don’t want to pull in a large design system.
@@ -38,6 +38,7 @@ npm i @zealakit/disclosure-react
 npm i @zealakit/disclosure-vue
 npm i @zealakit/disclosure-svelte
 npm i @zealakit/disclosure-vanilla
+npm i @zealakit/ui-engine   # peer of @zealakit/disclosure-vanilla
 ```
 
 ## Examples

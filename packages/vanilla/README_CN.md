@@ -17,10 +17,11 @@
 
 ```bash
 npm i @zealakit/disclosure-vanilla
+npm i @zealakit/ui-engine   # peer
 # or: pnpm add / yarn add / bun add
 ```
 
-无 peer 依赖。可配合 bundler（Vite、esbuild …）或指向 ESM 构建的浏览器 import map 使用。
+Peer 依赖：`@zealakit/ui-engine`（`^1.0.0-beta.1`），用于生成 id。可配合 bundler（Vite、esbuild …）或指向 ESM 构建的浏览器 import map 使用。
 
 ### CDN (static HTML)
 

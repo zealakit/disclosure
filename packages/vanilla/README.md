@@ -17,10 +17,11 @@ Author semantic HTML with `data-*` attributes, then call `createDisclosure()` on
 
 ```bash
 npm i @zealakit/disclosure-vanilla
+npm i @zealakit/ui-engine   # peer
 # or: pnpm add / yarn add / bun add
 ```
 
-No peer dependencies. Works with a bundler (Vite, esbuild, …) or a browser import map pointing at the ESM build.
+Peer dependency: `@zealakit/ui-engine` (`^1.0.0-beta.1`), used for generated ids. Works with a bundler (Vite, esbuild, …) or a browser import map pointing at the ESM build.
 
 ### CDN (static HTML)
 
