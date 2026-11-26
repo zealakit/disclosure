@@ -27,6 +27,7 @@
     "clean": "rm -rf dist"
   },
   "devDependencies": {
+    "@zealakit/ui-engine": "link:../../../ui-engine",
     "happy-dom": "^21.0.4"
   }
 }

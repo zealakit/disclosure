@@ -118,7 +118,7 @@ tests/               # setup.ts, support/dom.ts, *.test.ts (React: createElement
 - Animate height on the **viewport**; put borders/padding/backgrounds on the **inner content wrapper** (`data-collapsible-content-wrapper`), not the animated viewport.
 - Use `minmax(0, …)` floors — bare `0fr` can leave exit artifacts.
 - Expose animation through one `animation` option (`boolean | AnimationConfig`: `enabled`, `duration`, `delay`, `easing`), consistently across frameworks. Vanilla uses `data-animation` and `data-animation-{duration,delay,easing}`.
-- **Shared animation contract:** the shared block in `packages/*/src/animation.ts` mirrors `@zealakit/overlay`. When you change it, apply the same change in the sibling repo and run `pnpm check:animation`.
+- **Shared animation contract:** the timing types come from `@zealakit/ui-engine/presence` (E37); `pnpm check:animation` only checks that adapters keep no copy.
 - Intentional differences from Overlay: animation is **on** by default, default duration is 200ms, and there is no `type` / `direction`.
 
 ## Verification

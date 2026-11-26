@@ -38,7 +38,7 @@ npm i @zealakit/disclosure-react
 npm i @zealakit/disclosure-vue
 npm i @zealakit/disclosure-svelte
 npm i @zealakit/disclosure-vanilla
-npm i @zealakit/ui-engine   # peer of @zealakit/disclosure-vanilla
+npm i @zealakit/ui-engine   # peer of every @zealakit/disclosure-* package
 ```
 
 ## Examples

@@ -49,7 +49,7 @@ pnpm lint:fix        # oxlint --fix
 pnpm format          # oxfmt (write)
 pnpm format:check    # oxfmt --check (CI)
 pnpm check           # build + typecheck + test + lint + format check + animation parity
-pnpm check:animation # core's animation contract matches ../overlay; no adapter keeps a copy
+pnpm check:animation # no adapter keeps an animation copy; the types come from the engine (E37)
 pnpm check:vendored-core # no adapter's dist imports the private core
 pnpm clean           # remove build output and local tarballs
 pnpm pack:packages   # pack the four tarballs into artifacts/ (no publish)
@@ -91,8 +91,8 @@ the [readme-system skill](skills/readme-system/SKILL.md).
   the presence rules (`mounted`/`present`/`animated`, the exit transition filter, `forceMount`,
   reduced motion) and a11y mappings — live in `packages/core`; each adapter keeps only its own
   state container and template. Vanilla mirrors them through `data-*` attributes.
-- **Shared animation contract:** the shared block in `packages/core/src/animation.ts` mirrors
-  `@zealakit/overlay`, so change both repos together and run `pnpm check:animation`.
+- **Shared animation contract:** the timing types come from `@zealakit/ui-engine/presence`
+  (E37); `pnpm check:animation` only checks that adapters keep no copy.
 - **SSR safety:** never touch `window`, `document`, or `matchMedia` during module
   initialization or during React/Vue/Svelte render. Guard DOM work behind lifecycle effects.
 - **TypeScript:** `type` aliases, not `interface`; `import type` for type-only imports; ESM

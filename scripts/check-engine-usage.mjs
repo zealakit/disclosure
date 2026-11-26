@@ -117,9 +117,18 @@ for (const name of PACKAGES) {
     .join("\n");
   // An adapter vendors Core into its tarball, so depending on Core means using
   // the engine the Core imports (spec §2.2, NP5).
+  // The vendored Core's declaration files also name the engine: the animation
+  // timing types come from @zealakit/ui-engine/presence (E37), so a type-only
+  // peer of every adapter is allowed without a source import.
+  // Reason: 00-E4, user 2026-11-26.
+  const distTypesText = walk(path.join(packageDir, "dist"))
+    .filter((file) => file.endsWith(".d.ts"))
+    .map((file) => readFileSync(file, "utf8"))
+    .join("\n");
   const importsEngine =
     srcText.includes(ENGINE) ||
     /@zealakit\/ui-engine/.test(distText) ||
+    /@zealakit\/ui-engine/.test(distTypesText) ||
     manifest.dependencies?.["@zealakit/disclosure-core"] !== undefined;
 
   // Manifest rules (NS1, spec §2.2).

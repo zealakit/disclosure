@@ -15,10 +15,11 @@
 
 ```bash
 npm i @zealakit/disclosure-react
+npm i @zealakit/ui-engine   # peer
 # or: pnpm add / yarn add / bun add
 ```
 
-Peer dependencies：`react`、`react-dom`（≥ 18）。
+Peer dependencies：`react`、`react-dom`（≥ 18）、`@zealakit/ui-engine`（`^1.0.0-beta.1`）。
 
 ## Collapsible
 

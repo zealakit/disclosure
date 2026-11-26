@@ -15,10 +15,11 @@ Collapsible và Accordion headless cho Svelte 5.20 trở lên. Animation chiều
 
 ```bash
 npm i @zealakit/disclosure-svelte
+npm i @zealakit/ui-engine   # peer
 # or: pnpm add / yarn add / bun add
 ```
 
-Peer dependency: `svelte` (^5).
+Peer dependencies: `svelte` (^5), `@zealakit/ui-engine` (`^1.0.0-beta.1`).
 
 ## Collapsible
 

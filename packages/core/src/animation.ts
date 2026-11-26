@@ -1,38 +1,26 @@
-// ── shared with @zealakit/overlay (keep in sync, see plans/01-animation-config.md §7) ──
+import type {
+  AnimationEasing,
+  AnimationTiming,
+  ResolvedAnimationTiming,
+} from "@zealakit/ui-engine/presence";
 
-/** Built-in timing presets. */
-export type AnimationTimingFunction = "ease-in-out" | "linear";
+export type {
+  AnimationEasing,
+  AnimationTimingFunction,
+} from "@zealakit/ui-engine/presence";
 
-/** Presets plus any valid CSS timing function (for example `cubic-bezier(...)`). */
-export type AnimationEasing =
-  | AnimationTimingFunction
-  | "ease"
-  | "ease-in"
-  | "ease-out"
-  | (string & {});
-
-export type AnimationConfig = {
-  /** Defaults to true when a config object is passed. */
-  enabled?: boolean;
-  /** Milliseconds. Defaults to 200. */
-  duration?: number;
-  /** Milliseconds. Defaults to 0. */
-  delay?: number;
-  /** CSS timing function. Defaults to "ease-in-out". */
-  easing?: AnimationEasing;
-};
+/**
+ * Disclosure's animation option: the engine timing fields (E37).
+ *
+ * Defaults: duration 200 ms, delay 0, `ease-in-out`; on unless `false` or
+ * `{ enabled: false }` is passed.
+ */
+export type AnimationConfig = AnimationTiming;
 
 /** Animation is enabled unless `false` or `{ enabled: false }` is passed. */
 export type AnimationSetting = boolean | AnimationConfig;
 
-export type ResolvedAnimationConfig = {
-  enabled: boolean;
-  duration: number;
-  delay: number;
-  easing: AnimationEasing;
-};
-
-// ── end shared ───────────────────────────────────────────────────────────────
+export type ResolvedAnimationConfig = ResolvedAnimationTiming;
 
 export const DEFAULT_ANIMATION_DURATION = 200;
 export const DEFAULT_ANIMATION_DELAY = 0;

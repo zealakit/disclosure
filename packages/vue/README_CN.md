@@ -15,10 +15,11 @@
 
 ```bash
 npm i @zealakit/disclosure-vue
+npm i @zealakit/ui-engine   # peer
 # or: pnpm add / yarn add / bun add
 ```
 
-Peer dependency：`vue`（^3.5）。
+Peer dependencies：`vue`（^3.5）、`@zealakit/ui-engine`（`^1.0.0-beta.1`）。
 
 ## Collapsible
 
