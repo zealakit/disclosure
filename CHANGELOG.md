@@ -9,6 +9,7 @@ No version is set and nothing here is published (D23).
 
 ### Changed
 
+- **The animation timing types come from `@zealakit/ui-engine/presence`** (E37). The public names and members are unchanged; disclosure keeps its 200 ms / on-unless-disabled defaults and its `normalizeAnimationConfig`/`getAnimationStyle`.
 - **`@zealakit/disclosure-react`, `-vue` and `-svelte` now require `@zealakit/ui-engine` as a peer dependency** (install it next to the package). The animation option types are unchanged.
 - **`@zealakit/disclosure-vanilla` now declares `@zealakit/ui-engine` as a peer**
   (`^1.0.0-beta.1`). Generated ids come from the engine's page-wide counter. A new peer is a
