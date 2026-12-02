@@ -1,6 +1,6 @@
 # Agent instructions (Disclosure)
 
-This repo is a **pnpm monorepo** of headless disclosure primitives (`Collapsible`, `Accordion`) for React, Vue, Svelte, and Vanilla JS. Shared, framework-free rules live in the private `packages/core` (`@zealakit/disclosure-core`); each adapter vendors that build into its own `dist/vendor/core` at build time and the core is never published (X9, plan 07-1).
+This repo is a **pnpm monorepo** of headless disclosure primitives (`Collapsible`, `Accordion`) for React, Vue, Svelte, and Vanilla JS. Shared, framework-free rules live in the private `packages/core` (`@zealakit/disclosure`); each adapter vendors that build into its own `dist/vendor/core` at build time and the core is never published (X9, plan 07-1).
 
 This file is the root agent guidance. `.agents/` is the single source of truth for
 repository-specific AI instructions: `AGENTS.md`, `CLAUDE.md`, and `.cursor/` are symlinks
@@ -20,7 +20,7 @@ when adding support for another source tree; keep hard rules here.
 
 | Area | Path |
 | --- | --- |
-| Private shared core | `packages/core/` (`@zealakit/disclosure-core`, never published) |
+| Private shared core | `packages/core/` (`@zealakit/disclosure`, never published) |
 | React package | `packages/react/` (`@zealakit/disclosure-react`) |
 | Vue package | `packages/vue/` (`@zealakit/disclosure-vue`) |
 | Svelte package | `packages/svelte/` (`@zealakit/disclosure-svelte`) |

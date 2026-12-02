@@ -11,7 +11,7 @@ Bộ primitive disclosure headless cho các UI framework hiện đại.
 - **Collapsible** — một panel mở/đóng
 - **Accordion** — nhóm panel với chế độ chọn một hoặc nhiều
 
-Chỉ cung cấp hành vi và accessibility — không màu, icon hay layout. Animation chiều cao bật sẵn theo mặc định; core dùng chung nội bộ không đổi hành vi của nó. Tự style bằng CSS qua `data-slot` và `data-state`.
+Chỉ cung cấp hành vi và accessibility — không màu, icon hay layout. Animation chiều cao bật sẵn theo mặc định. Tự style bằng CSS qua `data-slot` và `data-state`.
 
 > **Note**
 > Disclosure không thay thế một UI library đầy đủ. Dùng khi Accordion/Collapsible trong kit khó custom — hoặc khi bạn chỉ cần một primitive đó và không muốn kéo cả design system lớn.
@@ -20,25 +20,35 @@ Chỉ cung cấp hành vi và accessibility — không màu, icon hay layout. An
 
 | Package | Framework | Tài liệu |
 | --- | --- | --- |
+| `@zealakit/disclosure` | Core không phụ thuộc framework / headless | [packages/core/README_VI.md](https://github.com/zealakit/disclosure/blob/main/packages/core/README_VI.md) |
 | `@zealakit/disclosure-react` | React 18+ | [packages/react/README_VI.md](https://github.com/zealakit/disclosure/blob/main/packages/react/README_VI.md) |
 | `@zealakit/disclosure-vue` | Vue 3.5+ | [packages/vue/README_VI.md](https://github.com/zealakit/disclosure/blob/main/packages/vue/README_VI.md) |
 | `@zealakit/disclosure-svelte` | Svelte 5.20+ | [packages/svelte/README_VI.md](https://github.com/zealakit/disclosure/blob/main/packages/svelte/README_VI.md) |
 | `@zealakit/disclosure-vanilla` | Vanilla JS / HTML tĩnh | [packages/vanilla/README_VI.md](https://github.com/zealakit/disclosure/blob/main/packages/vanilla/README_VI.md) |
 
-Mỗi package cài độc lập. Không có shared runtime package.
+Mỗi framework adapter dùng chung core (`@zealakit/disclosure`) và `@zealakit/ui-engine` dưới dạng peer dependency.
 
 API, props và hướng dẫn dùng nằm trong tài liệu package ở trên.
 
 ## Installation
 
-Dùng package manager bạn thích (`npm`, `pnpm`, `yarn`, `bun`, …):
+Dùng package manager bạn thích (`pnpm`, `npm`, `yarn`, `bun`, …):
 
 ```bash
-npm i @zealakit/disclosure-react
-npm i @zealakit/disclosure-vue
-npm i @zealakit/disclosure-svelte
-npm i @zealakit/disclosure-vanilla
-npm i @zealakit/ui-engine   # peer of every @zealakit/disclosure-* package
+# React
+pnpm add @zealakit/disclosure @zealakit/disclosure-react @zealakit/ui-engine
+
+# Vue
+pnpm add @zealakit/disclosure @zealakit/disclosure-vue @zealakit/ui-engine
+
+# Svelte
+pnpm add @zealakit/disclosure @zealakit/disclosure-svelte @zealakit/ui-engine
+
+# Vanilla
+pnpm add @zealakit/disclosure @zealakit/disclosure-vanilla @zealakit/ui-engine
+
+# Headless core only
+pnpm add @zealakit/disclosure @zealakit/ui-engine
 ```
 
 ## Examples

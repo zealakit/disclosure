@@ -1,4 +1,4 @@
-import { normalizeAnimationConfig } from "@zealakit/disclosure-core";
+import { normalizeAnimationConfig } from "@zealakit/disclosure";
 import {
   applyAnimationStyle,
   createPresence,
@@ -10,7 +10,7 @@ import {
   setDataState,
   setDisabledAttr,
 } from "./dom.js";
-import { ensureCollapsibleStyles } from "@zealakit/disclosure-core";
+import { ensureCollapsibleStyles } from "@zealakit/disclosure";
 
 export type CollapsibleInstance = {
   root: HTMLElement;

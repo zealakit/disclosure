@@ -1,5 +1,5 @@
 import { getContext, setContext } from "svelte";
-import type { ResolvedAnimationConfig } from "@zealakit/disclosure-core";
+import type { ResolvedAnimationConfig } from "@zealakit/disclosure";
 
 export type CollapsibleContextValue = {
   get open(): boolean;

@@ -10,7 +10,7 @@ import {
   type PresenceState,
   type ResolvedAnimationConfig,
   getAnimationStyle,
-} from "@zealakit/disclosure-core";
+} from "@zealakit/disclosure";
 
 /**
  * Id source for the vanilla adapter.

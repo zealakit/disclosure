@@ -13,7 +13,7 @@ import {
   nextPresenceState,
   resolveAnimated,
   type PresenceState,
-} from "@zealakit/disclosure-core";
+} from "@zealakit/disclosure";
 
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;

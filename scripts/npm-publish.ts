@@ -2,11 +2,12 @@
  * Manual npm publish for Disclosure framework packages.
  *
  *   pnpm npm:publish:check
- *   pnpm npm:publish:react | npm:publish:vue | npm:publish:svelte | npm:publish:vanilla
+ *   pnpm npm:publish:core | npm:publish:react | npm:publish:vue | npm:publish:svelte | npm:publish:vanilla
  *   pnpm npm:publish:all
  */
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -15,8 +16,8 @@ const PROJECT_ROOT = path.resolve(
   "..",
 );
 
-type FrameworkId = "react" | "vue" | "svelte" | "vanilla";
-type Command = "check" | FrameworkId | "all";
+type PackageId = "core" | "react" | "vue" | "svelte" | "vanilla";
+type Command = "check" | PackageId | "all";
 
 type PackageJson = {
   name?: string;
@@ -31,7 +32,7 @@ type PackageJson = {
 };
 
 type PackageConfig = {
-  id: FrameworkId;
+  id: PackageId;
   label: string;
   dirName: string;
   expectedName: string;
@@ -40,12 +41,18 @@ type PackageConfig = {
   manifest: PackageJson;
 };
 
-const FRAMEWORKS: Array<{
-  id: FrameworkId;
+const PACKAGES: Array<{
+  id: PackageId;
   label: string;
   dirName: string;
   expectedName: string;
 }> = [
+  {
+    id: "core",
+    label: "Core",
+    dirName: "core",
+    expectedName: "@zealakit/disclosure",
+  },
   {
     id: "react",
     label: "React",
@@ -77,6 +84,7 @@ const VERSION_RE = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 function printHelp(): void {
   console.log(`Usage:
   pnpm npm:publish:check
+  pnpm npm:publish:core
   pnpm npm:publish:react
   pnpm npm:publish:vue
   pnpm npm:publish:svelte
@@ -84,14 +92,15 @@ function printHelp(): void {
   pnpm npm:publish:all
 
 Or:
-  node --strip-types scripts/npm-publish.ts <check|react|vue|svelte|vanilla|all>
+  node --strip-types scripts/npm-publish.ts <check|core|react|vue|svelte|vanilla|all>
 
 check    Run pre-publish validation for all packages (no publish)
+core     Validate, build, and publish @zealakit/disclosure
 react    Validate, build, and publish @zealakit/disclosure-react
 vue      Validate, build, and publish @zealakit/disclosure-vue
 svelte   Validate, build, and publish @zealakit/disclosure-svelte
 vanilla  Validate, build, and publish @zealakit/disclosure-vanilla
-all      Publish react → vue → svelte → vanilla sequentially (stops on first failure)
+all      Publish core → react → vue → svelte → vanilla sequentially (stops on first failure)
 `);
 }
 
@@ -103,6 +112,7 @@ function parseCommand(argv: string[]): Command {
   const command = argv[0];
   if (
     command === "check" ||
+    command === "core" ||
     command === "react" ||
     command === "vue" ||
     command === "svelte" ||
@@ -115,7 +125,7 @@ function parseCommand(argv: string[]): Command {
   fail(
     command
       ? `Unknown command "${command}".`
-      : "Missing command. Pass check, react, vue, svelte, vanilla, or all.",
+      : "Missing command. Pass check, core, react, vue, svelte, vanilla, or all.",
   );
 }
 
@@ -131,8 +141,8 @@ function readJson(filePath: string): PackageJson {
   }
 }
 
-function getPackageConfig(id: FrameworkId): PackageConfig {
-  const meta = FRAMEWORKS.find((item) => item.id === id);
+function getPackageConfig(id: PackageId): PackageConfig {
+  const meta = PACKAGES.find((item) => item.id === id);
   if (!meta) {
     fail(`Unknown package id "${id}".`);
   }
@@ -304,8 +314,68 @@ function previewPackage(pkg: PackageConfig): void {
   runInherited("npm", ["pack", "--dry-run"], pkg.packageDir);
 }
 
+function packCleanTarball(pkg: PackageConfig, destDir: string): string {
+  const name = pkg.manifest.name as string;
+  runInherited(
+    "pnpm",
+    ["--filter", name, "pack", "--pack-destination", destDir],
+    PROJECT_ROOT,
+  );
+  const tarballs = fs
+    .readdirSync(destDir)
+    .filter((entry) => entry.endsWith(".tgz"));
+  if (tarballs.length !== 1) {
+    fail(`Expected 1 packed tarball for ${name}, found ${tarballs.length}.`);
+  }
+  const tarball = path.join(destDir, tarballs[0]);
+  const staging = fs.mkdtempSync(path.join(destDir, ".strip-dev-"));
+  try {
+    runInherited("tar", ["-xzf", tarball, "-C", staging], PROJECT_ROOT);
+    const pkgRoot = path.join(staging, "package");
+    const manifestPath = path.join(pkgRoot, "package.json");
+    const manifest = JSON.parse(
+      fs.readFileSync(manifestPath, "utf8"),
+    ) as Record<string, unknown>;
+    delete manifest.devDependencies;
+    for (const section of [
+      "dependencies",
+      "peerDependencies",
+      "optionalDependencies",
+    ] as const) {
+      const deps = manifest[section] as Record<string, string> | undefined;
+      for (const [dep, range] of Object.entries(deps ?? {})) {
+        if (/^(workspace|link|file):/.test(range)) {
+          fail(
+            `${name}: ${section}.${dep} has unresolved protocol "${range}" in packed manifest.`,
+          );
+        }
+      }
+    }
+    fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+    fs.rmSync(tarball);
+    runInherited(
+      "npm",
+      ["pack", pkgRoot, "--ignore-scripts", "--pack-destination", destDir],
+      PROJECT_ROOT,
+    );
+    return path.join(destDir, tarballs[0]);
+  } finally {
+    fs.rmSync(staging, { recursive: true, force: true });
+  }
+}
+
 function publishPackage(pkg: PackageConfig): void {
-  runInherited("npm", ["publish", "--access", "public"], pkg.packageDir);
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "disclosure-publish-"));
+  try {
+    const tarball = packCleanTarball(pkg, tempDir);
+    runInherited(
+      "npm",
+      ["publish", tarball, "--access", "public"],
+      PROJECT_ROOT,
+    );
+  } finally {
+    fs.rmSync(tempDir, { recursive: true, force: true });
+  }
 }
 
 function logStep(current: number, total: number, message: string): void {
@@ -352,8 +422,8 @@ function main(): void {
   console.log(`repository: ${PROJECT_ROOT}`);
 
   if (command === "check") {
-    for (const framework of FRAMEWORKS) {
-      preparePackage(getPackageConfig(framework.id), { publish: false });
+    for (const pkgMeta of PACKAGES) {
+      preparePackage(getPackageConfig(pkgMeta.id), { publish: false });
     }
     console.log("\nAll package checks passed. Nothing was published.");
     return;
@@ -361,8 +431,8 @@ function main(): void {
 
   if (command === "all") {
     const published: string[] = [];
-    for (const framework of FRAMEWORKS) {
-      const pkg = getPackageConfig(framework.id);
+    for (const pkgMeta of PACKAGES) {
+      const pkg = getPackageConfig(pkgMeta.id);
       try {
         preparePackage(pkg, { publish: true });
         published.push(`${pkg.manifest.name}@${pkg.manifest.version}`);

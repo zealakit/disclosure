@@ -17,8 +17,7 @@ import {
   DEFAULT_ANIMATION_EASING,
 } from "../dist/index.js";
 import { assertMatchObject } from "./support/dom.ts";
-// The animation config lives in the private core; the built adapter vendors it.
-import { normalizeAnimationConfig } from "../dist/vendor/core/animation.js";
+import { normalizeAnimationConfig } from "@zealakit/disclosure";
 afterEach(() => {
   cleanup();
 });

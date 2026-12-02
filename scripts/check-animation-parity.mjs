@@ -27,7 +27,7 @@ for (const name of adapters) {
   const copy = join(root, "packages", name, "src", "animation.ts");
   if (existsSync(copy)) {
     fail(
-      `packages/${name}/src/animation.ts exists again; import it from @zealakit/disclosure-core`,
+      `packages/${name}/src/animation.ts exists again; import it from @zealakit/disclosure`,
     );
   }
 }

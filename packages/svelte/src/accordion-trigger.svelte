@@ -1,5 +1,5 @@
 <script lang="ts">
-import { nextTriggerIndex } from "@zealakit/disclosure-core";
+import { nextTriggerIndex } from "@zealakit/disclosure";
 import {
   getAccordionContext,
   getAccordionItemContext,

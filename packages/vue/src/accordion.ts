@@ -19,7 +19,7 @@ import {
   nextMultipleValue,
   nextSingleValue,
   normalizeAnimationConfig,
-} from "@zealakit/disclosure-core";
+} from "@zealakit/disclosure";
 
 export const Accordion = defineComponent({
   name: "Accordion",

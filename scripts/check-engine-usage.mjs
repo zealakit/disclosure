@@ -23,7 +23,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const rootDir = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const PACKAGES = ["vanilla", "react", "vue", "svelte"];
+const PACKAGES = ["core", "vanilla", "react", "vue", "svelte"];
 const ENGINE = "@zealakit/ui-engine";
 const PUBLIC_SUBPATHS = new Set([
   ENGINE,
@@ -115,12 +115,8 @@ for (const name of PACKAGES) {
     .filter((file) => file.endsWith(".js"))
     .map((file) => readFileSync(file, "utf8"))
     .join("\n");
-  // An adapter vendors Core into its tarball, so depending on Core means using
-  // the engine the Core imports (spec §2.2, NP5).
-  // The vendored Core's declaration files also name the engine: the animation
-  // timing types come from @zealakit/ui-engine/presence (E37), so a type-only
-  // peer of every adapter is allowed without a source import.
-  // Reason: 00-E4, user 2026-11-26.
+  // Adapters depend on `@zealakit/disclosure` as a peer and pass through its
+  // `@zealakit/ui-engine` peer (Decision 4 Option A).
   const distTypesText = walk(path.join(packageDir, "dist"))
     .filter((file) => file.endsWith(".d.ts"))
     .map((file) => readFileSync(file, "utf8"))
@@ -129,7 +125,7 @@ for (const name of PACKAGES) {
     srcText.includes(ENGINE) ||
     /@zealakit\/ui-engine/.test(distText) ||
     /@zealakit\/ui-engine/.test(distTypesText) ||
-    manifest.dependencies?.["@zealakit/disclosure-core"] !== undefined;
+    manifest.peerDependencies?.["@zealakit/disclosure"] !== undefined;
 
   // Manifest rules (NS1, spec §2.2).
   if (published && importsEngine) {
@@ -172,10 +168,7 @@ for (const name of PACKAGES) {
         "NS1",
         `${name}: lists ${ENGINE} in dependencies; it must be a peer`,
       );
-    } else if (
-      dependency.startsWith("@zealakit/") &&
-      dependency !== "@zealakit/disclosure-core"
-    ) {
+    } else if (dependency.startsWith("@zealakit/")) {
       fail(
         "NS1",
         `${name}: lists ${dependency} in dependencies; cross-component deps are peers only`,

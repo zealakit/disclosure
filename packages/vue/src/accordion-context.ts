@@ -1,5 +1,5 @@
 import type { InjectionKey, Ref } from "vue";
-import type { ResolvedAnimationConfig } from "@zealakit/disclosure-core";
+import type { ResolvedAnimationConfig } from "@zealakit/disclosure";
 
 export type AccordionContextValue = {
   type: "single" | "multiple";

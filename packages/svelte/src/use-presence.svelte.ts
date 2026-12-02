@@ -8,7 +8,7 @@ import {
   nextPresenceState,
   resolveAnimated,
   type PresenceState,
-} from "@zealakit/disclosure-core";
+} from "@zealakit/disclosure";
 
 export type PresenceOptions = {
   open: () => boolean;
@@ -27,7 +27,7 @@ export type Presence = {
  * Tracks mount/present state so content can stay mounted while its
  * close animation runs. Must be called during component initialisation.
  *
- * The rules live in `@zealakit/disclosure-core`; this is the Svelte state
+ * The rules live in `@zealakit/disclosure`; this is the Svelte state
  * container plus its frame scheduling (07-2 Step 2).
  */
 export function createPresence(options: PresenceOptions): Presence {

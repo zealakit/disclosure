@@ -3,8 +3,8 @@ import {
   AccordionContextKey,
   AccordionItemContextKey,
 } from "./accordion-context.js";
-import { getAnimationStyle } from "@zealakit/disclosure-core";
-import { ensureCollapsibleStyles } from "@zealakit/disclosure-core";
+import { getAnimationStyle } from "@zealakit/disclosure";
+import { ensureCollapsibleStyles } from "@zealakit/disclosure";
 import { usePresence } from "./use-presence.js";
 
 export const AccordionContent = defineComponent({

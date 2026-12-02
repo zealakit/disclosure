@@ -4,7 +4,7 @@ import {
   nextSingleValue,
   nextTriggerIndex,
   normalizeAnimationConfig,
-} from "@zealakit/disclosure-core";
+} from "@zealakit/disclosure";
 import {
   applyAnimationStyle,
   createPresence,
@@ -17,7 +17,7 @@ import {
   setDisabledAttr,
   type PresenceController,
 } from "./dom.js";
-import { ensureCollapsibleStyles } from "@zealakit/disclosure-core";
+import { ensureCollapsibleStyles } from "@zealakit/disclosure";
 
 export type AccordionInstance = {
   root: HTMLElement;

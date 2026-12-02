@@ -9,12 +9,12 @@ import {
 import {
   getAnimationStyle,
   normalizeAnimationConfig,
-} from "@zealakit/disclosure-core";
+} from "@zealakit/disclosure";
 import {
   CollapsibleContext,
   useCollapsibleContext,
 } from "./collapsible-context.js";
-import { ensureCollapsibleStyles } from "@zealakit/disclosure-core";
+import { ensureCollapsibleStyles } from "@zealakit/disclosure";
 import type {
   CollapsibleContentProps,
   CollapsibleProps,

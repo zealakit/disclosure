@@ -9,7 +9,7 @@ const base = "https://github.com/zealakit/disclosure/blob/main";
 const files = ["README.md", "README_VI.md", "README_CN.md"];
 const units = [
   { dir: "", name: "Zealakit Disclosure" },
-  ...["vanilla", "react", "vue", "svelte"].map((pkg) => ({
+  ...["core", "vanilla", "react", "vue", "svelte"].map((pkg) => ({
     dir: `packages/${pkg}`,
     name: JSON.parse(
       readFileSync(join(root, "packages", pkg, "package.json"), "utf8"),

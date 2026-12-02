@@ -1,5 +1,5 @@
 import type { InjectionKey } from "vue";
-import type { ResolvedAnimationConfig } from "@zealakit/disclosure-core";
+import type { ResolvedAnimationConfig } from "@zealakit/disclosure";
 
 export type CollapsibleContextValue = {
   open: boolean;

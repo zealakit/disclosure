@@ -9,7 +9,7 @@ import {
   nextPresenceState,
   resolveAnimated,
   type PresenceState,
-} from "@zealakit/disclosure-core";
+} from "@zealakit/disclosure";
 
 export function usePresence(
   open: Ref<boolean>,

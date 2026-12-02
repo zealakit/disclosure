@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import type { ResolvedAnimationConfig } from "@zealakit/disclosure-core";
+import type { ResolvedAnimationConfig } from "@zealakit/disclosure";
 
 export type CollapsibleContextValue = {
   open: boolean;

@@ -1,10 +1,9 @@
 /**
- * Internal, framework-free kernel for every Disclosure adapter.
+ * Framework-free core for Zealakit Disclosure.
  *
- * Private by contract: the package is never published. Each adapter vendors the
- * build into its own `dist/vendor/core` at build time (see
- * `scripts/vendor-core.mjs`), so a packed adapter is self-contained and no
- * published package lists this one as a dependency.
+ * Provides the shared animation config, injected styles, accordion value model,
+ * presence rules, and keyboard navigation rules used by all framework adapters
+ * and available directly for headless usage.
  */
 export * from "./animation.js";
 export * from "./accordion-value.js";

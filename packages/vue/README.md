@@ -14,12 +14,11 @@ Apply padding, borders, and backgrounds via `class` on `CollapsibleContent` / `A
 ## Install
 
 ```bash
-npm i @zealakit/disclosure-vue
-npm i @zealakit/ui-engine   # peer
-# or: pnpm add / yarn add / bun add
+pnpm add @zealakit/disclosure @zealakit/disclosure-vue @zealakit/ui-engine
+# or: npm i / yarn add / bun add
 ```
 
-Peer dependencies: `vue` (^3.5), `@zealakit/ui-engine` (`^1.0.0-beta.1`).
+Peer dependencies: `vue` (^3.5), `@zealakit/disclosure`, `@zealakit/ui-engine` (`^1.0.0-beta.1`).
 
 ## Collapsible
 

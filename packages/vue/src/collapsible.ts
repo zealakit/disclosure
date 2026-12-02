@@ -14,7 +14,7 @@ import {
 import {
   type AnimationSetting,
   normalizeAnimationConfig,
-} from "@zealakit/disclosure-core";
+} from "@zealakit/disclosure";
 import {
   CollapsibleContextKey,
   type CollapsibleContextValue,

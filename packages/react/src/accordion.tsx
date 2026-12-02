@@ -31,7 +31,7 @@ import {
   nextSingleValue,
   nextTriggerIndex,
   normalizeAnimationConfig,
-} from "@zealakit/disclosure-core";
+} from "@zealakit/disclosure";
 import { usePresence } from "./use-presence.js";
 
 export type {

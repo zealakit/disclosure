@@ -1,5 +1,5 @@
 import { createContext, useContext, type RefObject } from "react";
-import type { ResolvedAnimationConfig } from "@zealakit/disclosure-core";
+import type { ResolvedAnimationConfig } from "@zealakit/disclosure";
 
 export type AccordionContextValue = {
   type: "single" | "multiple";

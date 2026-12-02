@@ -6,7 +6,7 @@ import {
   nextSingleValue,
   normalizeAnimationConfig,
   type AnimationSetting,
-} from "@zealakit/disclosure-core";
+} from "@zealakit/disclosure";
 import { setAccordionContext } from "./accordion-context.js";
 
 type Props = {

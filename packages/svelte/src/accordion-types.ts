@@ -1,4 +1,4 @@
-import type { AnimationSetting } from "@zealakit/disclosure-core";
+import type { AnimationSetting } from "@zealakit/disclosure";
 
 export type {
   AnimationConfig,
@@ -6,7 +6,7 @@ export type {
   AnimationSetting,
   AnimationTimingFunction,
   ResolvedAnimationConfig,
-} from "@zealakit/disclosure-core";
+} from "@zealakit/disclosure";
 
 type AccordionSharedProps = {
   /**

@@ -44,13 +44,14 @@
     },
     "./package.json": "./package.json"
   },
+  "dependencies": {},
   "devDependencies": {
-    "@zealakit/disclosure-core": "workspace:^",
+    "@zealakit/disclosure": "workspace:^",
     "@zealakit/ui-engine": "^1.0.0-beta.1",
     "happy-dom": "^21.0.4"
   },
   "scripts": {
-    "build": "rm -rf dist && tsc -p tsconfig.json && node ../../scripts/vendor-core.mjs packages/vanilla",
+    "build": "rm -rf dist && tsc -p tsconfig.json",
     "dev": "tsc -p tsconfig.json --watch",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tests/tsconfig.json --noEmit",
     "test": "pnpm build && node --import ./tests/setup.ts --test tests/*.test.ts",
@@ -65,6 +66,7 @@
     "access": "public"
   },
   "peerDependencies": {
+    "@zealakit/disclosure": "workspace:^",
     "@zealakit/ui-engine": "^1.0.0-beta.1"
   }
 }
