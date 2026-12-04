@@ -243,6 +243,75 @@ describe("@zealakit/disclosure-vanilla Collapsible", () => {
     assert.ok(document.body.textContent.includes("Panel"));
   });
 
+  test("[TEST-DC-04] destroy unwraps content wrapper and restores class and style", () => {
+    mount(`
+      <div data-disclosure data-default-open="true" data-animation-duration="250">
+        <button type="button" data-disclosure-trigger>Toggle</button>
+        <div data-disclosure-content class="panel-chrome" style="padding: 12px; color: red;">
+          <span>Panel</span>
+        </div>
+      </div>
+    `);
+    const controller = createDisclosure();
+    const content = must(
+      document.querySelector("[data-disclosure-content]"),
+      "disclosure content",
+    ) as HTMLElement;
+
+    assert.ok(content.querySelector("[data-collapsible-content-wrapper]"));
+    assert.equal(content.className, "");
+
+    controller.destroy();
+    assert.equal(
+      content.querySelector("[data-collapsible-content-wrapper]"),
+      null,
+    );
+    assert.equal(content.className, "panel-chrome");
+    assert.equal(content.style.padding, "12px");
+    assert.equal(content.style.color, "red");
+    assert.equal(
+      content.style.getPropertyValue("--collapsible-animation-duration"),
+      "",
+    );
+    assert.ok(content.textContent?.includes("Panel"));
+  });
+
+  test("[TEST-DC-01] zero-duration animation detaches immediately on close", () => {
+    mount(`
+      <div data-disclosure data-default-open="true" data-animation-duration="0">
+        <button type="button" data-disclosure-trigger>Toggle</button>
+        <div data-disclosure-content>Panel</div>
+      </div>
+    `);
+    createDisclosure();
+    const trigger = must(document.querySelector("button"), "trigger button");
+    assert.ok(document.body.textContent.includes("Panel"));
+
+    click(trigger);
+    assert.ok(!document.body.textContent.includes("Panel"));
+  });
+
+  test("[TEST-DC-01] exit fallback timeout detaches when transitionend never fires", async () => {
+    mount(`
+      <div style="display: none">
+        <div data-disclosure data-default-open="true" data-animation-duration="20" data-animation-delay="0">
+          <button type="button" data-disclosure-trigger>Toggle</button>
+          <div data-disclosure-content>Panel</div>
+        </div>
+      </div>
+    `);
+    createDisclosure();
+    const trigger = must(document.querySelector("button"), "trigger button");
+    assert.ok(document.body.textContent.includes("Panel"));
+
+    click(trigger);
+    assert.ok(document.body.textContent.includes("Panel"));
+
+    await waitFor(() => {
+      assert.ok(!document.body.textContent.includes("Panel"));
+    }, 500);
+  });
+
   test("avoids duplicate initialization", () => {
     mount(`
       <div data-disclosure data-animation="false">

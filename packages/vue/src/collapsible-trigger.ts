@@ -1,10 +1,19 @@
-import { computed, defineComponent, h, inject, mergeProps } from "vue";
+import {
+  computed,
+  defineComponent,
+  h,
+  inject,
+  mergeProps,
+  onBeforeUnmount,
+  watch,
+} from "vue";
 import { CollapsibleContextKey } from "./collapsible-context.js";
 
 export const CollapsibleTrigger = defineComponent({
   name: "CollapsibleTrigger",
   inheritAttrs: false,
   props: {
+    id: { type: String, default: undefined },
     disabled: { type: Boolean, default: undefined },
   },
   setup(props, { attrs, slots }) {
@@ -20,6 +29,18 @@ export const CollapsibleTrigger = defineComponent({
       Boolean(props.disabled ?? context.disabled),
     );
 
+    watch(
+      () => props.id,
+      (id) => {
+        context.setTriggerId(id);
+      },
+      { immediate: true },
+    );
+
+    onBeforeUnmount(() => {
+      context.setTriggerId(undefined);
+    });
+
     const handleClick = (event: MouseEvent) => {
       if (event.defaultPrevented || isDisabled.value) {
         return;
@@ -32,7 +53,7 @@ export const CollapsibleTrigger = defineComponent({
         "button",
         mergeProps(attrs, {
           type: "button",
-          id: (attrs.id as string | undefined) ?? context.triggerId,
+          id: props.id ?? context.triggerId,
           "aria-expanded": context.open,
           "aria-controls": context.contentId,
           disabled: isDisabled.value,

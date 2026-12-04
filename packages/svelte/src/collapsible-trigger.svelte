@@ -22,6 +22,14 @@ let {
 const context = getCollapsibleContext();
 const isDisabled = $derived(disabledProp ?? context.disabled);
 
+$effect.pre(() => {
+  const customId = id;
+  context.setTriggerId(customId);
+  return () => {
+    context.setTriggerId(undefined);
+  };
+});
+
 function handleClick(event: MouseEvent) {
   onclick?.(event);
   if (event.defaultPrevented || isDisabled) {

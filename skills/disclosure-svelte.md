@@ -18,10 +18,10 @@ Disclosure provides **headless** Collapsible and Accordion primitives for **Svel
 Use Svelte 5 runes (`$state`, `$bindable`) and `bind:` — do not apply React or Vue conventions.
 
 ```bash
-npm i @zealakit/disclosure-svelte
+npm i @zealakit/disclosure-svelte @zealakit/disclosure @zealakit/ui-engine
 ```
 
-Peer dependency: `svelte` (^5.20.0).
+Peer dependencies: `svelte` (^5.20.0), `@zealakit/disclosure`, `@zealakit/ui-engine`.
 
 ## Import
 

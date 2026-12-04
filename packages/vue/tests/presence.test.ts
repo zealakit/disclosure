@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, mock, test } from "node:test";
-import { createSSRApp, h } from "vue";
+import { createSSRApp, h, nextTick } from "vue";
 import { renderToString } from "vue/server-renderer";
 import {
   Collapsible,
@@ -299,5 +299,43 @@ describe("[DS-PRES] presence in the Vue adapter", () => {
     assertNoAttr(element, "hidden");
     assertNoAttr(element, "data-animated");
     assert.ok(element?.textContent?.includes("Panel"));
+  });
+
+  test("[TEST-DC-01] animation duration 0 unmounts immediately on close", async () => {
+    render({
+      components: { Collapsible, CollapsibleTrigger, CollapsibleContent },
+      template: `
+        <Collapsible default-open :animation="{ duration: 0 }">
+          <CollapsibleTrigger>Toggle</CollapsibleTrigger>
+          <CollapsibleContent>Panel</CollapsibleContent>
+        </Collapsible>
+      `,
+    });
+    assertConnected(content());
+
+    await click(getByRole("button", { name: "Toggle" }));
+    assert.equal(content(), null, "zero-duration close unmounts immediately");
+  });
+
+  test("[TEST-DC-01] exit fallback timeout unmounts when transitionend never fires", async () => {
+    render({
+      components: { Collapsible, CollapsibleTrigger, CollapsibleContent },
+      template: `
+        <div style="display: none">
+          <Collapsible default-open :animation="{ duration: 20, delay: 0 }">
+            <CollapsibleTrigger>Toggle</CollapsibleTrigger>
+            <CollapsibleContent>Panel</CollapsibleContent>
+          </Collapsible>
+        </div>
+      `,
+    });
+    assertConnected(content());
+
+    await click(getByRole("button", { name: "Toggle" }));
+    assertConnected(content());
+
+    await new Promise((resolve) => setTimeout(resolve, 120));
+    await nextTick();
+    assert.equal(content(), null);
   });
 });

@@ -413,3 +413,18 @@ test("[APG-disclosure-3] collapsed force-mounted content is hidden", () => {
   fireEvent.click(screen.getByRole("button", { name: "Toggle" }));
   assertNoAttr(content, "hidden");
 });
+
+test("[TEST-DC-03] consumer-supplied id on CollapsibleContent syncs trigger aria-controls", () => {
+  render(
+    h(
+      Collapsible,
+      { defaultOpen: true, animation: false },
+      h(CollapsibleTrigger, { id: "custom-col-trigger" }, "Toggle"),
+      h(CollapsibleContent, { id: "custom-col-content" }, "Panel"),
+    ),
+  );
+  const trigger = screen.getByRole("button", { name: "Toggle" });
+  assertAttr(trigger, "id", "custom-col-trigger");
+  assertAttr(trigger, "aria-controls", "custom-col-content");
+  assert.ok(document.getElementById("custom-col-content"));
+});

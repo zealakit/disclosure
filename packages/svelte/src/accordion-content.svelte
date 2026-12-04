@@ -34,6 +34,16 @@ const presence = createPresence({
   open: () => item.open,
   animated: () => accordion.animation.enabled,
   forceMount: () => forceMount,
+  duration: () => accordion.animation.duration,
+  delay: () => accordion.animation.delay,
+});
+
+$effect.pre(() => {
+  const customId = id;
+  item.setContentId(customId);
+  return () => {
+    item.setContentId(undefined);
+  };
 });
 
 const animationStyle = $derived(getAnimationStyleText(accordion.animation));

@@ -29,6 +29,10 @@ export const AccordionItem = defineComponent({
     }
 
     const reactId = useId();
+    const defaultTriggerId = `accordion-trigger-${reactId}`;
+    const defaultContentId = `accordion-content-${reactId}`;
+    const customTriggerId = ref<string | undefined>(undefined);
+    const customContentId = ref<string | undefined>(undefined);
     const triggerEl = ref<HTMLButtonElement | null>(null);
 
     const open = computed(() => accordion.isItemOpen(props.value));
@@ -46,9 +50,19 @@ export const AccordionItem = defineComponent({
       get disabled() {
         return disabled.value;
       },
-      contentId: `accordion-content-${reactId}`,
-      triggerId: `accordion-trigger-${reactId}`,
+      get contentId() {
+        return customContentId.value ?? defaultContentId;
+      },
+      get triggerId() {
+        return customTriggerId.value ?? defaultTriggerId;
+      },
       triggerEl,
+      setContentId(id: string | undefined) {
+        customContentId.value = id;
+      },
+      setTriggerId(id: string | undefined) {
+        customTriggerId.value = id;
+      },
     };
 
     provide(AccordionItemContextKey, itemContext);

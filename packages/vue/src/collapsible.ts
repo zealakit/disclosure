@@ -39,6 +39,10 @@ export const Collapsible = defineComponent({
   setup(props, { attrs, slots, emit }) {
     const instance = getCurrentInstance();
     const reactId = useId();
+    const defaultTriggerId = `collapsible-trigger-${reactId}`;
+    const defaultContentId = `collapsible-content-${reactId}`;
+    const customTriggerId = ref<string | undefined>(undefined);
+    const customContentId = ref<string | undefined>(undefined);
     const uncontrolledOpen = ref(props.defaultOpen);
 
     const isControlled = () => instance?.vnode.props?.open !== undefined;
@@ -53,14 +57,24 @@ export const Collapsible = defineComponent({
       open: resolvedOpen.value,
       disabled: props.disabled,
       animation: animation.value,
-      contentId: `collapsible-content-${reactId}`,
-      triggerId: `collapsible-trigger-${reactId}`,
+      get contentId() {
+        return customContentId.value ?? defaultContentId;
+      },
+      get triggerId() {
+        return customTriggerId.value ?? defaultTriggerId;
+      },
       setOpen(next: boolean) {
         if (!isControlled()) {
           uncontrolledOpen.value = next;
         }
         emit("update:open", next);
         emit("openChange", next);
+      },
+      setContentId(id: string | undefined) {
+        customContentId.value = id;
+      },
+      setTriggerId(id: string | undefined) {
+        customTriggerId.value = id;
       },
     });
 

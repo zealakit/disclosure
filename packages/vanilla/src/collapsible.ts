@@ -9,6 +9,7 @@ import {
   queryOwned,
   setDataState,
   setDisabledAttr,
+  unwrapContentWrapper,
 } from "./dom.js";
 import { ensureCollapsibleStyles } from "@zealakit/disclosure";
 
@@ -67,6 +68,8 @@ export function initCollapsible(root: HTMLElement): CollapsibleInstance {
     content,
     animated: animation.enabled,
     forceMount,
+    duration: animation.duration,
+    delay: animation.delay,
     getOpen: () => open,
   });
 
@@ -110,6 +113,7 @@ export function initCollapsible(root: HTMLElement): CollapsibleInstance {
       // Keep author-provided aria-controls / ids.
       content.removeAttribute("data-slot");
       content.removeAttribute("data-state");
+      unwrapContentWrapper(content);
     },
   };
 }

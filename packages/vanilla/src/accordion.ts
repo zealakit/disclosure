@@ -15,6 +15,7 @@ import {
   queryOwned,
   setDataState,
   setDisabledAttr,
+  unwrapContentWrapper,
   type PresenceController,
 } from "./dom.js";
 import { ensureCollapsibleStyles } from "@zealakit/disclosure";
@@ -217,6 +218,8 @@ export function initAccordion(root: HTMLElement): AccordionInstance {
       content,
       animated: animation.enabled,
       forceMount: parseBooleanAttribute(content, "data-force-mount", false),
+      duration: animation.duration,
+      delay: animation.delay,
       getOpen: () => isItemOpen(value),
     });
 
@@ -287,6 +290,7 @@ export function initAccordion(root: HTMLElement): AccordionInstance {
         item.content.removeAttribute("data-state");
         item.content.removeAttribute("role");
         item.content.removeAttribute("aria-labelledby");
+        unwrapContentWrapper(item.content);
       }
       root.removeAttribute("data-slot");
       root.removeAttribute("data-orientation");

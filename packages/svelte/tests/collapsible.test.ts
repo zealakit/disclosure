@@ -5,6 +5,8 @@ import AnimationOptionFixture from "./fixtures/animation-option.svelte";
 import BasicFixture from "./fixtures/basic.svelte";
 import ContentChromeFixture from "./fixtures/content-chrome.svelte";
 import ControlledFixture from "./fixtures/controlled.svelte";
+import CustomIdsFixture from "./fixtures/custom-ids.svelte";
+import OneWayControlledFixture from "./fixtures/one-way-controlled.svelte";
 import DisabledFixture from "./fixtures/disabled.svelte";
 import ForceMountFixture from "./fixtures/force-mount.svelte";
 import NestedFixture from "./fixtures/nested.svelte";
@@ -291,4 +293,22 @@ test("[APG-disclosure-3] collapsed force-mounted content is hidden", async () =>
 
   await click(getByRole("button", { name: "Toggle" }));
   assertNoAttr(content, "hidden");
+});
+
+test("[TEST-DC-03] consumer-supplied id on CollapsibleContent syncs trigger aria-controls", () => {
+  render(CustomIdsFixture);
+  const trigger = getByRole("button", { name: "Toggle" });
+  assertAttr(trigger, "id", "svelte-col-trigger");
+  assertAttr(trigger, "aria-controls", "svelte-col-content");
+  assert.ok(document.getElementById("svelte-col-content"));
+});
+
+test("[TEST-DC-04] one-way controlled open prop rejects mutation when parent does not update", async () => {
+  const onOpenChange = mock.fn();
+  render(OneWayControlledFixture, { props: { onOpenChange } });
+  const trigger = getByRole("button", { name: "Toggle One-Way" });
+  await click(trigger);
+  assertCalledWith(onOpenChange, true);
+  assertAttr(trigger, "aria-expanded", "false");
+  assert.equal(queryByText("One-Way Panel"), null);
 });

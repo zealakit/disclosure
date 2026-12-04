@@ -30,6 +30,16 @@ const presence = createPresence({
   open: () => context.open,
   animated: () => context.animation.enabled,
   forceMount: () => forceMount,
+  duration: () => context.animation.duration,
+  delay: () => context.animation.delay,
+});
+
+$effect.pre(() => {
+  const customId = id;
+  context.setContentId(customId);
+  return () => {
+    context.setContentId(undefined);
+  };
 });
 
 const animationStyle = $derived(getAnimationStyleText(context.animation));

@@ -2,6 +2,8 @@ import {
   useCallback,
   useEffect,
   useId,
+  useLayoutEffect,
+  useMemo,
   useState,
   type CSSProperties,
   type MouseEvent,
@@ -21,6 +23,9 @@ import type {
   CollapsibleTriggerProps,
 } from "./collapsible-types.js";
 import { usePresence } from "./use-presence.js";
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 export type {
   CollapsibleContentProps,
@@ -48,8 +53,16 @@ function CollapsibleRoot({
   const animation = normalizeAnimationConfig(animationProp);
 
   const reactId = useId();
-  const triggerId = `collapsible-trigger-${reactId}`;
-  const contentId = `collapsible-content-${reactId}`;
+  const defaultTriggerId = `collapsible-trigger-${reactId}`;
+  const defaultContentId = `collapsible-content-${reactId}`;
+  const [customTriggerId, setCustomTriggerId] = useState<string | undefined>(
+    undefined,
+  );
+  const [customContentId, setCustomContentId] = useState<string | undefined>(
+    undefined,
+  );
+  const triggerId = customTriggerId ?? defaultTriggerId;
+  const contentId = customContentId ?? defaultContentId;
 
   const setOpen = useCallback(
     (next: boolean) => {
@@ -61,17 +74,33 @@ function CollapsibleRoot({
     [isControlled, onOpenChange],
   );
 
+  const { enabled, duration, delay, easing } = animation;
+  const contextValue = useMemo(
+    () => ({
+      open,
+      disabled,
+      animation: { enabled, duration, delay, easing },
+      contentId,
+      triggerId,
+      setOpen,
+      setContentId: setCustomContentId,
+      setTriggerId: setCustomTriggerId,
+    }),
+    [
+      open,
+      disabled,
+      enabled,
+      duration,
+      delay,
+      easing,
+      contentId,
+      triggerId,
+      setOpen,
+    ],
+  );
+
   return (
-    <CollapsibleContext.Provider
-      value={{
-        open,
-        disabled,
-        animation,
-        contentId,
-        triggerId,
-        setOpen,
-      }}
-    >
+    <CollapsibleContext.Provider value={contextValue}>
       <div
         {...props}
         data-slot="collapsible"
@@ -96,8 +125,14 @@ function CollapsibleTrigger({
     contentId,
     triggerId,
     setOpen,
+    setTriggerId,
   } = useCollapsibleContext();
   const disabled = disabledProp ?? contextDisabled;
+
+  useIsomorphicLayoutEffect(() => {
+    setTriggerId(props.id);
+    return () => setTriggerId(undefined);
+  }, [props.id, setTriggerId]);
 
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
     onClick?.(event);
@@ -134,11 +169,18 @@ function CollapsibleContent({
   onTransitionEnd,
   ...props
 }: CollapsibleContentProps) {
-  const { open, animation, contentId } = useCollapsibleContext();
+  const { open, animation, contentId, setContentId } = useCollapsibleContext();
   const presence = usePresence(open, {
     animated: animation.enabled,
     forceMount,
+    duration: animation.duration,
+    delay: animation.delay,
   });
+
+  useIsomorphicLayoutEffect(() => {
+    setContentId(id);
+    return () => setContentId(undefined);
+  }, [id, setContentId]);
 
   useEffect(() => {
     ensureCollapsibleStyles();

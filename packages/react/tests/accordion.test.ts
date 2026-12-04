@@ -346,3 +346,86 @@ test("[DS-VAL-1] multiple mode appends then removes, keeping the order", () => {
   fireEvent.click(screen.getByRole("button", { name: "Beta" }));
   assert.deepEqual(changes, [["b"], ["b", "a"], ["a"]]);
 });
+
+test("[TEST-DC-02] dynamic disabled toggle and mid-list insertion preserve DOM keyboard order", () => {
+  function DynamicAccordion({
+    betaDisabled,
+    includeMiddle,
+  }: {
+    betaDisabled: boolean;
+    includeMiddle: boolean;
+  }) {
+    return h(
+      Accordion,
+      { type: "single", animation: false } as never,
+      h(
+        AccordionItem,
+        { value: "a" },
+        h(AccordionTrigger, null, "Alpha"),
+        h(AccordionContent, null, "Alpha content"),
+      ),
+      includeMiddle
+        ? h(
+            AccordionItem,
+            { value: "m" },
+            h(AccordionTrigger, null, "Middle"),
+            h(AccordionContent, null, "Middle content"),
+          )
+        : null,
+      h(
+        AccordionItem,
+        { value: "b", disabled: betaDisabled },
+        h(AccordionTrigger, null, "Beta"),
+        h(AccordionContent, null, "Beta content"),
+      ),
+      h(
+        AccordionItem,
+        { value: "c" },
+        h(AccordionTrigger, null, "Gamma"),
+        h(AccordionContent, null, "Gamma content"),
+      ),
+    );
+  }
+
+  const view = render(
+    h(DynamicAccordion, { betaDisabled: true, includeMiddle: false }),
+  );
+  view.rerender(
+    h(DynamicAccordion, { betaDisabled: false, includeMiddle: true }),
+  );
+
+  const alpha = screen.getByRole("button", { name: "Alpha" });
+  const middle = screen.getByRole("button", { name: "Middle" });
+  const beta = screen.getByRole("button", { name: "Beta" });
+  const gamma = screen.getByRole("button", { name: "Gamma" });
+
+  alpha.focus();
+  fireEvent.keyDown(alpha, { key: "ArrowDown" });
+  assertFocused(middle);
+  fireEvent.keyDown(middle, { key: "ArrowDown" });
+  assertFocused(beta);
+  fireEvent.keyDown(beta, { key: "ArrowDown" });
+  assertFocused(gamma);
+  fireEvent.keyDown(gamma, { key: "ArrowUp" });
+  assertFocused(beta);
+});
+
+test("[TEST-DC-03] consumer-supplied id on AccordionTrigger and AccordionContent syncs ARIA", () => {
+  render(
+    h(
+      Accordion,
+      { type: "single", defaultValue: "a", animation: false } as never,
+      h(
+        AccordionItem,
+        { value: "a" },
+        h(AccordionTrigger, { id: "custom-acc-trigger" }, "Alpha"),
+        h(AccordionContent, { id: "custom-acc-content" }, "Alpha content"),
+      ),
+    ),
+  );
+  const trigger = screen.getByRole("button", { name: "Alpha" });
+  const content = document.getElementById("custom-acc-content");
+  assertAttr(trigger, "id", "custom-acc-trigger");
+  assertAttr(trigger, "aria-controls", "custom-acc-content");
+  assertAttr(content, "aria-labelledby", "custom-acc-trigger");
+});

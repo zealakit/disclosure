@@ -8,6 +8,8 @@ export type CollapsibleContextValue = {
   contentId: string;
   triggerId: string;
   setOpen: (open: boolean) => void;
+  setContentId: (id: string | undefined) => void;
+  setTriggerId: (id: string | undefined) => void;
 };
 
 export const CollapsibleContext = createContext<CollapsibleContextValue | null>(

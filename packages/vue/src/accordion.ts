@@ -63,7 +63,6 @@ export const Accordion = defineComponent({
     );
 
     const triggers = new Map<string, HTMLButtonElement>();
-    const triggerOrder: string[] = [];
 
     const isControlled = () => instance?.vnode.props?.value !== undefined;
 
@@ -146,22 +145,19 @@ export const Accordion = defineComponent({
       registerTrigger(itemValue: string, node: HTMLButtonElement | null) {
         if (node) {
           triggers.set(itemValue, node);
-          if (!triggerOrder.includes(itemValue)) {
-            triggerOrder.push(itemValue);
-          }
         } else {
           triggers.delete(itemValue);
-          const index = triggerOrder.indexOf(itemValue);
-          if (index >= 0) {
-            triggerOrder.splice(index, 1);
-          }
         }
       },
       getEnabledTriggerValues() {
-        return triggerOrder.filter((value) => {
-          const node = triggers.get(value);
-          return Boolean(node && !node.disabled);
-        });
+        return Array.from(triggers.entries())
+          .filter(([, node]) => !node.disabled)
+          .sort(([, a], [, b]) =>
+            a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING
+              ? -1
+              : 1,
+          )
+          .map(([value]) => value);
       },
       focusTrigger(itemValue: string) {
         triggers.get(itemValue)?.focus();

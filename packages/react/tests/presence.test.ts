@@ -287,4 +287,34 @@ describe("[DS-PRES] presence in the React adapter", () => {
       cleanup();
     }
   });
+
+  test("[TEST-DC-01] animation={{ duration: 0 }} unmounts immediately on close", () => {
+    render(tree({ defaultOpen: true, animation: { duration: 0 } }));
+    assertConnected(content());
+
+    fireEvent.click(screen.getByRole("button", { name: "Toggle" }));
+    assert.equal(content(), null, "zero-duration close unmounts immediately");
+  });
+
+  test("[TEST-DC-01] exit fallback timeout unmounts when transitionend never fires (display: none)", async () => {
+    render(
+      h(
+        "div",
+        { style: { display: "none" } },
+        tree({ defaultOpen: true, animation: { duration: 20, delay: 0 } }),
+      ),
+    );
+    assertConnected(content());
+
+    const trigger = document.querySelector(
+      '[data-slot="collapsible-trigger"]',
+    ) as HTMLButtonElement;
+    fireEvent.click(trigger);
+    assertConnected(content());
+
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 120));
+    });
+    assert.equal(content(), null);
+  });
 });

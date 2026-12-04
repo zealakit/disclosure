@@ -12,6 +12,7 @@ import {
   isExitTransitionEnd,
   nextPresenceState,
   resolveAnimated,
+  resolveExitTimeoutMs,
   type PresenceState,
 } from "@zealakit/disclosure";
 
@@ -25,13 +26,17 @@ export function usePresence(
   options: {
     animated?: boolean;
     forceMount?: boolean;
+    duration?: number;
+    delay?: number;
   } = {},
 ): PresenceSnapshot & {
   onTransitionEnd: (event: TransitionEvent<HTMLElement>) => void;
 } {
   const animatedProp = options.animated ?? true;
   const forceMount = options.forceMount ?? false;
-  const shouldAnimate = resolveAnimated(animatedProp);
+  const duration = options.duration;
+  const delay = options.delay;
+  const shouldAnimate = resolveAnimated(animatedProp, undefined, duration);
 
   const [state, setState] = useState<PresenceState>(() =>
     initialPresenceState(open, forceMount),
@@ -54,6 +59,23 @@ export function usePresence(
     }
     return undefined;
   }, [open, shouldAnimate, forceMount]);
+
+  const isExiting = !open && !forceMount && shouldAnimate && state.mounted;
+
+  useEffect(() => {
+    if (!isExiting) {
+      return undefined;
+    }
+    const timer = setTimeout(
+      () => {
+        setState((current: PresenceState) =>
+          exitPresenceState(current, { open, forceMount }),
+        );
+      },
+      resolveExitTimeoutMs(duration, delay),
+    );
+    return () => clearTimeout(timer);
+  }, [isExiting, open, forceMount, duration, delay]);
 
   const onTransitionEnd = (event: TransitionEvent<HTMLElement>) => {
     if (!isExitTransitionEnd(event) || !canFinishExit(open, forceMount)) {

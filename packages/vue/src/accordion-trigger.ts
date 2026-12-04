@@ -7,6 +7,7 @@ import {
   inject,
   mergeProps,
   onBeforeUnmount,
+  watch,
 } from "vue";
 import {
   AccordionContextKey,
@@ -17,6 +18,7 @@ export const AccordionTrigger = defineComponent({
   name: "AccordionTrigger",
   inheritAttrs: false,
   props: {
+    id: { type: String, default: undefined },
     disabled: { type: Boolean, default: undefined },
   },
   setup(props, { attrs, slots }) {
@@ -32,6 +34,14 @@ export const AccordionTrigger = defineComponent({
     const isDisabled = computed(() => Boolean(props.disabled ?? item.disabled));
     const isOpen = computed(() => item.open);
 
+    watch(
+      () => props.id,
+      (id) => {
+        item.setTriggerId(id);
+      },
+      { immediate: true },
+    );
+
     const setTriggerRef = (node: Element | ComponentPublicInstance | null) => {
       const button =
         node && "tagName" in node ? (node as HTMLButtonElement) : null;
@@ -40,6 +50,7 @@ export const AccordionTrigger = defineComponent({
     };
 
     onBeforeUnmount(() => {
+      item.setTriggerId(undefined);
       accordion.registerTrigger(item.value, null);
     });
 
@@ -76,7 +87,7 @@ export const AccordionTrigger = defineComponent({
           mergeProps(attrs, {
             ref: setTriggerRef,
             type: "button",
-            id: (attrs.id as string | undefined) ?? item.triggerId,
+            id: props.id ?? item.triggerId,
             "aria-expanded": isOpen.value,
             "aria-controls": item.contentId,
             disabled: isDisabled.value,

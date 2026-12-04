@@ -18,10 +18,10 @@ Disclosure provides **headless** Collapsible and Accordion primitives for React 
 Do **not** reimplement open-state machinery the library already provides.
 
 ```bash
-npm i @zealakit/disclosure-react
+npm i @zealakit/disclosure-react @zealakit/disclosure @zealakit/ui-engine
 ```
 
-Peer dependencies: `react`, `react-dom` (`^18.0.0 || ^19.0.0`).
+Peer dependencies: `react`, `react-dom` (`^18.0.0 || ^19.0.0`), `@zealakit/disclosure`, `@zealakit/ui-engine`.
 
 ## Import
 

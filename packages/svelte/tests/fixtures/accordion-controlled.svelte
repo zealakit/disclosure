@@ -18,8 +18,9 @@ let value = $state<string | null>(null);
   type="single"
   collapsible
   animation={false}
-  bind:value
+  {value}
   onValueChange={(next: string | null) => {
+    value = next;
     onValueChange?.(next);
   }}
 >

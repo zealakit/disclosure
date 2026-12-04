@@ -30,6 +30,14 @@ const item = getAccordionItemContext();
 
 const isDisabled = $derived(disabledProp ?? item.disabled);
 
+$effect.pre(() => {
+  const customId = id;
+  item.setTriggerId(customId);
+  return () => {
+    item.setTriggerId(undefined);
+  };
+});
+
 let node = $state<HTMLButtonElement | null>(null);
 
 $effect(() => {

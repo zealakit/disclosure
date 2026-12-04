@@ -20,6 +20,8 @@ export type AccordionItemContextValue = {
   contentId: string;
   triggerId: string;
   triggerEl: Ref<HTMLButtonElement | null>;
+  setContentId: (id: string | undefined) => void;
+  setTriggerId: (id: string | undefined) => void;
 };
 
 export const AccordionContextKey: InjectionKey<AccordionContextValue> =

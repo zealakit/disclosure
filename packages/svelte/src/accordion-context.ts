@@ -17,8 +17,10 @@ export type AccordionItemContextValue = {
   get value(): string;
   get open(): boolean;
   get disabled(): boolean;
-  contentId: string;
-  triggerId: string;
+  get contentId(): string;
+  get triggerId(): string;
+  setContentId: (id: string | undefined) => void;
+  setTriggerId: (id: string | undefined) => void;
 };
 
 const ACCORDION_CONTEXT = Symbol("zealakit-accordion");
