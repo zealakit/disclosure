@@ -1,6 +1,6 @@
 {
   "name": "disclosure",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "private": true,
   "description": "Accessible, zero-dependency headless disclosure primitives for modern UIs.",
   "keywords": [
@@ -72,9 +72,9 @@
     "check:isolation": "node scripts/check-isolation.mjs"
   },
   "devDependencies": {
-    "@types/node": "^24.19.0",
-    "oxfmt": "0.79.0",
-    "oxlint": "1.94.0",
+    "@types/node": "^26.6.11",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
     "typescript": "^6.0.3"
   }
 }

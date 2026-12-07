@@ -16,7 +16,7 @@ pnpm add @zealakit/disclosure @zealakit/ui-engine
 # or: npm i / yarn add / bun add
 ```
 
-Peer dependency：`@zealakit/ui-engine`（`^1.0.0-beta.1`），用于动画时序类型。
+Peer dependency：`@zealakit/ui-engine`（`^1.0.0-beta.2`），用于动画时序类型。
 
 ## Usage
 

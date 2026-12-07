@@ -18,7 +18,7 @@ pnpm add @zealakit/disclosure @zealakit/disclosure-svelte @zealakit/ui-engine
 # or: npm i / yarn add / bun add
 ```
 
-Peer dependencies：`svelte`（^5）、`@zealakit/disclosure`、`@zealakit/ui-engine`（`^1.0.0-beta.1`）。
+Peer dependencies：`svelte`（^5）、`@zealakit/disclosure`、`@zealakit/ui-engine`（`^1.0.0-beta.2`）。
 
 ## Collapsible
 
