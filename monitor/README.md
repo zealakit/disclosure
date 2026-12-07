@@ -173,7 +173,8 @@ Update flow:
 | Action | Behavior |
 | --- | --- |
 | **Refresh Data** | `POST /api/refresh` |
-| **Get AI Prompt** | Builds a copyable prompt from selected outdated rows, or outdated rows in the **current filter view** if none selected. Includes each row’s selected target version. Does not modify packages. |
+| **Get AI Check Prompt** | Builds an advisory, read-only prompt from selected outdated rows (or outdated rows in the current filter view) including each row’s selected target version. Does not modify packages. |
+| **Get AI Upgrade Prompt** | Builds an auto-upgrade prompt targeting the **Latest** stable version for every listed row (majors allowed when build/typecheck/test/lint stay green). The monitor itself still does not write files. |
 | **Update All Outdated** | Opens a **review dialog** (not an immediate upgrade). Targets default to conservative patch/minor. User can change/remove rows, then confirm. |
 
 ### Cards / filters

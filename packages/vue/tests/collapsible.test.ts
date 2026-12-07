@@ -1,4 +1,4 @@
-import { defineComponent, ref } from "vue";
+import { defineComponent, nextTick, ref } from "vue";
 import assert from "node:assert/strict";
 import { afterEach, describe, mock, test } from "node:test";
 import {
@@ -319,4 +319,21 @@ test("[APG-disclosure-3] collapsed force-mounted content is hidden", async () =>
 
   await click(getByRole("button", { name: "Toggle" }));
   assertNoAttr(content, "hidden");
+});
+
+test("[TEST-DC-03] consumer-supplied id on CollapsibleContent syncs trigger aria-controls", async () => {
+  render({
+    components: { Collapsible, CollapsibleTrigger, CollapsibleContent },
+    template: `
+      <Collapsible default-open :animation="false">
+        <CollapsibleTrigger id="vue-col-trigger">Toggle</CollapsibleTrigger>
+        <CollapsibleContent id="vue-col-content">Panel</CollapsibleContent>
+      </Collapsible>
+    `,
+  });
+  await nextTick();
+  const trigger = getByRole("button", { name: "Toggle" });
+  assertAttr(trigger, "id", "vue-col-trigger");
+  assertAttr(trigger, "aria-controls", "vue-col-content");
+  assert.ok(document.getElementById("vue-col-content"));
 });

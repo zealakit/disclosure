@@ -21,10 +21,10 @@ Do **not** reimplement open-state machinery the library already provides. Do **n
 ### npm / bundler
 
 ```bash
-npm i @zealakit/disclosure-vanilla
+npm i @zealakit/disclosure-vanilla @zealakit/disclosure @zealakit/ui-engine
 ```
 
-No peer dependencies. Use a bundler, or an import map / native ESM pointing at the published `dist/index.js`.
+No framework peer dependencies; requires `@zealakit/disclosure` and `@zealakit/ui-engine`. Use a bundler, or an import map / native ESM pointing at the published `dist/index.js`.
 
 ### CDN (static HTML)
 

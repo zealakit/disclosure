@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, test } from "node:test";
 import type { AnimationConfig } from "../dist/index.js";
+import { getAnimationStyleText } from "../dist/animation-style.js";
+import {
+  DEFAULT_ANIMATION_DELAY,
+  DEFAULT_ANIMATION_DURATION,
+  DEFAULT_ANIMATION_EASING,
+} from "@zealakit/disclosure";
 import Fixture from "./fixtures/animation-option.svelte";
 import {
   render,
@@ -65,5 +71,20 @@ describe("@zealakit/disclosure-svelte animation option", () => {
     render(Fixture, { props: { animation: false } });
     await click(getByText("Toggle"));
     assert.equal(queryByText("Panel"), null);
+  });
+
+  test("[TEST-DC-04] getAnimationStyleText sanitizes CSS injection characters in easing", () => {
+    const style = getAnimationStyleText({
+      enabled: true,
+      duration: DEFAULT_ANIMATION_DURATION,
+      delay: DEFAULT_ANIMATION_DELAY,
+      easing: "linear; color: red; } body { background: url(x)",
+    });
+    assert.ok(
+      style.includes(
+        `--collapsible-animation-easing: ${DEFAULT_ANIMATION_EASING};`,
+      ),
+    );
+    assert.ok(!style.includes("color: red"));
   });
 });

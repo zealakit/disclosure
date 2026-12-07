@@ -83,7 +83,9 @@ function toggleItem(itemValue: string) {
   if (type === "multiple") {
     const next = nextMultipleValue(multipleValue, itemValue);
     if (isControlled) {
-      value = next;
+      if (!onValueChange) {
+        value = next;
+      }
     } else {
       uncontrolledMultiple = next;
     }
@@ -96,7 +98,9 @@ function toggleItem(itemValue: string) {
     return;
   }
   if (isControlled) {
-    value = next;
+    if (!onValueChange) {
+      value = next;
+    }
   } else {
     uncontrolledSingle = next;
   }

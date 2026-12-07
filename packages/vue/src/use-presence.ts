@@ -8,6 +8,7 @@ import {
   isExitTransitionEnd,
   nextPresenceState,
   resolveAnimated,
+  resolveExitTimeoutMs,
   type PresenceState,
 } from "@zealakit/disclosure";
 
@@ -16,6 +17,8 @@ export function usePresence(
   options: {
     animated?: Ref<boolean> | boolean;
     forceMount?: Ref<boolean> | boolean;
+    duration?: Ref<number | undefined> | number;
+    delay?: Ref<number | undefined> | number;
   } = {},
 ) {
   const animatedOption = computed(() =>
@@ -28,13 +31,25 @@ export function usePresence(
       ? options.forceMount
       : (options.forceMount?.value ?? false),
   );
+  const duration = computed(() =>
+    typeof options.duration === "number"
+      ? options.duration
+      : options.duration?.value,
+  );
+  const delay = computed(() =>
+    typeof options.delay === "number" ? options.delay : options.delay?.value,
+  );
 
-  const shouldAnimate = computed(() => resolveAnimated(animatedOption.value));
+  const shouldAnimate = computed(() =>
+    resolveAnimated(animatedOption.value, undefined, duration.value),
+  );
   const state = ref<PresenceState>(
     initialPresenceState(open.value, forceMount.value),
   );
 
   let frame = 0;
+  let exitTimer: ReturnType<typeof setTimeout> | undefined;
+
   const cancelFrame = () => {
     if (frame) {
       cancelAnimationFrame(frame);
@@ -42,9 +57,17 @@ export function usePresence(
     }
   };
 
+  const clearExitTimer = () => {
+    if (exitTimer !== undefined) {
+      clearTimeout(exitTimer);
+      exitTimer = undefined;
+    }
+  };
+
   watch(
     open,
     (isOpen) => {
+      clearExitTimer();
       const step = nextPresenceState(state.value, isOpen, {
         animated: shouldAnimate.value,
         forceMount: forceMount.value,
@@ -56,12 +79,34 @@ export function usePresence(
           state.value = enterFrameState(state.value);
           frame = 0;
         });
+      } else if (
+        !isOpen &&
+        !forceMount.value &&
+        state.value.mounted &&
+        shouldAnimate.value
+      ) {
+        exitTimer = setTimeout(
+          () => {
+            exitTimer = undefined;
+            if (!canFinishExit(open.value, forceMount.value)) {
+              return;
+            }
+            state.value = exitPresenceState(state.value, {
+              open: open.value,
+              forceMount: forceMount.value,
+            });
+          },
+          resolveExitTimeoutMs(duration.value, delay.value),
+        );
       }
     },
     { flush: "post" },
   );
 
   watch(forceMount, (value) => {
+    if (value) {
+      clearExitTimer();
+    }
     state.value = forceMountPresenceState(state.value, {
       open: open.value,
       animated: shouldAnimate.value,
@@ -69,7 +114,10 @@ export function usePresence(
     });
   });
 
-  onUnmounted(cancelFrame);
+  onUnmounted(() => {
+    cancelFrame();
+    clearExitTimer();
+  });
 
   const onTransitionEnd = (event: TransitionEvent) => {
     if (
@@ -78,6 +126,7 @@ export function usePresence(
     ) {
       return;
     }
+    clearExitTimer();
     state.value = exitPresenceState(state.value, {
       open: open.value,
       forceMount: forceMount.value,

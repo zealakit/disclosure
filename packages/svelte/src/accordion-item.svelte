@@ -22,6 +22,12 @@ let {
 
 const accordion = getAccordionContext();
 const instanceId = $props.id();
+const defaultTriggerId = `accordion-trigger-${instanceId}`;
+const defaultContentId = `accordion-content-${instanceId}`;
+let customTriggerId = $state<string | undefined>(undefined);
+let customContentId = $state<string | undefined>(undefined);
+const triggerId = $derived(customTriggerId ?? defaultTriggerId);
+const contentId = $derived(customContentId ?? defaultContentId);
 
 const open = $derived(accordion.isItemOpen(value));
 const disabled = $derived(Boolean(accordion.disabled || disabledProp));
@@ -36,8 +42,18 @@ setAccordionItemContext({
   get disabled() {
     return disabled;
   },
-  triggerId: `accordion-trigger-${instanceId}`,
-  contentId: `accordion-content-${instanceId}`,
+  get triggerId() {
+    return triggerId;
+  },
+  get contentId() {
+    return contentId;
+  },
+  setContentId(id: string | undefined) {
+    customContentId = id;
+  },
+  setTriggerId(id: string | undefined) {
+    customTriggerId = id;
+  },
 });
 </script>
 

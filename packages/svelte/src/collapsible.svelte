@@ -37,12 +37,18 @@ const resolvedOpen = $derived(
   open !== undefined ? Boolean(open) : uncontrolledOpen,
 );
 
-const triggerId = `collapsible-trigger-${instanceId}`;
-const contentId = `collapsible-content-${instanceId}`;
+const defaultTriggerId = `collapsible-trigger-${instanceId}`;
+const defaultContentId = `collapsible-content-${instanceId}`;
+let customTriggerId = $state<string | undefined>(undefined);
+let customContentId = $state<string | undefined>(undefined);
+const triggerId = $derived(customTriggerId ?? defaultTriggerId);
+const contentId = $derived(customContentId ?? defaultContentId);
 
 function setOpen(next: boolean) {
   if (open !== undefined) {
-    open = next;
+    if (!onOpenChange) {
+      open = next;
+    }
   } else {
     uncontrolledOpen = next;
   }
@@ -59,9 +65,19 @@ setCollapsibleContext({
   get animation() {
     return resolvedAnimation;
   },
-  contentId,
-  triggerId,
+  get contentId() {
+    return contentId;
+  },
+  get triggerId() {
+    return triggerId;
+  },
   setOpen,
+  setContentId(id: string | undefined) {
+    customContentId = id;
+  },
+  setTriggerId(id: string | undefined) {
+    customTriggerId = id;
+  },
 });
 </script>
 

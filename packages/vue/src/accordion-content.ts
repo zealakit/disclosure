@@ -1,4 +1,13 @@
-import { computed, defineComponent, h, inject, onMounted, toRef } from "vue";
+import {
+  computed,
+  defineComponent,
+  h,
+  inject,
+  onBeforeUnmount,
+  onMounted,
+  toRef,
+  watch,
+} from "vue";
 import {
   AccordionContextKey,
   AccordionItemContextKey,
@@ -11,6 +20,7 @@ export const AccordionContent = defineComponent({
   name: "AccordionContent",
   inheritAttrs: false,
   props: {
+    id: { type: String, default: undefined },
     forceMount: { type: Boolean, default: false },
   },
   setup(props, { attrs, slots }) {
@@ -25,8 +35,27 @@ export const AccordionContent = defineComponent({
 
     const open = computed(() => item.open);
     const animated = computed(() => accordion.animation.enabled);
+    const duration = computed(() => accordion.animation.duration);
+    const delay = computed(() => accordion.animation.delay);
     const forceMount = toRef(props, "forceMount");
-    const presence = usePresence(open, { animated, forceMount });
+    const presence = usePresence(open, {
+      animated,
+      forceMount,
+      duration,
+      delay,
+    });
+
+    watch(
+      () => props.id,
+      (id) => {
+        item.setContentId(id);
+      },
+      { immediate: true },
+    );
+
+    onBeforeUnmount(() => {
+      item.setContentId(undefined);
+    });
 
     onMounted(() => {
       ensureCollapsibleStyles();
@@ -41,11 +70,11 @@ export const AccordionContent = defineComponent({
       if (!presence.mounted.value) {
         return null;
       }
-      const { id: _id, class: className, style, ...rest } = attrs;
+      const { class: className, style, ...rest } = attrs;
       return h(
         "section",
         {
-          id: (attrs.id as string | undefined) ?? item.contentId,
+          id: props.id ?? item.contentId,
           "aria-labelledby": item.triggerId,
           "data-slot": "accordion-content",
           "data-state": state.value,

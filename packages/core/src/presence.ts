@@ -5,11 +5,17 @@
  * no property filter and always races a timeout; see
  * `_plans/evidence/07/PRESENCE-DIFF.md`.
  */
+import {
+  DEFAULT_ANIMATION_DELAY,
+  DEFAULT_ANIMATION_DURATION,
+} from "./animation.js";
 import { prefersReducedMotion } from "./styles.js";
 
 export type PresenceState = { mounted: boolean; present: boolean };
 
 export type PresenceStep = { state: PresenceState; frame: boolean };
+
+export const EXIT_TIMEOUT_BUFFER_MS = 50;
 
 // Same object when nothing changed, so a framework can skip the update.
 function settle(
@@ -22,12 +28,36 @@ function settle(
     : { mounted, present };
 }
 
-/** `animated && !prefers-reduced-motion`. */
+/** `animated && !prefers-reduced-motion && duration > 0`. */
 export function resolveAnimated(
   animated: boolean,
   reducedMotion: boolean = prefersReducedMotion(),
+  duration?: number,
 ): boolean {
-  return animated && !reducedMotion;
+  if (!animated || reducedMotion) {
+    return false;
+  }
+  if (duration !== undefined && (!Number.isFinite(duration) || duration <= 0)) {
+    return false;
+  }
+  return true;
+}
+
+/**
+ * Fallback exit timeout (ms) when `transitionend` never fires
+ * (e.g. ancestor `display: none` or CSP blocking `<style>` injection).
+ */
+export function resolveExitTimeoutMs(
+  duration: number = DEFAULT_ANIMATION_DURATION,
+  delay: number = DEFAULT_ANIMATION_DELAY,
+): number {
+  const safeDuration = Number.isFinite(duration)
+    ? Math.max(0, duration)
+    : DEFAULT_ANIMATION_DURATION;
+  const safeDelay = Number.isFinite(delay)
+    ? Math.max(0, delay)
+    : DEFAULT_ANIMATION_DELAY;
+  return safeDuration + safeDelay + EXIT_TIMEOUT_BUFFER_MS;
 }
 
 /** State before any effect has run. */

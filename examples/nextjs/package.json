@@ -1,6 +1,6 @@
 {
   "name": "@zealakit/disclosure-nextjs-example",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "private": true,
   "keywords": [
     "disclosure",
@@ -31,7 +31,7 @@
   "dependencies": {
     "@zealakit/disclosure": "workspace:^",
     "@zealakit/disclosure-react": "workspace:*",
-    "@zealakit/ui-engine": "^1.0.0-beta.1",
+    "@zealakit/ui-engine": "^1.0.0-beta.2",
     "next": "^16.4.6",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"

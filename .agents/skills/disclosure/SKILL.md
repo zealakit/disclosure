@@ -11,7 +11,7 @@ description: >-
 
 Read `.agents/AGENTS.md` first. Keep this file compact; add separate skills only for other source trees.
 
-This repo ships **framework-specific** headless primitives. Framework-free rules live once in the private `packages/core` and are vendored into each adapter at build time; keep APIs and behavior aligned across adapters.
+This repo ships **framework-specific** headless primitives. Framework-free rules live once in the published `@zealakit/disclosure` core package (`packages/core`); keep APIs and behavior aligned across adapters.
 
 ## What it is
 
@@ -44,6 +44,7 @@ READMEs (EN/VI/CN) -> product documentation
 
 | Path | Publish name | Notes |
 | --- | --- | --- |
+| `packages/core/` | `@zealakit/disclosure` | Framework-free core rules; peer dependency of all adapters |
 | `packages/react/` | `@zealakit/disclosure-react` | No `"use client"` in the package — apps add it. Peers: React `^18.0.0 \|\| ^19.0.0` |
 | `packages/vue/` | `@zealakit/disclosure-vue` | Vue `^3.5.0` |
 | `packages/svelte/` | `@zealakit/disclosure-svelte` | Svelte `^5.20.0` |

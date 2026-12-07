@@ -18,10 +18,10 @@ Disclosure provides **headless** Collapsible and Accordion primitives for Vue 3.
 Prefer Vue template composition and `v-model:*` — do not invent React-style prop patterns.
 
 ```bash
-npm i @zealakit/disclosure-vue
+npm i @zealakit/disclosure-vue @zealakit/disclosure @zealakit/ui-engine
 ```
 
-Peer dependency: `vue` (^3.5.0).
+Peer dependencies: `vue` (^3.5.0), `@zealakit/disclosure`, `@zealakit/ui-engine`.
 
 ## Import
 

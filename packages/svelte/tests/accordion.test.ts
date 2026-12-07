@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { afterEach, describe, mock, test } from "node:test";
 import AccordionAnimatedFixture from "./fixtures/accordion-animated.svelte";
 import AccordionControlledFixture from "./fixtures/accordion-controlled.svelte";
+import CustomIdsFixture from "./fixtures/custom-ids.svelte";
+import OneWayControlledFixture from "./fixtures/one-way-controlled.svelte";
 import AccordionDisabledItemFixture from "./fixtures/accordion-disabled-item.svelte";
 import AccordionMultipleFixture from "./fixtures/accordion-multiple.svelte";
 import AccordionNestedFixture from "./fixtures/accordion-nested.svelte";
@@ -217,4 +219,24 @@ test("[DS-VAL-1] multiple mode appends then removes, keeping the order", async (
   await click(advanced);
   assertAttr(advanced, "aria-expanded", "false");
   assertAttr(general, "aria-expanded", "true");
+});
+
+test("[TEST-DC-03] consumer-supplied id on AccordionTrigger and AccordionContent syncs ARIA", () => {
+  render(CustomIdsFixture);
+  const trigger = getByRole("button", { name: "Alpha" });
+  const content = document.getElementById("svelte-acc-content");
+  assertAttr(trigger, "id", "svelte-acc-trigger");
+  assertAttr(trigger, "aria-controls", "svelte-acc-content");
+  assertAttr(content, "aria-labelledby", "svelte-acc-trigger");
+});
+
+test("[TEST-DC-04] one-way controlled Accordion value rejects mutation when parent does not update", async () => {
+  const onValueChange = mock.fn();
+  render(OneWayControlledFixture, { props: { onValueChange } });
+  const alpha = getByRole("button", { name: "Alpha" });
+  const beta = getByRole("button", { name: "Beta" });
+  await click(beta);
+  assertCalledWith(onValueChange, "b");
+  assertAttr(alpha, "aria-expanded", "true");
+  assertAttr(beta, "aria-expanded", "false");
 });

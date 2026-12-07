@@ -2,6 +2,7 @@ import {
   useCallback,
   useEffect,
   useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -33,6 +34,11 @@ import {
   normalizeAnimationConfig,
 } from "@zealakit/disclosure";
 import { usePresence } from "./use-presence.js";
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+const EMPTY_MULTIPLE_VALUE: string[] = [];
 
 export type {
   AccordionContentProps,
@@ -71,7 +77,6 @@ function AccordionRoot(props: AccordionProps) {
   );
 
   const triggersRef = useRef(new Map<string, HTMLButtonElement>());
-  const enabledOrderRef = useRef<string[]>([]);
 
   const singleProps = props as AccordionSingleProps;
   const multipleProps = props as AccordionMultipleProps;
@@ -85,13 +90,12 @@ function AccordionRoot(props: AccordionProps) {
     ? (singleProps.value ?? null)
     : uncontrolledSingle;
   const multipleValue = isMultipleControlled
-    ? [...(multipleProps.value ?? [])]
+    ? (multipleProps.value ?? EMPTY_MULTIPLE_VALUE)
     : uncontrolledMultiple;
 
   const isItemOpen = useCallback(
     (itemValue: string) =>
       readItemOpen(type, singleValue, multipleValue, itemValue),
-    // oxlint-disable-next-line react-hooks/exhaustive-deps -- array identity changes every render; the contents drive invalidation
     [type, multipleValue, singleValue],
   );
 
@@ -122,7 +126,6 @@ function AccordionRoot(props: AccordionProps) {
     [
       disabled,
       type,
-      // oxlint-disable-next-line react-hooks/exhaustive-deps -- array identity changes every render; the contents drive invalidation
       multipleValue,
       singleValue,
       collapsible,
@@ -137,24 +140,22 @@ function AccordionRoot(props: AccordionProps) {
     (itemValue: string, node: HTMLButtonElement | null) => {
       if (node) {
         triggersRef.current.set(itemValue, node);
-        if (!enabledOrderRef.current.includes(itemValue)) {
-          enabledOrderRef.current.push(itemValue);
-        }
       } else {
         triggersRef.current.delete(itemValue);
-        enabledOrderRef.current = enabledOrderRef.current.filter(
-          (value) => value !== itemValue,
-        );
       }
     },
     [],
   );
 
   const getEnabledTriggerValues = useCallback(() => {
-    return enabledOrderRef.current.filter((value) => {
-      const node = triggersRef.current.get(value);
-      return Boolean(node && !node.disabled);
-    });
+    return Array.from(triggersRef.current.entries())
+      .filter(([, node]) => !node.disabled)
+      .sort(([, a], [, b]) =>
+        a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING
+          ? -1
+          : 1,
+      )
+      .map(([value]) => value);
   }, []);
 
   const focusTrigger = useCallback((itemValue: string) => {
@@ -228,14 +229,34 @@ function AccordionItem({
   const open = accordion.isItemOpen(value);
   const disabled = Boolean(accordion.disabled || disabledProp);
   const reactId = useId();
-  const triggerId = `accordion-trigger-${reactId}`;
-  const contentId = `accordion-content-${reactId}`;
+  const defaultTriggerId = `accordion-trigger-${reactId}`;
+  const defaultContentId = `accordion-content-${reactId}`;
+  const [customTriggerId, setCustomTriggerId] = useState<string | undefined>(
+    undefined,
+  );
+  const [customContentId, setCustomContentId] = useState<string | undefined>(
+    undefined,
+  );
+  const triggerId = customTriggerId ?? defaultTriggerId;
+  const contentId = customContentId ?? defaultContentId;
   const triggerRef = useRef<HTMLButtonElement | null>(null);
 
+  const itemContextValue = useMemo(
+    () => ({
+      value,
+      open,
+      disabled,
+      contentId,
+      triggerId,
+      triggerRef,
+      setContentId: setCustomContentId,
+      setTriggerId: setCustomTriggerId,
+    }),
+    [value, open, disabled, contentId, triggerId],
+  );
+
   return (
-    <AccordionItemContext.Provider
-      value={{ value, open, disabled, contentId, triggerId, triggerRef }}
-    >
+    <AccordionItemContext.Provider value={itemContextValue}>
       <div
         {...props}
         data-slot="accordion-item"
@@ -258,6 +279,11 @@ function AccordionTrigger({
   const accordion = useAccordionContext();
   const item = useAccordionItemContext();
   const disabled = disabledProp ?? item.disabled;
+
+  useIsomorphicLayoutEffect(() => {
+    item.setTriggerId(props.id);
+    return () => item.setTriggerId(undefined);
+  }, [props.id, item.setTriggerId]);
 
   const setTriggerRef = useCallback(
     (node: HTMLButtonElement | null) => {
@@ -327,7 +353,14 @@ function AccordionContent({
   const presence = usePresence(item.open, {
     animated: accordion.animation.enabled,
     forceMount,
+    duration: accordion.animation.duration,
+    delay: accordion.animation.delay,
   });
+
+  useIsomorphicLayoutEffect(() => {
+    item.setContentId(id);
+    return () => item.setContentId(undefined);
+  }, [id, item.setContentId]);
 
   useEffect(() => {
     ensureCollapsibleStyles();

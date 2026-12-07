@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Dependency Monitor</title>
+    <title>Dependency Monitor · Zealakit Disclosure</title>
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
@@ -229,6 +229,12 @@
         text-align: right;
       }
 
+      .row-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
       .monitor-table td:last-child .row-actions {
         justify-content: flex-end;
       }
@@ -282,12 +288,6 @@
         font-weight: 700;
         letter-spacing: 0.04em;
         text-transform: uppercase;
-      }
-
-      .row-actions {
-        display: flex;
-        align-items: center;
-        gap: 0.4rem;
       }
 
       .row-actions select {
@@ -395,7 +395,7 @@
     <main class="container">
       <header class="monitor-header">
         <div>
-          <h1>Dependency Monitor</h1>
+          <h1>Dependency Monitor · Zealakit Disclosure</h1>
           <p>
             Root + <code>packages/*</code> only · <code>examples/</code> excluded ·
             <span id="last-check">No registry check yet</span>
@@ -403,7 +403,10 @@
         </div>
         <div class="monitor-actions">
           <button id="refresh-btn" type="button">Refresh Data</button>
-          <button id="prompt-btn" class="contrast" type="button">Get AI Prompt</button>
+          <button id="prompt-btn" class="contrast" type="button">Get AI Check Prompt</button>
+          <button id="upgrade-prompt-btn" class="contrast" type="button">
+            Get AI Upgrade Prompt
+          </button>
           <button id="update-all-btn" class="secondary" type="button">
             Update All Outdated
           </button>
@@ -502,8 +505,8 @@
 
     <dialog id="prompt-dialog">
       <article>
-        <header><h3 style="margin:0">AI Upgrade Prompt</h3></header>
-        <p style="margin-top:0;color:var(--muted);font-size:0.84rem">
+        <header><h3 id="prompt-title" style="margin:0">AI Check Prompt</h3></header>
+        <p id="prompt-note" style="margin-top:0;color:var(--muted);font-size:0.84rem">
           Copy into your AI coding assistant. This does not update packages.
           Scope: selected outdated rows, otherwise outdated rows in the current
           filter view (includes each row’s selected target version).
@@ -538,6 +541,7 @@
         outdated: document.getElementById("filter-outdated"),
         refresh: document.getElementById("refresh-btn"),
         prompt: document.getElementById("prompt-btn"),
+        upgradePrompt: document.getElementById("upgrade-prompt-btn"),
         updateAll: document.getElementById("update-all-btn"),
         confirmDialog: document.getElementById("confirm-dialog"),
         confirmTitle: document.getElementById("confirm-title"),
@@ -549,6 +553,8 @@
         batchCancel: document.getElementById("batch-cancel"),
         batchConfirm: document.getElementById("batch-confirm"),
         promptDialog: document.getElementById("prompt-dialog"),
+        promptTitle: document.getElementById("prompt-title"),
+        promptNote: document.getElementById("prompt-note"),
         promptText: document.getElementById("prompt-text"),
         promptCopy: document.getElementById("prompt-copy"),
         promptClose: document.getElementById("prompt-close"),
@@ -992,35 +998,85 @@
           return fromState.join(", ");
         }
         return [
+          "@zealakit/disclosure",
+          "@zealakit/disclosure-vanilla",
           "@zealakit/disclosure-react",
           "@zealakit/disclosure-vue",
           "@zealakit/disclosure-svelte",
-          "@zealakit/disclosure-vanilla",
         ].join(", ");
       }
 
       function buildPrompt(rows, options = {}) {
+        const autoUpgrade = options.mode === "upgrade";
         const generatedAt = state.summary?.lastRegistryCheckAt || new Date().toISOString();
         const scopeNote = options.scopeNote || "outdated dependencies in monitor scope";
         const summary = state.summary || {};
         const inventory = rows
           .map((row) => {
-            const proposed =
-              selectedTarget(row.id) || conservativeTarget(row) || row.registry.latest || "—";
+            const proposed = autoUpgrade
+              ? row.registry.latest || conservativeTarget(row) || "—"
+              : selectedTarget(row.id) || conservativeTarget(row) || row.registry.latest || "—";
             return `| ${promptCell(row.ecosystem)} | ${promptCell(locationLabel(row.manifestId))} | ${promptCell(row.packageName)} | ${promptCell(row.dependency)} | ${promptCell(row.depType)} | ${promptCell(row.declared)} | ${promptCell(row.resolved)} | ${promptCell(proposed)} | ${promptCell(row.registry.latestPatch)} | ${promptCell(row.registry.latestMinor)} | ${promptCell(row.registry.latestMajor)} | ${promptCell(row.registry.latest)} | ${promptCell(row.registry.classification)} | ${row.local ? "yes" : "no"} |`;
           })
           .join("\n");
 
-        return `You are a senior monorepo dependency-upgrade engineer working on the Disclosure repository.
+        const investigationIntro = autoUpgrade
+          ? "Before changing anything, inspect the actual repository and determine:"
+          : "Before recommending any upgrade, inspect the actual repository and determine:";
+
+        const recommendationSection = autoUpgrade
+          ? `## Execution directive — apply upgrades now
+Auto-upgrade mode is enabled. The user explicitly asked you to upgrade the listed dependencies to the newest stable versions the workspace can support. Do not stop to ask for approval before starting, and do not return a recommendation-only report.
+
+1. Work through every inventory row. Treat the **Latest** column (not "Proposed target") as the target: upgrade to the newest stable version published on the registry. If a Latest cell is \`—\`, treat it as a registry error, verify the version yourself, and report the row as blocked rather than guessing.
+2. Prefer the newest stable release of every dependency, **including major versions**, as long as the repository still builds, typechecks, tests, and lints.
+3. Apply upgrades by editing only the monitored manifests (root \`package.json\` and \`packages/*/package.json\`), then run \`pnpm install\` from the repository root so \`pnpm-lock.yaml\` is refreshed.
+4. After each batch of upgrades, run \`pnpm build\`, \`pnpm typecheck\`, \`pnpm test\`, \`pnpm lint\`, and \`pnpm format:check\` (or \`pnpm check\`). Keep iterating until all of them pass.
+5. If an upgrade cannot be made green with a reasonable, in-scope change, revert **that single dependency** to the highest version that passes verification and record it as "kept", with the failing signal and reason. Never leave the workspace red.
+6. Fix breakages where they actually live: source code, types, config, and package exports. If a fix would require touching \`examples/**\`, pin that dependency to a working version instead.
+7. Skip no row silently: every row ends as upgraded to latest, upgraded to a lower latest-compatible version, kept, or blocked with a concrete reason.
+
+## Final report format
+Return one table covering every inventory row: dependency · location · from → to (or kept at) · outcome (upgraded / kept / blocked) · reason when not on the latest version. Then list the exact commands you ran with their result, and call out anything the user must know: lockfile churn, peer-range decisions, deprecated packages, or follow-up work.`
+          : `## Recommendation format
+For each dependency, return exactly one of:
+- Safe to upgrade
+- Safe with code/configuration changes
+- Needs further investigation
+- Not recommended
+
+Explain the reason and identify relevant files or compatibility constraints where possible.
+If proposing a different target than the "Proposed target" column, say why.`;
+
+        const constraintsSection = autoUpgrade
+          ? `## Constraints
+- Never modify \`examples/**\` — not source, manifests, or lockfile entries.
+- Never add React/Vue/Svelte imports to \`@zealakit/disclosure\`, and never make an adapter import another adapter.
+- Preserve intentional peerDependency ranges that are broader than pinned devDependencies; upgrade the pinned devDependencies first and widen peers only when a real compatibility change requires it.
+- Do not commit, push, tag, or publish anything.
+- Do not change the \`packageManager\` field unless the user asks.
+- Do not add, remove, or reclassify dependencies unless an upgrade genuinely requires it; state the reason when it does.
+- Use pnpm only; keep \`pnpm-lock.yaml\` consistent and never introduce a second package manager.
+- If a package is deprecated, stay on its newest published version unless a documented successor exists, and flag the deprecation in the final report.
+- Report honestly: do not claim a dependency was upgraded unless \`pnpm install\` and the verification chain actually succeeded.`
+          : `## Constraints
+- Never modify examples/**
+- Prefer patch/minor over major unless the user explicitly wants a major bump
+- Preserve intentional peerDependency ranges that are broader than pinned devDependencies
+- Keep \`@zealakit/disclosure\` free of React/Vue/Svelte imports and keep the dependency graph acyclic
+- Do not automatically apply upgrades or execute commands unless the user explicitly asks after reviewing your recommendation`;
+
+        return `You are a senior monorepo dependency-upgrade engineer working on the Zealakit Disclosure repository.
 
 ## Context
-- Repository: disclosure — pnpm monorepo of headless Collapsible/Accordion packages.
+- Repository: disclosure — pnpm monorepo of headless Collapsible/Accordion packages (framework-agnostic core plus vanilla, React, Vue, and Svelte adapters).
 - Published packages: ${publishedPackageList()}.
-- Architecture: each framework/vanilla package is independent (no shared runtime). Keep public behavior aligned across packages when a dependency change affects shared contracts (animation, a11y, presence).
+- Architecture: \`@zealakit/disclosure\` is framework-independent; adapters peer-depend on it with \`workspace:^\` and share \`@zealakit/ui-engine\` as a peer. Core must never gain a framework dependency and adapters must never depend on each other.
 - Tooling stack to consider: TypeScript (tsc, NodeNext), Oxlint + Oxfmt, the Node test runner, happy-dom, svelte-package, React/Vue/Svelte peers where applicable, and the Vanilla ESM-only build.
 - Scan time: ${generatedAt}
 - Monitor summary (unique deps): total ${summary.total ?? "—"}, outdated ${summary.outdated ?? "—"}, up to date ${summary.upToDate ?? "—"}, registry errors ${summary.errors ?? "—"}.
 - Prompt scope: ${scopeNote} (${rows.length} row(s)).
+- Session mode: ${autoUpgrade ? "auto-upgrade — apply the upgrades yourself, majors allowed when the verification chain stays green" : "advisory only — inspect and recommend, do not write files"}.
 - Monitoring covers root package.json and packages/* only. examples/** must never be modified.
 - This prompt was generated by the local Dependency Monitor. It does NOT mean source code was already inspected.
 
@@ -1030,33 +1086,20 @@
 ${inventory || "| — | — | — | — | — | — | — | — | — | — | — | — | — | — |"}
 
 ## Required investigation
-Before recommending any upgrade, inspect the actual repository and determine:
+${investigationIntro}
 
 1. Whether the project currently uses APIs affected by the proposed upgrade.
 2. Whether breaking changes exist between the declared/resolved version and the proposed target.
 3. Whether peer dependency constraints remain compatible (especially React/Vue/Svelte peers vs pinned devDependencies).
-4. Whether the upgrade affects other packages in the workspace (react / vue / svelte / vanilla / root).
+4. Whether the upgrade affects other packages in the workspace (core / vanilla / react / vue / svelte / root).
 5. Whether framework and build-tool versions remain compatible (React/Vue/Svelte, TypeScript, Oxlint, Oxfmt, happy-dom, svelte-package, etc.).
-6. For \`@zealakit/disclosure-vanilla\`: whether the ESM build (\`dist/index.js\`, \`dist/index.d.ts\`) and \`package.json\` exports still build and pack correctly.
+6. For the core and adapter packages: whether \`tsc\` ESM output (\`dist/index.js\`, \`dist/index.d.ts\`) and \`package.json\` exports still build and pack correctly.
 7. Whether configuration, tests, skills, or README changes are required.
-8. Whether the upgrade should be performed now, postponed, or avoided.
+8. ${autoUpgrade ? "What the concrete migration work is, and whether it can be completed in this session." : "Whether the upgrade should be performed now, postponed, or avoided."}
 
-## Recommendation format
-For each dependency, return exactly one of:
-- Safe to upgrade
-- Safe with code/configuration changes
-- Needs further investigation
-- Not recommended
+${recommendationSection}
 
-Explain the reason and identify relevant files or compatibility constraints where possible.
-If proposing a different target than the "Proposed target" column, say why.
-
-## Constraints
-- Never modify examples/**
-- Prefer patch/minor over major unless the user explicitly wants a major bump
-- Preserve intentional peerDependency ranges that are broader than pinned devDependencies
-- Do not introduce a shared cross-framework runtime
-- Do not automatically apply upgrades or execute commands unless the user explicitly asks after reviewing your recommendation
+${constraintsSection}
 `;
       }
 
@@ -1196,7 +1239,8 @@ If proposing a different target than the "Proposed target" column, say why.
         }
       });
 
-      els.prompt.addEventListener("click", () => {
+      function openPromptDialog(mode) {
+        const autoUpgrade = mode === "upgrade";
         const selected = selectedIds().map(rowById).filter(Boolean);
         const usingSelection = selected.length > 0;
         const rows = usingSelection
@@ -1211,14 +1255,22 @@ If proposing a different target than the "Proposed target" column, say why.
           );
           return;
         }
+        els.promptTitle.textContent = autoUpgrade ? "AI Auto-Upgrade Prompt" : "AI Check Prompt";
+        els.promptNote.textContent = autoUpgrade
+          ? "Copy into your AI coding assistant. It asks the agent to upgrade every listed dependency to the latest stable version (majors included), edit the manifests, run pnpm install, then verify with build/typecheck/test/lint. The agent writes files; the monitor itself still does not."
+          : "Copy into your AI coding assistant. This does not update packages. Scope: selected outdated rows, otherwise outdated rows in the current filter view (includes each row’s selected target version).";
         els.promptText.value = buildPrompt(rows, {
+          mode: autoUpgrade ? "upgrade" : "check",
           scopeNote: usingSelection
             ? "selected outdated rows"
             : "outdated rows matching current filters",
         });
         els.promptDialog.showModal();
         els.promptText.focus();
-      });
+      }
+
+      els.prompt.addEventListener("click", () => openPromptDialog("check"));
+      els.upgradePrompt.addEventListener("click", () => openPromptDialog("upgrade"));
 
       els.promptCopy.addEventListener("click", async () => {
         try {

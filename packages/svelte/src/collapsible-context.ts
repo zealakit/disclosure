@@ -5,9 +5,11 @@ export type CollapsibleContextValue = {
   get open(): boolean;
   get disabled(): boolean;
   get animation(): ResolvedAnimationConfig;
-  contentId: string;
-  triggerId: string;
+  get contentId(): string;
+  get triggerId(): string;
   setOpen: (open: boolean) => void;
+  setContentId: (id: string | undefined) => void;
+  setTriggerId: (id: string | undefined) => void;
 };
 
 const COLLAPSIBLE_CONTEXT = Symbol("zealakit-collapsible");

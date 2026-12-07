@@ -1,11 +1,13 @@
 import { createId as engineCreateId } from "@zealakit/ui-engine";
 import {
+  canFinishExit,
   enterFrameState,
   exitPresenceState,
   initialPresenceState,
   isExitTransitionEnd,
   nextPresenceState,
   resolveAnimated,
+  resolveExitTimeoutMs,
   type AnimationConfig,
   type PresenceState,
   type ResolvedAnimationConfig,
@@ -168,6 +170,27 @@ export function ensureContentWrapper(content: HTMLElement): HTMLElement {
   return wrapper;
 }
 
+export function unwrapContentWrapper(content: HTMLElement): void {
+  const wrapper = content.querySelector<HTMLElement>(
+    ":scope > [data-collapsible-content-wrapper]",
+  );
+  if (!wrapper) {
+    return;
+  }
+
+  if (wrapper.className) {
+    content.className = content.className
+      ? `${content.className} ${wrapper.className}`
+      : wrapper.className;
+  }
+  copyInlineStyle(wrapper, content);
+
+  while (wrapper.firstChild) {
+    content.insertBefore(wrapper.firstChild, wrapper);
+  }
+  wrapper.remove();
+}
+
 export type PresenceController = {
   sync: (open: boolean) => void;
   destroy: () => void;
@@ -181,15 +204,26 @@ export function createPresence(options: {
   content: HTMLElement;
   animated: boolean;
   forceMount: boolean;
+  duration?: number;
+  delay?: number;
   getOpen: () => boolean;
 }): PresenceController {
   const { content, forceMount, getOpen } = options;
-  const shouldAnimate = (): boolean => resolveAnimated(options.animated);
+  const shouldAnimate = (): boolean =>
+    resolveAnimated(options.animated, undefined, options.duration);
   let state: PresenceState = initialPresenceState(getOpen(), forceMount);
   let frame = 0;
+  let exitTimer: ReturnType<typeof setTimeout> | undefined;
   // Use parentNode (not isConnected) so nested instances inside a detached
   // ancestor can still swap themselves for a placeholder comment.
   let placeholder: Comment | null = null;
+
+  const clearExitTimer = (): void => {
+    if (exitTimer !== undefined) {
+      clearTimeout(exitTimer);
+      exitTimer = undefined;
+    }
+  };
 
   const applyDom = (): void => {
     const animated = shouldAnimate();
@@ -239,6 +273,7 @@ export function createPresence(options: {
     if (!isExitTransitionEnd(event)) {
       return;
     }
+    clearExitTimer();
     state = exitPresenceState(state, { open: getOpen(), forceMount });
     if (!state.mounted) {
       detach();
@@ -252,6 +287,7 @@ export function createPresence(options: {
       cancelAnimationFrame(frame);
       frame = 0;
     }
+    clearExitTimer();
 
     if (open) {
       attach();
@@ -278,6 +314,20 @@ export function createPresence(options: {
     }).state;
     if (!state.mounted) {
       detach();
+    } else if (!forceMount && shouldAnimate()) {
+      exitTimer = setTimeout(
+        () => {
+          exitTimer = undefined;
+          if (!canFinishExit(getOpen(), forceMount)) {
+            return;
+          }
+          state = exitPresenceState(state, { open: getOpen(), forceMount });
+          if (!state.mounted) {
+            detach();
+          }
+        },
+        resolveExitTimeoutMs(options.duration, options.delay),
+      );
     }
     applyDom();
   };
@@ -295,6 +345,7 @@ export function createPresence(options: {
       if (frame) {
         cancelAnimationFrame(frame);
       }
+      clearExitTimer();
       content.removeEventListener("transitionend", onTransitionEnd);
       const open = getOpen();
       if (placeholder?.parentNode) {
@@ -306,6 +357,9 @@ export function createPresence(options: {
       content.style.removeProperty("--collapsible-animation-duration");
       content.style.removeProperty("--collapsible-animation-easing");
       content.style.removeProperty("--collapsible-animation-delay");
+      if (content.style.length === 0) {
+        content.removeAttribute("style");
+      }
       // Keep closed panels hidden in the static HTML after teardown.
       if (!open && !forceMount) {
         content.setAttribute("hidden", "");

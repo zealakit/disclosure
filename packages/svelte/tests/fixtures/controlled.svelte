@@ -14,9 +14,10 @@ let open = $state(false);
 </script>
 
 <Collapsible
-  bind:open
+  {open}
   animation={false}
   onOpenChange={(next) => {
+    open = next;
     onOpenChange?.(next);
   }}
 >

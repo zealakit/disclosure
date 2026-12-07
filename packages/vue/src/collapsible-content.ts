@@ -1,4 +1,13 @@
-import { computed, defineComponent, h, inject, onMounted, toRef } from "vue";
+import {
+  computed,
+  defineComponent,
+  h,
+  inject,
+  onBeforeUnmount,
+  onMounted,
+  toRef,
+  watch,
+} from "vue";
 import { getAnimationStyle } from "@zealakit/disclosure";
 import { CollapsibleContextKey } from "./collapsible-context.js";
 import { ensureCollapsibleStyles } from "@zealakit/disclosure";
@@ -8,6 +17,7 @@ export const CollapsibleContent = defineComponent({
   name: "CollapsibleContent",
   inheritAttrs: false,
   props: {
+    id: { type: String, default: undefined },
     forceMount: { type: Boolean, default: false },
   },
   setup(props, { attrs, slots }) {
@@ -21,8 +31,27 @@ export const CollapsibleContent = defineComponent({
 
     const open = computed(() => context.open);
     const animated = computed(() => context.animation.enabled);
+    const duration = computed(() => context.animation.duration);
+    const delay = computed(() => context.animation.delay);
     const forceMount = toRef(props, "forceMount");
-    const presence = usePresence(open, { animated, forceMount });
+    const presence = usePresence(open, {
+      animated,
+      forceMount,
+      duration,
+      delay,
+    });
+
+    watch(
+      () => props.id,
+      (id) => {
+        context.setContentId(id);
+      },
+      { immediate: true },
+    );
+
+    onBeforeUnmount(() => {
+      context.setContentId(undefined);
+    });
 
     onMounted(() => {
       ensureCollapsibleStyles();
@@ -35,11 +64,11 @@ export const CollapsibleContent = defineComponent({
       if (!presence.mounted.value) {
         return null;
       }
-      const { id: _id, class: className, style, ...rest } = attrs;
+      const { class: className, style, ...rest } = attrs;
       return h(
         "div",
         {
-          id: (attrs.id as string | undefined) ?? context.contentId,
+          id: props.id ?? context.contentId,
           "data-slot": "collapsible-content",
           "data-state": state.value,
           "data-animated": presence.animated.value ? "" : undefined,
