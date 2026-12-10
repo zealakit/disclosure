@@ -1,6 +1,6 @@
 # Agent instructions (Disclosure)
 
-This repo is a **pnpm monorepo** of headless disclosure primitives (`Collapsible`, `Accordion`) for React, Vue, Svelte, and Vanilla JS. Shared, framework-free rules live in the private `packages/core` (`@zealakit/disclosure`); each adapter vendors that build into its own `dist/vendor/core` at build time and the core is never published (X9, plan 07-1).
+This repo is a **pnpm monorepo** of headless disclosure primitives (`Collapsible`, `Accordion`) for React, Vue, Svelte, and Vanilla JS. Shared, framework-free rules live in the public `packages/core` (`@zealakit/disclosure`, `"private": false`); each adapter declares `@zealakit/disclosure` as a peer dependency.
 
 This file is the root agent guidance. `.agents/` is the single source of truth for
 repository-specific AI instructions: `AGENTS.md`, `CLAUDE.md`, and `.cursor/` are symlinks
@@ -20,7 +20,7 @@ when adding support for another source tree; keep hard rules here.
 
 | Area | Path |
 | --- | --- |
-| Private shared core | `packages/core/` (`@zealakit/disclosure`, never published) |
+| Public shared core | `packages/core/` (`@zealakit/disclosure`, `private: false`) |
 | React package | `packages/react/` (`@zealakit/disclosure-react`) |
 | Vue package | `packages/vue/` (`@zealakit/disclosure-vue`) |
 | Svelte package | `packages/svelte/` (`@zealakit/disclosure-svelte`) |
@@ -41,7 +41,7 @@ when adding support for another source tree; keep hard rules here.
 
 ```bash
 pnpm install
-pnpm build           # build all four packages (tsc; svelte-package for Svelte)
+pnpm build           # build all five packages (tsc; svelte-package for Svelte)
 pnpm test            # Node test runner + happy-dom; builds each package first
 pnpm typecheck       # source + tests type check
 pnpm lint            # oxlint
@@ -50,9 +50,8 @@ pnpm format          # oxfmt (write)
 pnpm format:check    # oxfmt --check (CI)
 pnpm check           # build + typecheck + test + lint + format check + animation parity
 pnpm check:animation # no adapter keeps an animation copy; the types come from the engine (E37)
-pnpm check:vendored-core # no adapter's dist imports the private core
 pnpm clean           # remove build output and local tarballs
-pnpm pack:packages   # pack the four tarballs into artifacts/ (no publish)
+pnpm pack:packages   # pack all five tarballs into artifacts/ (no publish)
 pnpm release:check   # full checks + tarballs (no publish)
 pnpm readme:check    # README structure: EN/VI/CN parity, absolute links, H1 = package name
 
@@ -62,8 +61,8 @@ pnpm dev:svelte
 pnpm dev:vanilla
 pnpm dev:nextjs
 
-pnpm npm:publish:check # build + test + inspect all four packages (no publish)
-pnpm npm:publish:react # or npm:publish:vue / npm:publish:svelte / npm:publish:vanilla / npm:publish:all
+pnpm npm:publish:check # build + test + inspect all five packages (no publish)
+pnpm npm:publish:core  # or npm:publish:react / npm:publish:vue / npm:publish:svelte / npm:publish:vanilla / npm:publish:all
 
 pnpm monitor         # local dependency UI at http://127.0.0.1:4177
 ```
@@ -84,7 +83,7 @@ the [readme-system skill](skills/readme-system/SKILL.md).
 
 ## Hard boundaries
 
-- **Package independence:** adapters never import each other. The one shared package is the private `packages/core`: framework-free rules only, vendored into every adapter's `dist` by `scripts/vendor-core.mjs`, listed as a devDependency so no published adapter depends on it.
+- **Package independence:** adapters never import each other. The one shared package is the public `packages/core` (`@zealakit/disclosure`), declared as a peer dependency by every adapter.
 - **Headless:** no colors, icons, or layout opinions. The only CSS shipped is the structural
   height-animation stylesheet (`styles.ts`).
 - **Shared behavior is mirrored, not shared:** the framework-free rules — the animation config,
