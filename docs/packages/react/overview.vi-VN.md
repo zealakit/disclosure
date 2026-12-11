@@ -1,6 +1,6 @@
 # @zealakit/disclosure-react
 
-[English](https://github.com/zealakit/disclosure/blob/main/packages/react/README.md) | [Tiếng Việt](https://github.com/zealakit/disclosure/blob/main/packages/react/README_VI.md) | [中文](https://github.com/zealakit/disclosure/blob/main/packages/react/README_CN.md)
+[English](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.en-US.md) | [Tiếng Việt](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.vi-VN.md) | [中文](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.zh-CN.md) | [Русский](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.ru-RU.md) | [Español](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.es-ES.md) | [日本語](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.ja-JP.md) | [ລາວ](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.lo-LA.md) | [Français](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.fr-FR.md) | [Deutsch](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.de-DE.md)
 
 ![Disclosure cover](https://github.com/zealakit/disclosure/blob/main/assets/images/disclosure-cover.jpg?raw=true)
 
@@ -163,7 +163,7 @@ import {
 | `animation` | `boolean \| AnimationConfig` | `true` | Animation chiều cao cho các panel của item (dùng chung cho mọi item). `false` để tắt; truyền object để tùy chỉnh |
 | `disabled` | `boolean` | `false` | Vô hiệu hóa toàn bộ accordion |
 | `children` | `ReactNode` | — | Các `AccordionItem` con |
-| `...div props` | — | — | Được chuyển tiếp tới phần tử root |
+| `...div props` | `HTMLAttributes<HTMLDivElement>` | — | Được chuyển tiếp tới phần tử root |
 
 Các prop animation do root Accordion quản lý và được mọi item kế thừa. Không có override animation theo từng item.
 
@@ -193,7 +193,7 @@ Các prop animation do root Accordion quản lý và được mọi item kế th
 | `value` | `string` | **required** | ID ổn định của item |
 | `disabled` | `boolean` | `false` | Vô hiệu hóa item này |
 | `children` | `ReactNode` | — | Trigger + content |
-| `...div props` | — | — | Được chuyển tiếp tới root của item |
+| `...div props` | `HTMLAttributes<HTMLDivElement>` | — | Được chuyển tiếp tới root của item |
 
 ### `AccordionTrigger` props
 
@@ -201,7 +201,7 @@ Các prop animation do root Accordion quản lý và được mọi item kế th
 | --- | --- | --- | --- |
 | `disabled` | `boolean` | inherits | Vô hiệu hóa trigger này |
 | `children` | `ReactNode` | — | Nhãn của trigger |
-| `...button props` | — | — | Được chuyển tiếp tới `<button>` gốc |
+| `...button props` | `ButtonHTMLAttributes` | — | Được chuyển tiếp tới `<button>` gốc |
 
 Bàn phím: Arrow Up/Down, Home, End.
 

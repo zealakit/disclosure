@@ -1,6 +1,6 @@
 # Zealakit Disclosure
 
-[English](https://github.com/zealakit/disclosure/blob/main/README.md) | [Tiếng Việt](https://github.com/zealakit/disclosure/blob/main/README_VI.md) | [中文](https://github.com/zealakit/disclosure/blob/main/README_CN.md)
+[English](https://github.com/zealakit/disclosure/blob/main/docs/overview/overview.en-US.md) | [Tiếng Việt](https://github.com/zealakit/disclosure/blob/main/docs/overview/overview.vi-VN.md) | [中文](https://github.com/zealakit/disclosure/blob/main/docs/overview/overview.zh-CN.md) | [Русский](https://github.com/zealakit/disclosure/blob/main/docs/overview/overview.ru-RU.md) | [Español](https://github.com/zealakit/disclosure/blob/main/docs/overview/overview.es-ES.md) | [日本語](https://github.com/zealakit/disclosure/blob/main/docs/overview/overview.ja-JP.md) | [ລາວ](https://github.com/zealakit/disclosure/blob/main/docs/overview/overview.lo-LA.md) | [Français](https://github.com/zealakit/disclosure/blob/main/docs/overview/overview.fr-FR.md) | [Deutsch](https://github.com/zealakit/disclosure/blob/main/docs/overview/overview.de-DE.md)
 
 ![Disclosure cover](https://github.com/zealakit/disclosure/blob/main/assets/images/disclosure-cover.jpg?raw=true)
 
@@ -20,11 +20,11 @@
 
 | Package | Framework | 文档 |
 | --- | --- | --- |
-| `@zealakit/disclosure` | 无框架核心 / 无头模式 | [packages/core/README_CN.md](https://github.com/zealakit/disclosure/blob/main/packages/core/README_CN.md) |
-| `@zealakit/disclosure-react` | React 18+ | [packages/react/README_CN.md](https://github.com/zealakit/disclosure/blob/main/packages/react/README_CN.md) |
-| `@zealakit/disclosure-vue` | Vue 3.5+ | [packages/vue/README_CN.md](https://github.com/zealakit/disclosure/blob/main/packages/vue/README_CN.md) |
-| `@zealakit/disclosure-svelte` | Svelte 5.20+ | [packages/svelte/README_CN.md](https://github.com/zealakit/disclosure/blob/main/packages/svelte/README_CN.md) |
-| `@zealakit/disclosure-vanilla` | Vanilla JS / 静态 HTML | [packages/vanilla/README_CN.md](https://github.com/zealakit/disclosure/blob/main/packages/vanilla/README_CN.md) |
+| `@zealakit/disclosure` | 无框架核心 / 无头模式 | [docs/packages/core/overview.zh-CN.md](https://github.com/zealakit/disclosure/blob/main/docs/packages/core/overview.zh-CN.md) |
+| `@zealakit/disclosure-react` | React 18+ | [docs/packages/react/overview.zh-CN.md](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.zh-CN.md) |
+| `@zealakit/disclosure-vue` | Vue 3.5+ | [docs/packages/vue/overview.zh-CN.md](https://github.com/zealakit/disclosure/blob/main/docs/packages/vue/overview.zh-CN.md) |
+| `@zealakit/disclosure-svelte` | Svelte 5.20+ | [docs/packages/svelte/overview.zh-CN.md](https://github.com/zealakit/disclosure/blob/main/docs/packages/svelte/overview.zh-CN.md) |
+| `@zealakit/disclosure-vanilla` | Vanilla JS / 静态 HTML | [docs/packages/vanilla/overview.zh-CN.md](https://github.com/zealakit/disclosure/blob/main/docs/packages/vanilla/overview.zh-CN.md) |
 
 每个框架适配器均配合共享核心（`@zealakit/disclosure`）与 `@zealakit/ui-engine` 作为 peer dependency 使用。
 

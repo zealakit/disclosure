@@ -29,8 +29,8 @@ them when porting. Rules later reference the keys, not the literal values.
 | Absolute base | `https://github.com/zealakit/disclosure/blob/main` | Every cross-link |
 | Cover image | `<base>/assets/images/disclosure-cover.jpg?raw=true` | Root + unit READMEs |
 | License line | `MIT © Zealakit` | Last section |
-| Languages | EN `README.md`, VI `README_VI.md`, CN `README_CN.md` | Switcher, parity |
-| Units | root + `packages/{react,vue,svelte,vanilla}` | File set, checker |
+| Languages | `en-US`, `vi-VN`, `zh-CN`, `ru-RU`, `es-ES`, `ja-JP`, `lo-LA`, `fr-FR`, `de-DE` | Switcher, parity |
+| Units | root + `packages/{core,vanilla,react,vue,svelte}` | File set, checker |
 | Layouts | react/vue/svelte → component; vanilla → adapter | Section 3 |
 | Package READMEs excluded | `examples/`, `monitor/`, `plans/` | File structure |
 | Internal agent skills | `.agents/skills/{disclosure,readme-system}/SKILL.md` | Never linked from user-facing READMEs |
@@ -49,16 +49,14 @@ use; the rest of the skill still applies.
 
 ## 1. File structure
 
-- Root README plus one README per published unit (package/workspace/crate), in every configured
-  language: `README.md` (source language) + `README_<LANG>.md`.
+- Root hub `README.md` (with root `README.md` short overview at root `README.md`), 9-locale root overviews `docs/overview/overview.<locale>.md`, 9-locale package overviews `docs/packages/<pkg>/overview.<locale>.md`, and concise English npm cards `packages/<pkg>/README.md` (real files, non-symlink).
 - Private, non-product trees (`examples/`, `tools/`, `monitor/`) do not get READMEs unless the
   host repo treats them as products.
-- Headings stay in the source language in all translations so anchors match. Prose, table
+- Headings stay in English (`en-US`) in all translations so anchors match. Prose, table
   cells, and code comments follow the target language.
-- No separate `docs/` app unless the host repo already has one. Design rationale belongs in the
-  owning unit README; process guidance belongs in agent skills or `CONTRIBUTING`.
-- Translations must match the source README exactly for heading text and order, code block
-  contents, and table shape (column count and order). Only prose differs.
+- Paragraphs have no hard line breaks (`\n`); `.oxfmtrc.json` sets `"proseWrap": "never"`.
+- Translations must match the `en-US` source exactly for heading text and order, code block
+  contents, table shape (column count and order), and fixed table cells. Only prose differs.
 - If the repo ships a README checker, it is the source of truth. Read it before changing
   structure; update it when the profile changes.
 
@@ -67,8 +65,8 @@ use; the rest of the skill still applies.
 For a multi-unit repo:
 
 1. `# <Project name>`
-2. Language switcher: one link per configured language, in profile order, for example
-   `[English](<base>/README.md) | [<Language>](<base>/README_<LANG>.md)`.
+2. Language switcher: one link per configured locale (`en-US`, `vi-VN`, `zh-CN`, `ru-RU`, `es-ES`, `ja-JP`, `lo-LA`, `fr-FR`, `de-DE`), in profile order, for example
+   `[English](<base>/docs/overview/overview.en-US.md) | [Tiếng Việt](<base>/docs/overview/overview.vi-VN.md) | ...`.
 3. Cover image (optional): `![<Project name> cover](<cover>)`.
 4. One tagline sentence (what it is, who it is for), bullets for the top-level units, one
    paragraph on what it does not do.

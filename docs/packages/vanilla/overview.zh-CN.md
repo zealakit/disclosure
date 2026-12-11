@@ -1,6 +1,6 @@
 # @zealakit/disclosure-vanilla
 
-[English](https://github.com/zealakit/disclosure/blob/main/packages/vanilla/README.md) | [Tiếng Việt](https://github.com/zealakit/disclosure/blob/main/packages/vanilla/README_VI.md) | [中文](https://github.com/zealakit/disclosure/blob/main/packages/vanilla/README_CN.md)
+[English](https://github.com/zealakit/disclosure/blob/main/docs/packages/vanilla/overview.en-US.md) | [Tiếng Việt](https://github.com/zealakit/disclosure/blob/main/docs/packages/vanilla/overview.vi-VN.md) | [中文](https://github.com/zealakit/disclosure/blob/main/docs/packages/vanilla/overview.zh-CN.md) | [Русский](https://github.com/zealakit/disclosure/blob/main/docs/packages/vanilla/overview.ru-RU.md) | [Español](https://github.com/zealakit/disclosure/blob/main/docs/packages/vanilla/overview.es-ES.md) | [日本語](https://github.com/zealakit/disclosure/blob/main/docs/packages/vanilla/overview.ja-JP.md) | [ລາວ](https://github.com/zealakit/disclosure/blob/main/docs/packages/vanilla/overview.lo-LA.md) | [Français](https://github.com/zealakit/disclosure/blob/main/docs/packages/vanilla/overview.fr-FR.md) | [Deutsch](https://github.com/zealakit/disclosure/blob/main/docs/packages/vanilla/overview.de-DE.md)
 
 ![Disclosure cover](https://github.com/zealakit/disclosure/blob/main/assets/images/disclosure-cover.jpg?raw=true)
 
@@ -75,7 +75,7 @@ IIFE 构建（`dist/index.global*.js`、`ZealakitDisclosure` 全局变量以及 
 
 | Export | 说明 |
 | --- | --- |
-| `createDisclosure(root?)` | 初始化 `document` 或指定根节点下的所有 `[data-disclosure]` / `[data-accordion]` |
+| `createDisclosure(root?)` | 初始化所有 `[data-disclosure]` / `[data-accordion]`（在 `document` 或指定根节点下） |
 | `createDisclosure({ root })` | 同上，选项对象形式 |
 | `DisclosureController.destroy()` | 移除监听并恢复 content 节点 |
 | `DisclosureController.refresh()` | Destroy 后重新扫描（动态插入的标记） |

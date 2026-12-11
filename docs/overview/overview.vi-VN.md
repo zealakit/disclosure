@@ -1,6 +1,6 @@
 # Zealakit Disclosure
 
-[English](https://github.com/zealakit/disclosure/blob/main/README.md) | [Tiếng Việt](https://github.com/zealakit/disclosure/blob/main/README_VI.md) | [中文](https://github.com/zealakit/disclosure/blob/main/README_CN.md)
+[English](https://github.com/zealakit/disclosure/blob/main/docs/overview/overview.en-US.md) | [Tiếng Việt](https://github.com/zealakit/disclosure/blob/main/docs/overview/overview.vi-VN.md) | [中文](https://github.com/zealakit/disclosure/blob/main/docs/overview/overview.zh-CN.md) | [Русский](https://github.com/zealakit/disclosure/blob/main/docs/overview/overview.ru-RU.md) | [Español](https://github.com/zealakit/disclosure/blob/main/docs/overview/overview.es-ES.md) | [日本語](https://github.com/zealakit/disclosure/blob/main/docs/overview/overview.ja-JP.md) | [ລາວ](https://github.com/zealakit/disclosure/blob/main/docs/overview/overview.lo-LA.md) | [Français](https://github.com/zealakit/disclosure/blob/main/docs/overview/overview.fr-FR.md) | [Deutsch](https://github.com/zealakit/disclosure/blob/main/docs/overview/overview.de-DE.md)
 
 ![Disclosure cover](https://github.com/zealakit/disclosure/blob/main/assets/images/disclosure-cover.jpg?raw=true)
 
@@ -20,11 +20,11 @@ Chỉ cung cấp hành vi và accessibility — không màu, icon hay layout. An
 
 | Package | Framework | Tài liệu |
 | --- | --- | --- |
-| `@zealakit/disclosure` | Core không phụ thuộc framework / headless | [packages/core/README_VI.md](https://github.com/zealakit/disclosure/blob/main/packages/core/README_VI.md) |
-| `@zealakit/disclosure-react` | React 18+ | [packages/react/README_VI.md](https://github.com/zealakit/disclosure/blob/main/packages/react/README_VI.md) |
-| `@zealakit/disclosure-vue` | Vue 3.5+ | [packages/vue/README_VI.md](https://github.com/zealakit/disclosure/blob/main/packages/vue/README_VI.md) |
-| `@zealakit/disclosure-svelte` | Svelte 5.20+ | [packages/svelte/README_VI.md](https://github.com/zealakit/disclosure/blob/main/packages/svelte/README_VI.md) |
-| `@zealakit/disclosure-vanilla` | Vanilla JS / HTML tĩnh | [packages/vanilla/README_VI.md](https://github.com/zealakit/disclosure/blob/main/packages/vanilla/README_VI.md) |
+| `@zealakit/disclosure` | Core không phụ thuộc framework / headless | [docs/packages/core/overview.vi-VN.md](https://github.com/zealakit/disclosure/blob/main/docs/packages/core/overview.vi-VN.md) |
+| `@zealakit/disclosure-react` | React 18+ | [docs/packages/react/overview.vi-VN.md](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.vi-VN.md) |
+| `@zealakit/disclosure-vue` | Vue 3.5+ | [docs/packages/vue/overview.vi-VN.md](https://github.com/zealakit/disclosure/blob/main/docs/packages/vue/overview.vi-VN.md) |
+| `@zealakit/disclosure-svelte` | Svelte 5.20+ | [docs/packages/svelte/overview.vi-VN.md](https://github.com/zealakit/disclosure/blob/main/docs/packages/svelte/overview.vi-VN.md) |
+| `@zealakit/disclosure-vanilla` | Vanilla JS / HTML tĩnh | [docs/packages/vanilla/overview.vi-VN.md](https://github.com/zealakit/disclosure/blob/main/docs/packages/vanilla/overview.vi-VN.md) |
 
 Mỗi framework adapter dùng chung core (`@zealakit/disclosure`) và `@zealakit/ui-engine` dưới dạng peer dependency.
 

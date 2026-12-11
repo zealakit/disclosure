@@ -1,6 +1,6 @@
 # @zealakit/disclosure-react
 
-[English](https://github.com/zealakit/disclosure/blob/main/packages/react/README.md) | [Tiếng Việt](https://github.com/zealakit/disclosure/blob/main/packages/react/README_VI.md) | [中文](https://github.com/zealakit/disclosure/blob/main/packages/react/README_CN.md)
+[English](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.en-US.md) | [Tiếng Việt](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.vi-VN.md) | [中文](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.zh-CN.md) | [Русский](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.ru-RU.md) | [Español](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.es-ES.md) | [日本語](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.ja-JP.md) | [ລາວ](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.lo-LA.md) | [Français](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.fr-FR.md) | [Deutsch](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.de-DE.md)
 
 ![Disclosure cover](https://github.com/zealakit/disclosure/blob/main/assets/images/disclosure-cover.jpg?raw=true)
 
@@ -163,7 +163,7 @@ import {
 | `animation` | `boolean \| AnimationConfig` | `true` | 项目面板的高度动画（所有项目共用）。`false` 关闭；传入对象可自定义 |
 | `disabled` | `boolean` | `false` | 禁用整个 accordion |
 | `children` | `ReactNode` | — | `AccordionItem` 子元素 |
-| `...div props` | — | — | 透传给根元素 |
+| `...div props` | `HTMLAttributes<HTMLDivElement>` | — | 透传给根元素 |
 
 动画相关 props 由 Accordion 根组件持有，并被所有项目继承。不支持为单个项目单独覆盖动画设置。
 
@@ -193,7 +193,7 @@ import {
 | `value` | `string` | **required** | 稳定的项目 ID |
 | `disabled` | `boolean` | `false` | 禁用此项目 |
 | `children` | `ReactNode` | — | Trigger + content |
-| `...div props` | — | — | 透传给项目根元素 |
+| `...div props` | `HTMLAttributes<HTMLDivElement>` | — | 透传给项目根元素 |
 
 ### `AccordionTrigger` props
 
@@ -201,7 +201,7 @@ import {
 | --- | --- | --- | --- |
 | `disabled` | `boolean` | inherits | 禁用此触发器 |
 | `children` | `ReactNode` | — | 触发器标签 |
-| `...button props` | — | — | 透传给原生 `<button>` |
+| `...button props` | `ButtonHTMLAttributes` | — | 透传给原生 `<button>` |
 
 键盘操作：Arrow Up/Down、Home、End。
 

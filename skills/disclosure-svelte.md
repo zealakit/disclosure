@@ -296,4 +296,4 @@ Keep library triggers as buttons; give each `AccordionItem` a stable unique `val
 
 ## Full API
 
-Props, events, and options: [packages/svelte/README.md](https://github.com/zealakit/disclosure/blob/main/packages/svelte/README.md).
+Props, events, and options: [docs/packages/svelte/overview.en-US.md](https://github.com/zealakit/disclosure/blob/main/docs/packages/svelte/overview.en-US.md).

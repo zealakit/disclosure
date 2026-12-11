@@ -8,7 +8,7 @@ alwaysApply: true
 - Keep React / Vue / Svelte packages **independent** (no shared runtime). Align public APIs when behavior is shared.
 - Headless only: no colors, icons, or layout opinions in packages.
 - Prefer `data-slot` / `data-state` hooks for styling; put chrome on the content wrapper, not the animated viewport.
-- When changing public API or usage, update `README.md`, `README_VI.md`, and `README_CN.md` together.
+- When changing public API or usage, update `docs/overview/overview.<locale>.md`, `docs/packages/<pkg>/overview.<locale>.md` (all 9 locales), and `packages/<pkg>/README.md` together.
 - Use Oxlint for lint (`pnpm lint` / `pnpm lint:fix`) and Oxfmt for format (`pnpm format` / `pnpm format:check`).
 - Suppressions must include a reason: `// oxlint-disable-next-line <rule> -- <reason>`.
 - SSR safety: no `window` / `document` at module init or during render.
@@ -18,6 +18,6 @@ alwaysApply: true
 - Do not export unimplemented APIs or placeholder components.
 - The shared animation block in `packages/*/src/animation.ts` mirrors Overlay. Run `pnpm check:animation`.
 - Verify with `pnpm check` before reporting work as done.
-- `examples/` are integration/smoke-test projects only. There is no `docs/` folder.
+- `examples/` are integration/smoke-test projects only. Product documentation lives under `docs/` (`README.md`, `docs/overview/`, `docs/packages/`).
 - Load `.agents/skills/disclosure/SKILL.md` before code, test, docs, or release work, and `.agents/skills/readme-system/SKILL.md` before touching any README. Run `pnpm readme:check` after README changes.
 - Update the READMEs, `.agents/AGENTS.md`, and `.agents/skills/disclosure/SKILL.md` together when architecture, package boundaries, commands, or workflows change.

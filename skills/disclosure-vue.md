@@ -313,4 +313,4 @@ Keep library triggers as buttons; give each `AccordionItem` a stable unique `val
 
 ## Full API
 
-Props, events, and options: [packages/vue/README.md](https://github.com/zealakit/disclosure/blob/main/packages/vue/README.md).
+Props, events, and options: [docs/packages/vue/overview.en-US.md](https://github.com/zealakit/disclosure/blob/main/docs/packages/vue/overview.en-US.md).

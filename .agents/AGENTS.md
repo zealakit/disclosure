@@ -27,7 +27,7 @@ when adding support for another source tree; keep hard rules here.
 | Vanilla package | `packages/vanilla/` (`@zealakit/disclosure-vanilla`) |
 | Examples | `examples/{react,vue,svelte,vanilla,nextjs}/` |
 | Cover / assets | `assets/images/` |
-| Docs | Root + per-package `README.md`, `README_VI.md`, `README_CN.md` |
+| Docs | `README.md` (root symlink `README.md`), `docs/overview/overview.<locale>.md` (9 locales), `docs/packages/<pkg>/overview.<locale>.md` (9 locales), `packages/<pkg>/README.md` (npm cards) |
 | User-facing integration skills | `skills/disclosure-*.md` |
 | Agent skills | `.agents/skills/{disclosure,readme-system}/SKILL.md` |
 | Publish script | `scripts/npm-publish.ts` |
@@ -53,7 +53,7 @@ pnpm check:animation # no adapter keeps an animation copy; the types come from t
 pnpm clean           # remove build output and local tarballs
 pnpm pack:packages   # pack all five tarballs into artifacts/ (no publish)
 pnpm release:check   # full checks + tarballs (no publish)
-pnpm readme:check    # README structure: EN/VI/CN parity, absolute links, H1 = package name
+pnpm readme:check    # README structure: 9-locale parity, root symlink, npm cards, no wrapped paragraphs
 
 pnpm dev:react
 pnpm dev:vue
@@ -69,7 +69,7 @@ pnpm monitor         # local dependency UI at http://127.0.0.1:4177
 
 ## Docs
 
-Keep EN / VI / CN READMEs in sync when changing API or usage; structure and link rules are in
+Keep the 9-locale docs (`docs/overview/overview.<locale>.md`, `docs/packages/<pkg>/overview.<locale>.md`) and package npm cards (`packages/<pkg>/README.md`) in sync when changing API or usage; structure and link rules are in
 the [readme-system skill](skills/readme-system/SKILL.md).
 
 ## Tooling
@@ -104,8 +104,7 @@ the [readme-system skill](skills/readme-system/SKILL.md).
 - **Tests:** changes need focused tests in the owning package (`packages/*/tests/`, `.ts` only;
   Node test runner + happy-dom against `dist`). Do not add a second test framework or DOM
   library.
-- **Documentation:** there is intentionally no `docs/` folder. Product documentation lives only
-  in the root and package READMEs (EN, VI, CN), following the
+- **Documentation:** product documentation lives in `README.md` (with root `README.md` symlinked to it), `docs/overview/overview.<locale>.md` (9 locales), `docs/packages/<pkg>/overview.<locale>.md` (9 locales), and concise English npm cards at `packages/<pkg>/README.md`, following the
   [readme-system skill](skills/readme-system/SKILL.md). `examples/` are runnable integration
   references, and `plans/` are proposals, not docs.
 
