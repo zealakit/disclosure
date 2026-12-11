@@ -20,7 +20,7 @@ pnpm add @zealakit/disclosure @zealakit/disclosure-vanilla @zealakit/ui-engine
 # or: npm i / yarn add / bun add
 ```
 
-Peer dependencies: `@zealakit/disclosure` および `@zealakit/ui-engine`（`^1.0.0-beta.2`）、共通ルールと生成 ID に使用されます。バンドラー（Vite、esbuild など）や ESM ビルドを指すブラウザーの import map と併用できます。
+Peer dependencies: `@zealakit/disclosure` および `@zealakit/ui-engine`（`^1.0.0-beta.3`）、共通ルールと生成 ID に使用されます。バンドラー（Vite、esbuild など）や ESM ビルドを指すブラウザーの import map と併用できます。
 
 ### CDN (static HTML)
 

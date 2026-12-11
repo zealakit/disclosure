@@ -20,7 +20,7 @@ pnpm add @zealakit/disclosure @zealakit/disclosure-vanilla @zealakit/ui-engine
 # or: npm i / yarn add / bun add
 ```
 
-Peer dependencies: `@zealakit/disclosure` ແລະ `@zealakit/ui-engine` (`^1.0.0-beta.2`), ໃຊ້ສຳລັບກົດລະບຽບຮ່ວມກັນ ແລະ id ທີ່ຖືກສ້າງຂຶ້ນ. ໃຊ້ໄດ້ກັບ bundler (Vite, esbuild, …) ຫຼື import map ຂອງບຣາວເຊີທີ່ຊີ້ໄປຫາ ESM build.
+Peer dependencies: `@zealakit/disclosure` ແລະ `@zealakit/ui-engine` (`^1.0.0-beta.3`), ໃຊ້ສຳລັບກົດລະບຽບຮ່ວມກັນ ແລະ id ທີ່ຖືກສ້າງຂຶ້ນ. ໃຊ້ໄດ້ກັບ bundler (Vite, esbuild, …) ຫຼື import map ຂອງບຣາວເຊີທີ່ຊີ້ໄປຫາ ESM build.
 
 ### CDN (static HTML)
 

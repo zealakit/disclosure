@@ -16,7 +16,7 @@ pnpm add @zealakit/disclosure @zealakit/ui-engine
 # or: npm i / yarn add / bun add
 ```
 
-Peer dependency: `@zealakit/ui-engine` (`^1.0.0-beta.2`), usado para tipos de temporización de animación.
+Peer dependency: `@zealakit/ui-engine` (`^1.0.0-beta.3`), usado para tipos de temporización de animación.
 
 ## Usage
 

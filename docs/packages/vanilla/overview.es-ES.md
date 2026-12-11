@@ -20,7 +20,7 @@ pnpm add @zealakit/disclosure @zealakit/disclosure-vanilla @zealakit/ui-engine
 # or: npm i / yarn add / bun add
 ```
 
-Peer dependencies: `@zealakit/disclosure` y `@zealakit/ui-engine` (`^1.0.0-beta.2`), usadas para reglas compartidas e ids generados. Funciona con un bundler (Vite, esbuild, …) o un import map del navegador que apunte a la compilación ESM.
+Peer dependencies: `@zealakit/disclosure` y `@zealakit/ui-engine` (`^1.0.0-beta.3`), usadas para reglas compartidas e ids generados. Funciona con un bundler (Vite, esbuild, …) o un import map del navegador que apunte a la compilación ESM.
 
 ### CDN (static HTML)
 
