@@ -37,7 +37,7 @@ const headings = (text) =>
   );
 
 const codeBlocks = (text) =>
-  [...text.matchAll(/```(\w*)\n([\s\S]*?)```/g)].map((m) => m[0]);
+  [...text.matchAll(/```([^\n]*)\n([\s\S]*?)```/g)].map((m) => m[0]);
 
 const tableShapes = (text) =>
   strip(text)
@@ -163,7 +163,9 @@ function checkTranslatedGroup(files, sourceFile, expectedName) {
 function checkSingleLineSwitcher(file, text, targets) {
   const line = text
     .split("\n")
-    .find((candidate) => targets.every((target) => candidate.includes(`](${base}/${target})`)));
+    .find((candidate) =>
+      targets.every((target) => candidate.includes(`](${base}/${target})`)),
+    );
   if (!line) {
     fail(`${file}: language links must be on a single line`);
     return;

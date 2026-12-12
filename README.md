@@ -6,7 +6,7 @@
 
 Headless disclosure primitives (`Collapsible` and `Accordion`) for React, Vue, Svelte, and Vanilla JS. Behavior and accessibility only — no colors, icons, or layout. Height animation is built in and enabled by default.
 
-Status: **`1.3.1` — stable release; shared core and four framework adapters.**
+Status: **`1.3.2` — stable release; shared core and four framework adapters.**
 
 > **Note**
 > Disclosure is not a replacement for a full UI library. Use it when Accordion or Collapsible in your kit is hard to restyle — or when you only need that one primitive and don’t want to pull in a large design system.
