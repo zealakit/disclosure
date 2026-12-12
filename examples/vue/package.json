@@ -1,6 +1,6 @@
 {
   "name": "@zealakit/disclosure-vue-example",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "private": true,
   "keywords": [
     "disclosure",
@@ -30,7 +30,7 @@
   "dependencies": {
     "@zealakit/disclosure": "workspace:^",
     "@zealakit/disclosure-vue": "workspace:*",
-    "@zealakit/ui-engine": "^1.0.0-beta.2",
+    "@zealakit/ui-engine": "^1.0.0-beta.3",
     "vue": "^3.5.22"
   },
   "devDependencies": {

@@ -13,7 +13,8 @@ import { fileURLToPath } from "node:url";
  */
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const plansRoot = path.resolve(here, "../../../_plans");
+const root = path.resolve(here, "../..");
+const plansRoot = path.resolve(here, "../../_plans");
 
 const MATRICES = [
   "apg-matrix.json",
@@ -45,6 +46,26 @@ for (const name of MATRICES) {
         STATUSES.has(row.status),
         `${name}: "${label}" status must be covered or todo`,
       );
+      if (row.status === "covered") {
+        assert.ok(
+          typeof row.test === "string" && row.test.trim().length > 0,
+          `${name}: covered row "${label}" must cite a test file`,
+        );
+        const testRefs = row.test
+          .split(";")
+          .map((entry) => entry.split("::")[0]?.trim())
+          .filter(Boolean);
+        assert.ok(
+          testRefs.length > 0,
+          `${name}: covered row "${label}" must cite at least one test file path`,
+        );
+        for (const relPath of testRefs) {
+          assert.ok(
+            existsSync(path.join(root, relPath)),
+            `${name}: covered row "${label}" references missing test file "${relPath}"`,
+          );
+        }
+      }
     }
   });
 

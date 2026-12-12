@@ -30,15 +30,15 @@ svelte ──┤
 vanilla ─┘
 
 examples/* -> packages
-READMEs (EN/VI/CN) -> product documentation
+docs/ (9-locale overviews + package docs) -> product documentation
 ```
 
 - **react:** compound components + context; presence in `use-presence.ts`
 - **vue:** components as `.ts` render functions (`defineComponent` + `h()`)
 - **svelte:** `.svelte` components + `createPresence` (`use-presence.svelte.ts`)
 - **vanilla:** declarative `data-*` markup + `createDisclosure()`
-- **Docs** live only in the root and package READMEs (EN, VI, CN), structured by the
-  [readme-system skill](../readme-system/SKILL.md). There is no `docs/` folder.
+- **Docs** live in `README.md` (with root `README.md` symlinked to it), `docs/overview/overview.<locale>.md` (9 locales), `docs/packages/<pkg>/overview.<locale>.md` (9 locales), and concise English npm cards at `packages/<pkg>/README.md`, structured by the
+  [readme-system skill](../readme-system/SKILL.md).
 
 ## Package boundaries
 
@@ -72,7 +72,8 @@ disclosure/
 ├── plans/                         # proposals, not docs
 ├── scripts/                       # npm-publish, pack-packages, check-readmes, check-animation-parity
 ├── skills/                        # user-facing integration skills (disclosure-*.md)
-├── README.md, README_VI.md, README_CN.md
+├── docs/                          # 9-locale overviews, package docs, and README.md
+├── README.md -> README.md    # root symlink
 ├── package.json
 ├── pnpm-workspace.yaml
 ├── tsconfig.base.json
@@ -104,7 +105,7 @@ tests/               # setup.ts, support/dom.ts, *.test.ts (React: createElement
 5. Clean up listeners, rAF, and `transitionend` handlers (`destroy()` restores markup in Vanilla).
 6. Export only implemented public APIs and their types from `src/index.ts`.
 7. Add focused tests in each touched package; run `pnpm check`.
-8. Update the READMEs (all three languages) when public behavior changes; load the
+8. Update `docs/` (all 9 locales) and `packages/<pkg>/README.md` when public behavior changes; load the
    [readme-system skill](../readme-system/SKILL.md) and run `pnpm readme:check`.
 
 ### Framework notes
@@ -138,14 +139,14 @@ pnpm check
 
 - All four packages share one version. Peer ranges: React `^18.0.0 || ^19.0.0`, Vue `^3.5.0`, Svelte `^5.20.0`.
 - Preflight: `pnpm install --frozen-lockfile`, `pnpm clean`, `pnpm check`, `pnpm readme:check`, build every example, then `pnpm pack:packages` (tarballs in `artifacts/`, no publish).
-- Inspect each tarball: only `dist/**`, `README*.md`, `LICENSE`, and `package.json`; `main`/`module`/`types`/`exports` point into `dist`.
+- Inspect each tarball: only `dist/**`, `README.md`, `LICENSE`, and `package.json`; `main`/`module`/`types`/`exports` point into `dist`.
 - Publishing is manual and needs explicit authorization: `pnpm npm:publish:check`, then `pnpm npm:publish:<pkg>` or `npm:publish:all`. No CI publishing. Tag `vX.Y.Z` only after preflight.
 
 ## Documentation
 
 - READMEs are the only product documentation; follow the [readme-system skill](../readme-system/SKILL.md).
 - User-facing integration skills live in `skills/disclosure-<framework>.md`; internal agent guidance stays in `.agents/`. Link the former from READMEs, never the latter.
-- Maintain `README.md` (EN), `README_VI.md`, `README_CN.md` together; use absolute GitHub blob links.
+- Maintain all 9 locales (`en-US`, `vi-VN`, `zh-CN`, `ru-RU`, `es-ES`, `ja-JP`, `lo-LA`, `fr-FR`, `de-DE`) together; use absolute GitHub blob links and unwrap paragraph line breaks.
 - Document implemented behavior only.
 
 ## Reuse

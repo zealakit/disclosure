@@ -315,4 +315,4 @@ Before finishing:
 
 ## Full API
 
-Props, events, and options: [packages/react/README.md](https://github.com/zealakit/disclosure/blob/main/packages/react/README.md).
+Props, events, and options: [docs/packages/react/overview.en-US.md](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.en-US.md).

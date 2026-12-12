@@ -226,4 +226,4 @@ Before finishing:
 
 ## Full API
 
-Props, events, and options: [packages/vanilla/README.md](https://github.com/zealakit/disclosure/blob/main/packages/vanilla/README.md).
+Props, events, and options: [docs/packages/vanilla/overview.en-US.md](https://github.com/zealakit/disclosure/blob/main/docs/packages/vanilla/overview.en-US.md).

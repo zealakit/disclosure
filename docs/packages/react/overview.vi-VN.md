@@ -1,12 +1,12 @@
-# @zealakit/disclosure-svelte
+# @zealakit/disclosure-react
 
-[English](https://github.com/zealakit/disclosure/blob/main/packages/svelte/README.md) | [Tiếng Việt](https://github.com/zealakit/disclosure/blob/main/packages/svelte/README_VI.md) | [中文](https://github.com/zealakit/disclosure/blob/main/packages/svelte/README_CN.md)
+[English](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.en-US.md) | [Tiếng Việt](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.vi-VN.md) | [中文](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.zh-CN.md) | [Русский](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.ru-RU.md) | [Español](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.es-ES.md) | [日本語](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.ja-JP.md) | [ລາວ](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.lo-LA.md) | [Français](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.fr-FR.md) | [Deutsch](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.de-DE.md)
 
 ![Disclosure cover](https://github.com/zealakit/disclosure/blob/main/assets/images/disclosure-cover.jpg?raw=true)
 
-Collapsible và Accordion headless cho Svelte 5.20 trở lên. Animation chiều cao tích hợp sẵn và được bật theo mặc định. Phần giao diện do bạn tự quyết định.
+Collapsible và Accordion headless cho React. Cung cấp state, composition, accessibility và animation chiều cao tích hợp sẵn. Phần giao diện do bạn tự quyết định.
 
-Áp dụng padding, border và background thông qua `class` trên `CollapsibleContent` / `AccordionContent` (hoặc `[data-collapsible-content-wrapper]`). Các style này nằm trên panel nội dung bị cắt (clip), nhờ đó animation đóng sẽ thu gọn mượt mà.
+Áp dụng padding, border và background thông qua `className` trên `CollapsibleContent` / `AccordionContent` (hoặc `[data-collapsible-content-wrapper]`). Các style này nằm trên panel nội dung bị cắt (clip), nhờ đó animation đóng sẽ thu gọn mượt mà.
 
 > **Note**
 > Disclosure không thay thế một UI library đầy đủ. Dùng khi Accordion/Collapsible trong kit khó custom — hoặc khi bạn chỉ cần một primitive đó và không muốn kéo cả design system lớn.
@@ -14,29 +14,31 @@ Collapsible và Accordion headless cho Svelte 5.20 trở lên. Animation chiều
 ## Install
 
 ```bash
-pnpm add @zealakit/disclosure @zealakit/disclosure-svelte @zealakit/ui-engine
+pnpm add @zealakit/disclosure @zealakit/disclosure-react @zealakit/ui-engine
 # or: npm i / yarn add / bun add
 ```
 
-Peer dependencies: `svelte` (^5), `@zealakit/disclosure`, `@zealakit/ui-engine` (`^1.0.0-beta.2`).
+Peer dependencies: `react`, `react-dom` (`^18.0.0 || ^19.0.0`), `@zealakit/disclosure`, `@zealakit/ui-engine` (`^1.0.0-beta.3`).
 
 ## Collapsible
 
 ### Quick start
 
-```svelte
-<script lang="ts">
-  import {
-    Collapsible,
-    CollapsibleTrigger,
-    CollapsibleContent,
-  } from "@zealakit/disclosure-svelte";
-</script>
+```tsx
+import {
+  Collapsible,
+  CollapsibleTrigger,
+  CollapsibleContent,
+} from "@zealakit/disclosure-react";
 
-<Collapsible>
-  <CollapsibleTrigger>Toggle</CollapsibleTrigger>
-  <CollapsibleContent>Content</CollapsibleContent>
-</Collapsible>
+export function Example() {
+  return (
+    <Collapsible>
+      <CollapsibleTrigger>Toggle</CollapsibleTrigger>
+      <CollapsibleContent>Content</CollapsibleContent>
+    </Collapsible>
+  );
+}
 ```
 
 ### `Collapsible` props
@@ -44,11 +46,12 @@ Peer dependencies: `svelte` (^5), `@zealakit/disclosure`, `@zealakit/ui-engine` 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `defaultOpen` | `boolean` | `false` | Trạng thái mở ban đầu khi dùng uncontrolled |
-| `open` | `boolean` | — | Trạng thái mở (controlled) (`bind:open`) |
+| `open` | `boolean` | — | Trạng thái mở (controlled) |
 | `onOpenChange` | `(open: boolean) => void` | — | Được gọi khi trạng thái mở cần thay đổi |
 | `disabled` | `boolean` | `false` | Vô hiệu hóa toàn bộ collapsible |
 | `animation` | `boolean \| AnimationConfig` | `true` | Animation mở/đóng theo chiều cao. `false` để tắt; truyền object để tùy chỉnh |
-| `class` / other attrs | — | — | Được chuyển tiếp tới phần tử root |
+| `children` | `ReactNode` | — | Các phần thành phần (`Trigger`, `Content`, …) |
+| `...div props` | `HTMLAttributes<HTMLDivElement>` | — | Được chuyển tiếp tới phần tử root |
 
 Thuộc tính trên root: `data-slot="collapsible"`, `data-state="open" | "closed"`, `data-disabled` khi bị vô hiệu hóa.
 
@@ -57,7 +60,8 @@ Thuộc tính trên root: `data-slot="collapsible"`, `data-state="open" | "close
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `disabled` | `boolean` | inherits root | Vô hiệu hóa trigger này |
-| `class` / other attrs | — | — | Được chuyển tiếp tới `<button>` gốc |
+| `children` | `ReactNode` | — | Nhãn / nội dung của trigger |
+| `...button props` | `ButtonHTMLAttributes` | — | Được chuyển tiếp tới `<button>` gốc |
 
 Thiết lập `aria-expanded`, `aria-controls`, `data-slot="collapsible-trigger"` và `data-state`.
 
@@ -66,25 +70,18 @@ Thiết lập `aria-expanded`, `aria-controls`, `data-slot="collapsible-trigger"
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `forceMount` | `boolean` | `false` | Giữ nội dung trong DOM khi đang đóng |
-| `class` / `style` | — | — | Áp dụng cho wrapper nội dung **bên trong** (bị clip khi animation) |
-| other attrs | — | — | Được chuyển tiếp tới wrapper bên trong |
+| `children` | `ReactNode` | — | Phần thân của panel |
+| `className` / `style` | — | — | Áp dụng cho wrapper nội dung **bên trong** (bị clip khi animation) |
+| `...div props` | `HTMLAttributes<HTMLDivElement>` | — | Được chuyển tiếp tới wrapper bên trong |
 
-Hãy đặt border/padding trên wrapper nội dung, đừng chỉ đặt trên viewport có animation.
+Viewport có animation quản lý chiều cao và việc clip. Hãy đặt border/padding vào `className` / wrapper, đừng chỉ dùng `[data-slot="collapsible-content"]` để áp lên viewport.
 
 ### Controlled usage
 
-```svelte
-<script lang="ts">
-  import {
-    Collapsible,
-    CollapsibleTrigger,
-    CollapsibleContent,
-  } from "@zealakit/disclosure-svelte";
+```tsx
+const [open, setOpen] = useState(false);
 
-  let open = $state(false);
-</script>
-
-<Collapsible bind:open>
+<Collapsible open={open} onOpenChange={setOpen}>
   <CollapsibleTrigger>Toggle</CollapsibleTrigger>
   <CollapsibleContent>Content</CollapsibleContent>
 </Collapsible>
@@ -92,7 +89,7 @@ Hãy đặt border/padding trên wrapper nội dung, đừng chỉ đặt trên 
 
 ### Animation configuration
 
-```svelte
+```tsx
 <Collapsible
   animation={{ duration: 300, delay: 50, easing: "linear" }}
 >
@@ -101,7 +98,7 @@ Hãy đặt border/padding trên wrapper nội dung, đừng chỉ đặt trên 
 </Collapsible>
 ```
 
-```svelte
+```tsx
 <Collapsible animation={false}>
   <CollapsibleTrigger>Instant</CollapsibleTrigger>
   <CollapsibleContent>No height transition</CollapsibleContent>
@@ -120,7 +117,7 @@ Animation **bật mặc định** (Overlay: tắt), duration mặc định 200ms
 
 Khi tắt animation, việc mở/đóng được cập nhật ngay lập tức và duration/delay bị bỏ qua. `prefers-reduced-motion: reduce` cũng sẽ tắt chuyển động.
 
-Các CSS variable trên content viewport:
+Các CSS variable được đặt trên content viewport:
 
 - `--collapsible-animation-duration`
 - `--collapsible-animation-easing`
@@ -128,7 +125,7 @@ Các CSS variable trên content viewport:
 
 ### `forceMount`
 
-```svelte
+```tsx
 <CollapsibleContent forceMount>
   Stays mounted while closed (`inert`; `hidden` when not animated).
 </CollapsibleContent>
@@ -138,15 +135,13 @@ Các CSS variable trên content viewport:
 
 ### Quick start
 
-```svelte
-<script lang="ts">
-  import {
-    Accordion,
-    AccordionItem,
-    AccordionTrigger,
-    AccordionContent,
-  } from "@zealakit/disclosure-svelte";
-</script>
+```tsx
+import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from "@zealakit/disclosure-react";
 
 <Accordion type="single" collapsible>
   <AccordionItem value="general">
@@ -167,15 +162,16 @@ Các CSS variable trên content viewport:
 | `type` | `"single" \| "multiple"` | `"single"` | Chế độ chọn |
 | `animation` | `boolean \| AnimationConfig` | `true` | Animation chiều cao cho các panel của item (dùng chung cho mọi item). `false` để tắt; truyền object để tùy chỉnh |
 | `disabled` | `boolean` | `false` | Vô hiệu hóa toàn bộ accordion |
-| `class` / other attrs | — | — | Được chuyển tiếp tới phần tử root |
+| `children` | `ReactNode` | — | Các `AccordionItem` con |
+| `...div props` | `HTMLAttributes<HTMLDivElement>` | — | Được chuyển tiếp tới phần tử root |
 
-Các prop animation do root Accordion quản lý và được mọi item kế thừa.
+Các prop animation do root Accordion quản lý và được mọi item kế thừa. Không có override animation theo từng item.
 
 ### `Accordion` props (`type="single"`)
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` | `string \| null` | — | Item đang mở (controlled) (`bind:value`) |
+| `value` | `string \| null` | — | Item đang mở (controlled) |
 | `defaultValue` | `string \| null` | `null` | Item ban đầu (uncontrolled) |
 | `collapsible` | `boolean` | `false` | Cho phép đóng item đang mở |
 | `onValueChange` | `(value: string \| null) => void` | — | Callback khi giá trị thay đổi |
@@ -184,7 +180,7 @@ Các prop animation do root Accordion quản lý và được mọi item kế th
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` | `string[]` | — | Các item đang mở (controlled) (`bind:value`) |
+| `value` | `string[]` | — | Các item đang mở (controlled) |
 | `defaultValue` | `string[]` | `[]` | Các item ban đầu (uncontrolled) |
 | `onValueChange` | `(value: string[]) => void` | — | Callback khi giá trị thay đổi |
 
@@ -196,14 +192,16 @@ Các prop animation do root Accordion quản lý và được mọi item kế th
 | --- | --- | --- | --- |
 | `value` | `string` | **required** | ID ổn định của item |
 | `disabled` | `boolean` | `false` | Vô hiệu hóa item này |
-| `class` / other attrs | — | — | Được chuyển tiếp tới root của item |
+| `children` | `ReactNode` | — | Trigger + content |
+| `...div props` | `HTMLAttributes<HTMLDivElement>` | — | Được chuyển tiếp tới root của item |
 
 ### `AccordionTrigger` props
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `disabled` | `boolean` | inherits | Vô hiệu hóa trigger này |
-| `class` / other attrs | — | — | Được chuyển tiếp tới `<button>` gốc |
+| `children` | `ReactNode` | — | Nhãn của trigger |
+| `...button props` | `ButtonHTMLAttributes` | — | Được chuyển tiếp tới `<button>` gốc |
 
 Bàn phím: Arrow Up/Down, Home, End.
 
@@ -212,12 +210,13 @@ Bàn phím: Arrow Up/Down, Home, End.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `forceMount` | `boolean` | `false` | Giữ nội dung được mount khi đang đóng |
-| `class` / `style` | — | — | Áp dụng cho wrapper bên trong bị clip |
-| other attrs | — | — | Được chuyển tiếp tới wrapper bên trong |
+| `children` | `ReactNode` | — | Phần thân của panel |
+| `className` / `style` | — | — | Áp dụng cho wrapper bên trong bị clip |
+| `...section props` | — | — | Được chuyển tiếp tới wrapper bên trong |
 
 ### Multiple mode example
 
-```svelte
+```tsx
 <Accordion type="multiple" defaultValue={["general"]}>
   <AccordionItem value="general">
     <AccordionTrigger>General</AccordionTrigger>
@@ -232,7 +231,7 @@ Bàn phím: Arrow Up/Down, Home, End.
 
 ### Animation configuration
 
-```svelte
+```tsx
 <Accordion
   type="single"
   collapsible
@@ -240,6 +239,30 @@ Bàn phím: Arrow Up/Down, Home, End.
 >
   ...
 </Accordion>
+```
+
+## Next.js App Router
+
+Package này **không** gắn sẵn `"use client"`. Khi dùng trong Next.js App Router, thêm `"use client"` vào đầu file component của bạn — ví dụ:
+
+```tsx
+// app/components/faq.tsx
+"use client";
+
+import {
+  Collapsible,
+  CollapsibleTrigger,
+  CollapsibleContent,
+} from "@zealakit/disclosure-react";
+
+export function Faq() {
+  return (
+    <Collapsible>
+      <CollapsibleTrigger>Toggle</CollapsibleTrigger>
+      <CollapsibleContent>Content</CollapsibleContent>
+    </Collapsible>
+  );
+}
 ```
 
 ## Styling hooks
@@ -254,7 +277,7 @@ Bàn phím: Arrow Up/Down, Home, End.
 
 ## Agent Skill
 
-Hướng dẫn Svelte thực chiến cho AI coding agent: [disclosure-svelte skill](https://github.com/zealakit/disclosure/blob/main/skills/disclosure-svelte.md).
+Hướng dẫn React thực chiến cho AI coding agent: [disclosure-react skill](https://github.com/zealakit/disclosure/blob/main/skills/disclosure-react.md).
 
 ## License
 

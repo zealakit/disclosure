@@ -30,7 +30,8 @@
       "behaviour": "The trigger controls the panel with aria-expanded",
       "keys": "—",
       "status": "covered",
-      "owner": "07-1"
+      "owner": "07-1",
+      "test": "packages/react/tests/collapsible.test.ts; packages/vue/tests/collapsible.test.ts; packages/svelte/tests/collapsible.test.ts; packages/vanilla/tests/collapsible.test.ts"
     },
     {
       "component": "disclosure",
