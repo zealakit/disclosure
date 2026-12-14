@@ -2,7 +2,7 @@
   "name": "@zealakit/disclosure",
   "description": "Framework-free core for Zealakit Disclosure: animation config, injected styles, accordion value model, presence rules, and keyboard navigation.",
   "private": false,
-  "version": "1.3.2",
+  "version": "1.3.3",
   "keywords": [
     "disclosure",
     "collapsible",

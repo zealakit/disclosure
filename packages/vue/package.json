@@ -1,6 +1,6 @@
 {
   "name": "@zealakit/disclosure-vue",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "description": "Accessible, zero-dependency headless disclosure primitives for Vue",
   "keywords": [
     "disclosure",
