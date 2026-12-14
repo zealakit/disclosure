@@ -59,7 +59,12 @@ function parseDefaultValues(
 }
 
 export function initAccordion(root: HTMLElement): AccordionInstance {
-  ensureCollapsibleStyles();
+  const rootNode = root.getRootNode();
+  ensureCollapsibleStyles(
+    rootNode.nodeType === 9 || (rootNode.nodeType === 11 && "host" in rootNode)
+      ? { root: rootNode as Document | ShadowRoot }
+      : undefined,
+  );
 
   const typeAttr =
     root.getAttribute("data-accordion-type") ??

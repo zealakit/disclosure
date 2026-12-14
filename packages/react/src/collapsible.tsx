@@ -1,9 +1,12 @@
+"use client";
+
 import {
   useCallback,
   useEffect,
   useId,
   useLayoutEffect,
   useMemo,
+  useRef,
   useState,
   type CSSProperties,
   type MouseEvent,
@@ -182,9 +185,29 @@ function CollapsibleContent({
     return () => setContentId(undefined);
   }, [id, setContentId]);
 
+  const contentRef = useRef<HTMLDivElement | null>(null);
+
   useEffect(() => {
-    ensureCollapsibleStyles();
-  }, []);
+    if (!contentRef.current) return;
+    const root = contentRef.current.getRootNode();
+    ensureCollapsibleStyles(
+      root.nodeType === 9 || (root.nodeType === 11 && "host" in root)
+        ? { root: root as Document | ShadowRoot }
+        : undefined,
+    );
+  }, [presence.mounted]);
+
+  useIsomorphicLayoutEffect(() => {
+    const node = contentRef.current;
+    if (!node) {
+      return;
+    }
+    if (!open) {
+      node.setAttribute("inert", "");
+    } else {
+      node.removeAttribute("inert");
+    }
+  }, [open, presence.mounted]);
 
   if (!presence.mounted) {
     return null;
@@ -195,12 +218,12 @@ function CollapsibleContent({
 
   return (
     <div
+      ref={contentRef}
       id={id ?? contentId}
       data-slot="collapsible-content"
       data-state={state}
       data-animated={presence.animated ? "" : undefined}
       hidden={!presence.present && !presence.animated}
-      inert={!open ? true : undefined}
       style={animationStyle}
       onTransitionEnd={(event) => {
         presence.onTransitionEnd(event);

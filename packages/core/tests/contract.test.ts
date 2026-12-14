@@ -34,19 +34,18 @@ test("toReactProps prefers explicit camelCase key over lowercase alias", () => {
   });
 });
 
-test("toReactProps ignores Object.prototype keys when looking up aliases", () => {
-  const result = toReactProps({
-    toString: "custom-to-string",
-    constructor: "custom-constructor",
-    valueOf: "custom-value-of",
-  });
+test("toReactProps ignores Object.prototype keys when looking up aliases and filters dangerous prototype keys", () => {
+  const input = JSON.parse(
+    '{"toString":"custom-to-string","constructor":"filtered","prototype":"filtered","valueOf":"custom-value-of"}',
+  ) as Record<string, unknown>;
+  const result = toReactProps(input);
   assert.equal(Object.hasOwn(result, "toString"), true);
   assert.equal(result.toString, "custom-to-string");
-  assert.equal(Object.hasOwn(result, "constructor"), true);
-  assert.equal(result.constructor, "custom-constructor");
+  assert.equal(Object.hasOwn(result, "constructor"), false);
+  assert.equal(Object.hasOwn(result, "prototype"), false);
   assert.equal(Object.hasOwn(result, "valueOf"), true);
   assert.equal(result.valueOf, "custom-value-of");
-  assert.deepEqual(Object.keys(result), ["toString", "constructor", "valueOf"]);
+  assert.deepEqual(Object.keys(result), ["toString", "valueOf"]);
 });
 
 test("getCollapsibleTriggerProps and getCollapsibleContentProps align with presence/slot contracts", () => {

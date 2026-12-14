@@ -20,6 +20,8 @@ export type ReactProps<T extends Record<string, unknown>> = {
   [K in keyof T as K extends string ? ReactPropKey<K> : K]: T[K];
 };
 
+const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
 export function toReactProps<T extends Record<string, unknown>>(
   props: T,
 ): ReactProps<T> {
@@ -28,10 +30,19 @@ export function toReactProps<T extends Record<string, unknown>>(
     const mapped = Object.hasOwn(REACT_PROP_NAMES, key)
       ? REACT_PROP_NAMES[key as keyof ReactPropAliasMap]
       : undefined;
+    const targetKey = mapped ?? key;
+    if (FORBIDDEN_KEYS.has(targetKey)) {
+      continue;
+    }
     if (mapped !== undefined && Object.hasOwn(props, mapped)) {
       continue;
     }
-    out[mapped ?? key] = value;
+    Object.defineProperty(out, targetKey, {
+      value,
+      enumerable: true,
+      writable: true,
+      configurable: true,
+    });
   }
   return out as ReactProps<T>;
 }

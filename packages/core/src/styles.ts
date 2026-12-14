@@ -34,17 +34,41 @@ const STYLES = `
 }
 `;
 
-export function ensureCollapsibleStyles(): void {
+export type EnsureCollapsibleStylesOptions = {
+  readonly root?: Document | ShadowRoot | null;
+  readonly nonce?: string;
+};
+
+export function ensureCollapsibleStyles(
+  options?: EnsureCollapsibleStylesOptions,
+): void {
   if (typeof document === "undefined") {
     return;
   }
-  if (document.getElementById(STYLE_ID)) {
+  const root = options?.root ?? document;
+  const ownerDoc = "head" in root ? root : (root.ownerDocument ?? document);
+  const existing =
+    typeof (root as Document).getElementById === "function"
+      ? (root as Document).getElementById(STYLE_ID)
+      : (root as ShadowRoot).querySelector(`#${STYLE_ID}`);
+  if (existing) {
     return;
   }
-  const style = document.createElement("style");
+  const style = ownerDoc.createElement("style");
   style.id = STYLE_ID;
+  const nonce =
+    options?.nonce ??
+    ownerDoc.querySelector('meta[name="csp-nonce"]')?.getAttribute("content") ??
+    undefined;
+  if (nonce) {
+    style.setAttribute("nonce", nonce);
+  }
   style.textContent = STYLES;
-  document.head.appendChild(style);
+  if ("head" in root) {
+    (root.head ?? root.documentElement)?.appendChild(style);
+  } else {
+    root.appendChild(style);
+  }
 }
 
 export function prefersReducedMotion(): boolean {
