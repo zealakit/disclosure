@@ -69,13 +69,14 @@ export function createCollapsibleController(
 ): CollapsibleController {
   let open = options.defaultOpen ?? false;
   let revision = 0;
+  let destroyed = false;
   const listeners = new Set<(next: boolean) => void>();
   const setOpen = (next: boolean): void => {
-    if (options.disabled || next === open) return;
+    if (destroyed || options.disabled || next === open) return;
     open = next;
     const currentRevision = ++revision;
     options.onOpenChange?.(open);
-    if (revision !== currentRevision) {
+    if (destroyed || revision !== currentRevision) {
       return;
     }
     for (const listener of Array.from(listeners)) {
@@ -87,12 +88,16 @@ export function createCollapsibleController(
     setOpen,
     toggle: () => setOpen(!open),
     subscribe: (listener: (next: boolean) => void) => {
+      if (destroyed) {
+        return () => {};
+      }
       listeners.add(listener);
       return () => {
         listeners.delete(listener);
       };
     },
     destroy: () => {
+      destroyed = true;
       listeners.clear();
     },
   };

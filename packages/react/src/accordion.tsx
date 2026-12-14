@@ -1,3 +1,5 @@
+"use client";
+
 import {
   useCallback,
   useEffect,
@@ -10,6 +12,7 @@ import {
   type KeyboardEvent,
   type MouseEvent,
 } from "react";
+
 import {
   AccordionContext,
   AccordionItemContext,
@@ -24,6 +27,7 @@ import type {
   AccordionSingleProps,
   AccordionTriggerProps,
 } from "./accordion-types.js";
+
 import {
   ensureCollapsibleStyles,
   getAnimationStyle,
@@ -33,6 +37,7 @@ import {
   nextTriggerIndex,
   normalizeAnimationConfig,
 } from "@zealakit/disclosure";
+
 import { usePresence } from "./use-presence.js";
 
 const useIsomorphicLayoutEffect =
@@ -99,31 +104,19 @@ function AccordionRoot(props: AccordionProps) {
     [type, multipleValue, singleValue],
   );
 
-  const toggleItem = useCallback(
-    (itemValue: string) => {
-      if (disabled) {
-        return;
-      }
-
-      if (type === "multiple") {
-        const next = nextMultipleValue(multipleValue, itemValue);
-        if (!isMultipleControlled) {
-          setUncontrolledMultiple(next);
-        }
-        multipleProps.onValueChange?.(next);
-        return;
-      }
-
-      const next = nextSingleValue(singleValue, itemValue, collapsible);
-      if (next === singleValue) {
-        return;
-      }
-      if (!isSingleControlled) {
-        setUncontrolledSingle(next);
-      }
-      singleProps.onValueChange?.(next);
-    },
-    [
+  const latestRef = useRef({
+    disabled,
+    type,
+    multipleValue,
+    singleValue,
+    collapsible,
+    isMultipleControlled,
+    isSingleControlled,
+    onMultipleChange: multipleProps.onValueChange,
+    onSingleChange: singleProps.onValueChange,
+  });
+  useIsomorphicLayoutEffect(() => {
+    latestRef.current = {
       disabled,
       type,
       multipleValue,
@@ -131,10 +124,39 @@ function AccordionRoot(props: AccordionProps) {
       collapsible,
       isMultipleControlled,
       isSingleControlled,
-      multipleProps,
-      singleProps,
-    ],
-  );
+      onMultipleChange: multipleProps.onValueChange,
+      onSingleChange: singleProps.onValueChange,
+    };
+  });
+
+  const toggleItem = useCallback((itemValue: string) => {
+    const current = latestRef.current;
+    if (current.disabled) {
+      return;
+    }
+
+    if (current.type === "multiple") {
+      const next = nextMultipleValue(current.multipleValue, itemValue);
+      if (!current.isMultipleControlled) {
+        setUncontrolledMultiple(next);
+      }
+      current.onMultipleChange?.(next);
+      return;
+    }
+
+    const next = nextSingleValue(
+      current.singleValue,
+      itemValue,
+      current.collapsible,
+    );
+    if (next === current.singleValue) {
+      return;
+    }
+    if (!current.isSingleControlled) {
+      setUncontrolledSingle(next);
+    }
+    current.onSingleChange?.(next);
+  }, []);
 
   const registerTrigger = useCallback(
     (itemValue: string, node: HTMLButtonElement | null) => {
@@ -285,12 +307,13 @@ function AccordionTrigger({
     return () => item.setTriggerId(undefined);
   }, [props.id, item.setTriggerId]);
 
+  const { registerTrigger } = accordion;
   const setTriggerRef = useCallback(
     (node: HTMLButtonElement | null) => {
       item.triggerRef.current = node;
-      accordion.registerTrigger(item.value, disabled ? null : node);
+      registerTrigger(item.value, disabled ? null : node);
     },
-    [accordion, item.triggerRef, item.value, disabled],
+    [registerTrigger, item.triggerRef, item.value, disabled],
   );
 
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
@@ -362,9 +385,29 @@ function AccordionContent({
     return () => item.setContentId(undefined);
   }, [id, item.setContentId]);
 
+  const contentRef = useRef<HTMLElement | null>(null);
+
   useEffect(() => {
-    ensureCollapsibleStyles();
-  }, []);
+    if (!contentRef.current) return;
+    const root = contentRef.current.getRootNode();
+    ensureCollapsibleStyles(
+      root.nodeType === 9 || (root.nodeType === 11 && "host" in root)
+        ? { root: root as Document | ShadowRoot }
+        : undefined,
+    );
+  }, [presence.mounted]);
+
+  useIsomorphicLayoutEffect(() => {
+    const node = contentRef.current;
+    if (!node) {
+      return;
+    }
+    if (!item.open) {
+      node.setAttribute("inert", "");
+    } else {
+      node.removeAttribute("inert");
+    }
+  }, [item.open, presence.mounted]);
 
   if (!presence.mounted) {
     return null;
@@ -377,13 +420,13 @@ function AccordionContent({
 
   return (
     <section
+      ref={contentRef}
       id={id ?? item.contentId}
       aria-labelledby={item.triggerId}
       data-slot="accordion-content"
       data-state={state}
       data-animated={presence.animated ? "" : undefined}
       hidden={!presence.present && !presence.animated}
-      inert={!item.open ? true : undefined}
       style={animationStyle}
       onTransitionEnd={(event) => {
         presence.onTransitionEnd(event);

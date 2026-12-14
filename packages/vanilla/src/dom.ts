@@ -282,7 +282,13 @@ export function createPresence(options: {
 
   content.addEventListener("transitionend", onTransitionEnd);
 
+  let currentOpen: boolean | undefined;
+
   const sync = (open: boolean): void => {
+    if (currentOpen === open) {
+      return;
+    }
+    currentOpen = open;
     if (frame) {
       cancelAnimationFrame(frame);
       frame = 0;

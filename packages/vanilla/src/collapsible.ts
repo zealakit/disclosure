@@ -19,7 +19,12 @@ export type CollapsibleInstance = {
 };
 
 export function initCollapsible(root: HTMLElement): CollapsibleInstance {
-  ensureCollapsibleStyles();
+  const rootNode = root.getRootNode();
+  ensureCollapsibleStyles(
+    rootNode.nodeType === 9 || (rootNode.nodeType === 11 && "host" in rootNode)
+      ? { root: rootNode as Document | ShadowRoot }
+      : undefined,
+  );
 
   const trigger = queryOwned(
     root,

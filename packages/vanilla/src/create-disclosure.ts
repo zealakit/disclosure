@@ -95,6 +95,12 @@ function bindScope(scope: ParentNode): {
 export function createDisclosure(
   options?: CreateDisclosureOptions | ParentNode | null,
 ): DisclosureController {
+  if (typeof document === "undefined") {
+    return {
+      refresh: () => {},
+      destroy: () => {},
+    };
+  }
   const scope = resolveRoot(options);
   let collapsibles: CollapsibleInstance[] = [];
   let accordions: AccordionInstance[] = [];
@@ -126,8 +132,25 @@ export function createDisclosure(
       if (destroyed) {
         return;
       }
-      teardown();
-      mount();
+      collapsibles = collapsibles.filter((instance) => {
+        if (!instance.root.isConnected) {
+          initializedRoots.delete(instance.root);
+          instance.destroy();
+          return false;
+        }
+        return true;
+      });
+      accordions = accordions.filter((instance) => {
+        if (!instance.root.isConnected) {
+          initializedRoots.delete(instance.root);
+          instance.destroy();
+          return false;
+        }
+        return true;
+      });
+      const bound = bindScope(scope);
+      collapsibles.push(...bound.collapsibles);
+      accordions.push(...bound.accordions);
     },
     destroy: () => {
       if (destroyed) {
