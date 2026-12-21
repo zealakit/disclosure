@@ -1,5 +1,4 @@
 <script lang="ts">
-import { onMount } from "svelte";
 import { getAnimationStyleText } from "./animation-style.js";
 import { getCollapsibleContext } from "./collapsible-context.js";
 import { ensureCollapsibleStyles } from "@zealakit/disclosure";
@@ -44,8 +43,19 @@ $effect.pre(() => {
 
 const animationStyle = $derived(getAnimationStyleText(context.animation));
 
-onMount(() => {
-  ensureCollapsibleStyles();
+let contentEl = $state<HTMLElement | null>(null);
+
+$effect(() => {
+  if (!contentEl) {
+    ensureCollapsibleStyles();
+    return;
+  }
+  const root = contentEl.getRootNode();
+  ensureCollapsibleStyles(
+    root.nodeType === 9 || (root.nodeType === 11 && "host" in root)
+      ? { root: root as Document | ShadowRoot }
+      : undefined,
+  );
 });
 
 function handleTransitionEnd(event: TransitionEvent) {
@@ -56,6 +66,7 @@ function handleTransitionEnd(event: TransitionEvent) {
 
 {#if presence.mounted}
   <div
+    bind:this={contentEl}
     id={id ?? context.contentId}
     data-slot="collapsible-content"
     data-state={presence.present ? "open" : "closed"}

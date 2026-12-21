@@ -18,7 +18,7 @@ pnpm add @zealakit/disclosure @zealakit/disclosure-react @zealakit/ui-engine
 # or: npm i / yarn add / bun add
 ```
 
-Peer dependencies: `react`, `react-dom` (`^18.0.0 || ^19.0.0`), `@zealakit/disclosure`, `@zealakit/ui-engine` (`^1.0.0-beta.4`).
+Peer dependencies: `react`, `react-dom` (`^18.0.0 || ^19.0.0`), `@zealakit/disclosure`, `@zealakit/ui-engine` (`^1.0.0`).
 
 ## Collapsible
 
@@ -243,7 +243,7 @@ Tastatur: Arrow Up/Down, Home, End.
 
 ## Next.js App Router
 
-Dieses Paket wird **nicht** mit `"use client"` ausgeliefert. Füge im Next.js App Router `"use client"` am Anfang deiner Komponentendatei hinzu — zum Beispiel:
+Dieses Paket enthält `"use client"` in seinen Client-Einstiegspunkten. Füge im Next.js App Router `"use client"` am Anfang deiner eigenen Komponentendatei hinzu, wenn du Event-Handler übergibst oder React-Hooks verwendest — zum Beispiel:
 
 ```tsx
 // app/components/faq.tsx

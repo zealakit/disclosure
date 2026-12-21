@@ -1,4 +1,4 @@
-import { computed, onUnmounted, ref, watch, type Ref } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch, type Ref } from "vue";
 import {
   canFinishExit,
   enterFrameState,
@@ -7,8 +7,10 @@ import {
   initialPresenceState,
   isExitTransitionEnd,
   nextPresenceState,
+  prefersReducedMotion,
   resolveAnimated,
   resolveExitTimeoutMs,
+  subscribeReducedMotion,
   type PresenceState,
 } from "@zealakit/disclosure";
 
@@ -40,8 +42,18 @@ export function usePresence(
     typeof options.delay === "number" ? options.delay : options.delay?.value,
   );
 
+  const reducedMotion = ref(false);
+  let stopReducedMotion: (() => void) | undefined;
+
+  onMounted(() => {
+    reducedMotion.value = prefersReducedMotion();
+    stopReducedMotion = subscribeReducedMotion((matches) => {
+      reducedMotion.value = matches;
+    });
+  });
+
   const shouldAnimate = computed(() =>
-    resolveAnimated(animatedOption.value, undefined, duration.value),
+    resolveAnimated(animatedOption.value, reducedMotion.value, duration.value),
   );
   const state = ref<PresenceState>(
     initialPresenceState(open.value, forceMount.value),
@@ -62,6 +74,23 @@ export function usePresence(
       clearTimeout(exitTimer);
       exitTimer = undefined;
     }
+  };
+
+  const scheduleExitTimer = () => {
+    clearExitTimer();
+    exitTimer = setTimeout(
+      () => {
+        exitTimer = undefined;
+        if (!canFinishExit(open.value, forceMount.value)) {
+          return;
+        }
+        state.value = exitPresenceState(state.value, {
+          open: open.value,
+          forceMount: forceMount.value,
+        });
+      },
+      resolveExitTimeoutMs(duration.value, delay.value),
+    );
   };
 
   watch(
@@ -85,19 +114,7 @@ export function usePresence(
         state.value.mounted &&
         shouldAnimate.value
       ) {
-        exitTimer = setTimeout(
-          () => {
-            exitTimer = undefined;
-            if (!canFinishExit(open.value, forceMount.value)) {
-              return;
-            }
-            state.value = exitPresenceState(state.value, {
-              open: open.value,
-              forceMount: forceMount.value,
-            });
-          },
-          resolveExitTimeoutMs(duration.value, delay.value),
-        );
+        scheduleExitTimer();
       }
     },
     { flush: "post" },
@@ -112,11 +129,15 @@ export function usePresence(
       animated: shouldAnimate.value,
       forceMount: value,
     });
+    if (!value && !open.value && state.value.mounted && shouldAnimate.value) {
+      scheduleExitTimer();
+    }
   });
 
   onUnmounted(() => {
     cancelFrame();
     clearExitTimer();
+    stopReducedMotion?.();
   });
 
   const onTransitionEnd = (event: TransitionEvent) => {

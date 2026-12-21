@@ -172,11 +172,12 @@ function AccordionRoot(props: AccordionProps) {
   const getEnabledTriggerValues = useCallback(() => {
     return Array.from(triggersRef.current.entries())
       .filter(([, node]) => !node.disabled)
-      .sort(([, a], [, b]) =>
-        a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING
+      .sort(([, a], [, b]) => {
+        if (a === b) return 0;
+        return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING
           ? -1
-          : 1,
-      )
+          : 1;
+      })
       .map(([value]) => value);
   }, []);
 

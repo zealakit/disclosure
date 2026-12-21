@@ -16,7 +16,7 @@ pnpm add @zealakit/disclosure @zealakit/ui-engine
 # or: npm i / yarn add / bun add
 ```
 
-Peer dependency: `@zealakit/ui-engine` (`^1.0.0-beta.4`), ໃຊ້ສຳລັບຊະນິດຂໍ້ມູນເວລາ animation.
+Peer dependency: `@zealakit/ui-engine` (`^1.0.0`), ໃຊ້ສຳລັບຊະນິດຂໍ້ມູນເວລາ animation.
 
 ## Usage
 
@@ -41,13 +41,14 @@ const nextFocus = nextTriggerIndex("ArrowDown", 0, 3);
 
 | Export | ຄຳອະທິບາຍ |
 | --- | --- |
-| `normalizeAnimationConfig(setting?)` | ແປງ boolean ຫຼື `AnimationConfig` ເປັນຄ່າເລີ່ມຕົ້ນຂອງເວລາທີ່ຊັດເຈນ |
-| `getAnimationStyle(config)` | ສົ່ງຄືນ CSS custom properties ສຳລັບ `--collapsible-animation-*` |
+| `normalizeAnimationConfig(setting?)` | ແປງ ແລະ ກັ່ນຕອງ boolean ຫຼື `AnimationConfig` ເປັນຄ່າເລີ່ມຕົ້ນຂອງເວລາທີ່ຊັດເຈນ |
+| `getAnimationStyle(config)` | ສົ່ງຄືນ CSS custom properties ທີ່ກັ່ນຕອງແລ້ວສຳລັບ `--collapsible-animation-*` |
 | `DEFAULT_ANIMATION_DURATION`, `DEFAULT_ANIMATION_DELAY`, `DEFAULT_ANIMATION_EASING` | ຄ່າຄົງທີ່ເວລາ animation ເລີ່ມຕົ້ນ (`200`, `0`, `"ease-in-out"`) |
 | `isItemOpen`, `nextSingleValue`, `nextMultipleValue` | ການປ່ຽນສະຖານະຄ່າ accordion ສຳລັບໂໝດ `"single"` ແລະ `"multiple"` |
 | `ACCORDION_KEYS`, `nextTriggerIndex` | ກົດລະບຽບການນຳທາງດ້ວຍແປ້ນພິມ APG (`ArrowDown`, `ArrowUp`, `Home`, `End`) |
-| `resolveAnimated`, `initialPresenceState`, `nextPresenceState`, `enterFrameState`, `isExitTransitionEnd` | State machine mount/present ທີ່ບໍ່ຂຶ້ນກັບ framework ສຳລັບ transition ຄວາມສູງ |
-| `ensureCollapsibleStyles()`, `prefersReducedMotion()` | ແຊກ stylesheet grid-row transition ທີ່ໃຊ້ຮ່ວມກັນຄັ້ງດຽວ ແລະ ກວດສອບ reduced motion |
+| `resolveAnimated`, `resolveExitTimeoutMs`, `initialPresenceState`, `nextPresenceState`, `enterFrameState`, `isExitTransitionEnd`, `canFinishExit`, `exitPresenceState`, `forceMountPresenceState` | State machine mount/present ທີ່ບໍ່ຂຶ້ນກັບ framework ສຳລັບ transition ຄວາມສູງ |
+| `ensureCollapsibleStyles(options?)`, `prefersReducedMotion()`, `subscribeReducedMotion(listener)` | ແຊກ stylesheet grid-row transition ທີ່ໃຊ້ຮ່ວມກັນຄັ້ງດຽວຕໍ່ `Document` ຫຼື `ShadowRoot` (ຮອງຮັບ `{ root, nonce }` ແລະ `<meta name="csp-nonce">`), ກວດສອບ reduced motion ແລະ ຕິດຕາມການປ່ຽນແປງ reduced-motion |
+| `createCollapsibleController`, `toReactProps`, `getCollapsibleTriggerProps`, `getCollapsibleContentProps` | ຕົວຄວບຄຸມ collapsible ແບບ headless ແລະ ຕົວຊ່ວຍ prop ARIA/DOM (ສາມາດໃຊ້ຮ່ວມກັບ `@zealakit/disclosure/attach` ສຳລັບການເຊື່ອມຕໍ່ DOM ໂດຍກົງ) |
 
 ## License
 

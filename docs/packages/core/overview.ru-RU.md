@@ -16,7 +16,7 @@ pnpm add @zealakit/disclosure @zealakit/ui-engine
 # or: npm i / yarn add / bun add
 ```
 
-Peer dependency: `@zealakit/ui-engine` (`^1.0.0-beta.4`), используется для типов времени анимации.
+Peer dependency: `@zealakit/ui-engine` (`^1.0.0`), используется для типов времени анимации.
 
 ## Usage
 
@@ -41,13 +41,14 @@ const nextFocus = nextTriggerIndex("ArrowDown", 0, 3);
 
 | Export | Описание |
 | --- | --- |
-| `normalizeAnimationConfig(setting?)` | Преобразует boolean или `AnimationConfig` в конкретные значения тайминга по умолчанию |
-| `getAnimationStyle(config)` | Возвращает пользовательские CSS-свойства для `--collapsible-animation-*` |
+| `normalizeAnimationConfig(setting?)` | Преобразует и очищает boolean или `AnimationConfig` в конкретные значения тайминга по умолчанию |
+| `getAnimationStyle(config)` | Возвращает очищенные пользовательские CSS-свойства для `--collapsible-animation-*` |
 | `DEFAULT_ANIMATION_DURATION`, `DEFAULT_ANIMATION_DELAY`, `DEFAULT_ANIMATION_EASING` | Константы тайминга анимации по умолчанию (`200`, `0`, `"ease-in-out"`) |
 | `isItemOpen`, `nextSingleValue`, `nextMultipleValue` | Переходы состояния значений аккордеона для режимов `"single"` и `"multiple"` |
 | `ACCORDION_KEYS`, `nextTriggerIndex` | Правила навигации с клавиатуры APG (`ArrowDown`, `ArrowUp`, `Home`, `End`) |
-| `resolveAnimated`, `initialPresenceState`, `nextPresenceState`, `enterFrameState`, `isExitTransitionEnd` | Независимый от фреймворка конечный автомат mount/present для переходов высоты |
-| `ensureCollapsibleStyles()`, `prefersReducedMotion()` | Однократно внедряет общую таблицу стилей grid-row перехода и проверяет предпочтение уменьшенного движения |
+| `resolveAnimated`, `resolveExitTimeoutMs`, `initialPresenceState`, `nextPresenceState`, `enterFrameState`, `isExitTransitionEnd`, `canFinishExit`, `exitPresenceState`, `forceMountPresenceState` | Независимый от фреймворка конечный автомат mount/present для переходов высоты |
+| `ensureCollapsibleStyles(options?)`, `prefersReducedMotion()`, `subscribeReducedMotion(listener)` | Однократно внедряет общую таблицу стилей grid-row перехода для каждого `Document` или `ShadowRoot` (с поддержкой `{ root, nonce }` и `<meta name="csp-nonce">`), проверяет предпочтение уменьшенного движения и подписывается на его изменения |
+| `createCollapsibleController`, `toReactProps`, `getCollapsibleTriggerProps`, `getCollapsibleContentProps` | Headless-контроллер collapsible и помощники ARIA/DOM-пропсов (также доступны с `@zealakit/disclosure/attach` для прямого подключения к DOM) |
 
 ## License
 

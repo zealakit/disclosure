@@ -20,7 +20,7 @@ pnpm add @zealakit/disclosure @zealakit/disclosure-vanilla @zealakit/ui-engine
 # or: npm i / yarn add / bun add
 ```
 
-Peer dependencies: `@zealakit/disclosure` and `@zealakit/ui-engine` (`^1.0.0-beta.4`), used for shared rules and generated ids. Works with a bundler (Vite, esbuild, …) or a browser import map pointing at the ESM build.
+Peer dependencies: `@zealakit/disclosure` and `@zealakit/ui-engine` (`^1.0.0`), used for shared rules and generated ids. Works with a bundler (Vite, esbuild, …) or a browser import map pointing at the ESM build.
 
 ### CDN (static HTML)
 
@@ -78,7 +78,7 @@ The IIFE build (`dist/index.global*.js`, the `ZealakitDisclosure` global and the
 | `createDisclosure(root?)` | Initialize all `[data-disclosure]` / `[data-accordion]` under `document` or a root node |
 | `createDisclosure({ root })` | Same, options object form |
 | `DisclosureController.destroy()` | Remove listeners and restore content nodes |
-| `DisclosureController.refresh()` | Destroy + re-scan (for dynamically inserted markup) |
+| `DisclosureController.refresh()` | Prune disconnected roots and initialize newly inserted markup (without tearing down connected instances) |
 | `DEFAULT_ANIMATION_DURATION` / `_DELAY` / `_EASING` | Same animation defaults as framework packages |
 | `normalizeAnimationConfig` / `getAnimationStyle` | Shared animation helpers |
 

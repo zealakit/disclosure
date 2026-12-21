@@ -16,7 +16,7 @@ pnpm add @zealakit/disclosure @zealakit/ui-engine
 # or: npm i / yarn add / bun add
 ```
 
-Peer dependency: `@zealakit/ui-engine`（`^1.0.0-beta.4`）、アニメーションタイミング型に使用されます。
+Peer dependency: `@zealakit/ui-engine`（`^1.0.0`）、アニメーションタイミング型に使用されます。
 
 ## Usage
 
@@ -41,13 +41,14 @@ const nextFocus = nextTriggerIndex("ArrowDown", 0, 3);
 
 | Export | 説明 |
 | --- | --- |
-| `normalizeAnimationConfig(setting?)` | boolean または `AnimationConfig` を具体的なデフォルトタイミング設定に解決します |
-| `getAnimationStyle(config)` | `--collapsible-animation-*` 用の CSS カスタムプロパティを返します |
+| `normalizeAnimationConfig(setting?)` | boolean または `AnimationConfig` を具体的なデフォルトタイミング設定に解決・サニタイズします |
+| `getAnimationStyle(config)` | `--collapsible-animation-*` 用のサニタイズ済み CSS カスタムプロパティを返します |
 | `DEFAULT_ANIMATION_DURATION`, `DEFAULT_ANIMATION_DELAY`, `DEFAULT_ANIMATION_EASING` | デフォルトのアニメーションタイミング定数（`200`、`0`、`"ease-in-out"`） |
 | `isItemOpen`, `nextSingleValue`, `nextMultipleValue` | `"single"` および `"multiple"` モード用のアコーディオン値状態遷移 |
 | `ACCORDION_KEYS`, `nextTriggerIndex` | APG キーボードナビゲーションルール（`ArrowDown`、`ArrowUp`、`Home`、`End`） |
-| `resolveAnimated`, `initialPresenceState`, `nextPresenceState`, `enterFrameState`, `isExitTransitionEnd` | 高さトランジション用のフレームワーク非依存マウント/プレゼンスステートマシン |
-| `ensureCollapsibleStyles()`, `prefersReducedMotion()` | 共有の grid-row トランジションスタイルシートを一度だけ注入し、reduced motion を確認します |
+| `resolveAnimated`, `resolveExitTimeoutMs`, `initialPresenceState`, `nextPresenceState`, `enterFrameState`, `isExitTransitionEnd`, `canFinishExit`, `exitPresenceState`, `forceMountPresenceState` | 高さトランジション用のフレームワーク非依存マウント/プレゼンスステートマシン |
+| `ensureCollapsibleStyles(options?)`, `prefersReducedMotion()`, `subscribeReducedMotion(listener)` | `Document` または `ShadowRoot` ごとに共有の grid-row トランジションスタイルシートを一度だけ注入し（`{ root, nonce }` および `<meta name="csp-nonce">` 対応）、reduced motion の確認と変更購読を行います |
+| `createCollapsibleController`, `toReactProps`, `getCollapsibleTriggerProps`, `getCollapsibleContentProps` | ヘッドレス collapsible コントローラーおよび ARIA/DOM プロパティヘルパー（DOM 直接アタッチ用の `@zealakit/disclosure/attach` にも対応） |
 
 ## License
 

@@ -42,15 +42,35 @@ export const AccordionTrigger = defineComponent({
       { immediate: true },
     );
 
+    let registeredValue: string | null = null;
+
+    const syncRegistration = (button: HTMLButtonElement | null) => {
+      const nextValue = item.value;
+      if (registeredValue !== null && registeredValue !== nextValue) {
+        accordion.registerTrigger(registeredValue, null);
+      }
+      const activeButton = isDisabled.value ? null : button;
+      accordion.registerTrigger(nextValue, activeButton);
+      registeredValue = activeButton ? nextValue : null;
+    };
+
     const setTriggerRef = (node: Element | ComponentPublicInstance | null) => {
       const button =
         node && "tagName" in node ? (node as HTMLButtonElement) : null;
       item.triggerEl.value = button;
-      accordion.registerTrigger(item.value, isDisabled.value ? null : button);
+      syncRegistration(button);
     };
+
+    watch([() => item.value, isDisabled], () => {
+      syncRegistration(item.triggerEl.value);
+    });
 
     onBeforeUnmount(() => {
       item.setTriggerId(undefined);
+      if (registeredValue !== null) {
+        accordion.registerTrigger(registeredValue, null);
+        registeredValue = null;
+      }
       accordion.registerTrigger(item.value, null);
     });
 

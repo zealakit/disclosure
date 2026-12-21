@@ -229,7 +229,7 @@ export function createPresence(options: {
     const animated = shouldAnimate();
     setDataState(content, state.present);
     const wrapper = content.querySelector<HTMLElement>(
-      "[data-collapsible-content-wrapper]",
+      ":scope > [data-collapsible-content-wrapper]",
     );
     if (wrapper) {
       setDataState(wrapper, state.present);

@@ -67,8 +67,8 @@ Avoid these mistakes:
 4. Styling only `[data-slot="collapsible-content"]` for borders/padding — style Content `className` / the wrapper.
 5. Passing an invalid `easing` — use `ease-in-out`, `linear`, or any valid CSS timing function.
 6. Treating `animation.duration` as seconds — it is **ms**.
-7. Forgetting `"use client"` on Next.js App Router leaves that use Disclosure.
-8. Adding `"use client"` inside the library package (not needed / not present).
+7. Forgetting `"use client"` on Next.js App Router files that pass event handlers (`onOpenChange`, `onValueChange`) or use React hooks alongside Disclosure.
+8. Calling hooks or stateful client callbacks inside Server Components.
 9. Using `collapsible` on `type="multiple"` — it has no effect.
 10. Nesting without unique per-accordion item values when values collide across instances you treat as one group.
 
@@ -264,11 +264,11 @@ Prefer exported prop types (`CollapsibleProps`, `AccordionSingleProps`, `Accordi
 
 ### Next.js App Router / RSC
 
-The package does **not** ship `"use client"`.
+The package ships with `"use client"` on its client entrypoints, so basic uncontrolled usage can be imported from Server Components. When passing callbacks (`onOpenChange`, `onValueChange`) or using React hooks, put that usage in a client leaf component:
 
-1. Put interactive Disclosure usage in a **client** leaf component.
+1. Put interactive Disclosure usage with callbacks/hooks in a **client** leaf component.
 2. Add `"use client"` at the top of **that** file.
-3. Import Disclosure only from client modules — do not call hooks/stateful Disclosure APIs inside Server Components.
+3. Do not call hooks or pass non-serializable function props from Server Components.
 
 ```tsx
 // app/components/faq.tsx

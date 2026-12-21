@@ -6,7 +6,7 @@
 
 Headless disclosure primitives (`Collapsible` and `Accordion`) for React, Vue, Svelte, and Vanilla JS. Behavior and accessibility only — no colors, icons, or layout. Height animation is built in and enabled by default.
 
-Status: **`1.3.3` — stable release; shared core and four framework adapters.**
+Status: **`1.3.4` — stable release; shared core and four framework adapters.**
 
 > **Note**
 > Disclosure is not a replacement for a full UI library. Use it when Accordion or Collapsible in your kit is hard to restyle — or when you only need that one primitive and don’t want to pull in a large design system.
@@ -39,9 +39,9 @@ pnpm add @zealakit/disclosure @zealakit/ui-engine
 ## Packages
 
 - [`@zealakit/disclosure`](https://github.com/zealakit/disclosure/blob/main/docs/packages/core/overview.en-US.md) — Framework-free core / headless rules, animation config, and state machine.
-- [`@zealakit/disclosure-react`](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.en-US.md) — React 18+ components and hooks.
-- [`@zealakit/disclosure-vue`](https://github.com/zealakit/disclosure/blob/main/docs/packages/vue/overview.en-US.md) — Vue 3.5+ components and composables.
-- [`@zealakit/disclosure-svelte`](https://github.com/zealakit/disclosure/blob/main/docs/packages/svelte/overview.en-US.md) — Svelte 5.20+ components and actions.
+- [`@zealakit/disclosure-react`](https://github.com/zealakit/disclosure/blob/main/docs/packages/react/overview.en-US.md) — React 18+ compound components.
+- [`@zealakit/disclosure-vue`](https://github.com/zealakit/disclosure/blob/main/docs/packages/vue/overview.en-US.md) — Vue 3.5+ compound components.
+- [`@zealakit/disclosure-svelte`](https://github.com/zealakit/disclosure/blob/main/docs/packages/svelte/overview.en-US.md) — Svelte 5.20+ compound components.
 - [`@zealakit/disclosure-vanilla`](https://github.com/zealakit/disclosure/blob/main/docs/packages/vanilla/overview.en-US.md) — Vanilla JS / static HTML controllers.
 
 ## Agent Skills

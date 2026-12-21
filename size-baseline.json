@@ -2,19 +2,19 @@
   "note": "gzip bytes of each published entry (X31). Regenerate with --write.",
   "packages": {
     "@zealakit/disclosure": {
-      "gzip": 4135
+      "gzip": 4919
     },
     "@zealakit/disclosure-react": {
-      "gzip": 3422
+      "gzip": 3831
     },
     "@zealakit/disclosure-svelte": {
-      "gzip": 4251
+      "gzip": 4284
     },
     "@zealakit/disclosure-vanilla": {
-      "gzip": 5668
+      "gzip": 6006
     },
     "@zealakit/disclosure-vue": {
-      "gzip": 3874
+      "gzip": 4220
     }
   }
 }

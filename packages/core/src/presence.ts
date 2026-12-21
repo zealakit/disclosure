@@ -1,9 +1,9 @@
 /**
- * Presence rules shared by every adapter (07-2 Step 2). Framework-free: each
- * adapter keeps its state container and asks these helpers for the next
- * `mounted`/`present` pair. The engine's `/presence` is not used because it has
- * no property filter and always races a timeout; see
- * `_plans/evidence/07/PRESENCE-DIFF.md`.
+ * Presence rules shared by every adapter. Framework-free: each adapter keeps
+ * its state container and asks these helpers for the next `mounted`/`present`
+ * pair. `@zealakit/ui-engine/presence` is not used here because disclosure
+ * filters `transitionend` by `grid-template-rows` and arms a fallback timer
+ * only for exits.
  */
 import {
   DEFAULT_ANIMATION_DELAY,

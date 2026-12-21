@@ -26,9 +26,31 @@ export const DEFAULT_ANIMATION_DURATION = 200;
 export const DEFAULT_ANIMATION_DELAY = 0;
 export const DEFAULT_ANIMATION_EASING: AnimationEasing = "ease-in-out";
 
+const UNSAFE_CSS_VALUE_RE =
+  /[;{}\\'"<>\r\n]|\/\*|\*\/|url\s*\(|expression\s*\(/i;
+
+function sanitizeDuration(value: number | undefined, fallback: number): number {
+  if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
+    return fallback;
+  }
+  return value;
+}
+
+function sanitizeEasing(value: AnimationEasing | undefined): AnimationEasing {
+  if (typeof value !== "string") {
+    return DEFAULT_ANIMATION_EASING;
+  }
+  const trimmed = value.trim();
+  if (!trimmed || UNSAFE_CSS_VALUE_RE.test(trimmed)) {
+    return DEFAULT_ANIMATION_EASING;
+  }
+  return trimmed;
+}
+
 /**
- * Resolves an `animation` setting into concrete values.
- * Invalid numbers pass through unchanged (no validation).
+ * Resolves an `animation` setting into concrete, sanitized values.
+ * Non-finite or negative numbers fall back to defaults; unsafe CSS easing
+ * tokens fall back to `DEFAULT_ANIMATION_EASING`.
  */
 export function normalizeAnimationConfig(
   setting: AnimationSetting | undefined,
@@ -37,9 +59,9 @@ export function normalizeAnimationConfig(
     typeof setting === "boolean" ? { enabled: setting } : (setting ?? {});
   return {
     enabled: config.enabled ?? true,
-    duration: config.duration ?? DEFAULT_ANIMATION_DURATION,
-    delay: config.delay ?? DEFAULT_ANIMATION_DELAY,
-    easing: config.easing ?? DEFAULT_ANIMATION_EASING,
+    duration: sanitizeDuration(config.duration, DEFAULT_ANIMATION_DURATION),
+    delay: sanitizeDuration(config.delay, DEFAULT_ANIMATION_DELAY),
+    easing: sanitizeEasing(config.easing),
   };
 }
 
@@ -47,9 +69,15 @@ export function normalizeAnimationConfig(
 export function getAnimationStyle(
   config: ResolvedAnimationConfig,
 ): Record<string, string> {
+  const duration = sanitizeDuration(
+    config.duration,
+    DEFAULT_ANIMATION_DURATION,
+  );
+  const delay = sanitizeDuration(config.delay, DEFAULT_ANIMATION_DELAY);
+  const easing = sanitizeEasing(config.easing);
   return {
-    "--collapsible-animation-duration": `${config.duration}ms`,
-    "--collapsible-animation-easing": config.easing,
-    "--collapsible-animation-delay": `${config.delay}ms`,
+    "--collapsible-animation-duration": `${duration}ms`,
+    "--collapsible-animation-easing": easing,
+    "--collapsible-animation-delay": `${delay}ms`,
   };
 }

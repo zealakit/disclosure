@@ -338,4 +338,27 @@ describe("[DS-PRES] presence in the Vue adapter", () => {
     await nextTick();
     assert.equal(content(), null);
   });
+
+  test("[VUE-FM-1] disabling forceMount on a closed animated panel unmounts via fallback timer", async () => {
+    const { ref } = await import("vue");
+    const force = ref(true);
+    render({
+      components: { Collapsible, CollapsibleTrigger, CollapsibleContent },
+      setup() {
+        return { force };
+      },
+      template: `
+        <Collapsible :animation="{ duration: 20, delay: 0 }">
+          <CollapsibleTrigger>Toggle</CollapsibleTrigger>
+          <CollapsibleContent :force-mount="force">Panel</CollapsibleContent>
+        </Collapsible>
+      `,
+    });
+    assertConnected(content());
+    force.value = false;
+    await nextTick();
+    await new Promise((resolve) => setTimeout(resolve, 120));
+    await nextTick();
+    assert.equal(content(), null);
+  });
 });

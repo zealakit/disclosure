@@ -1,5 +1,4 @@
 <script lang="ts">
-import { onMount } from "svelte";
 import {
   getAccordionContext,
   getAccordionItemContext,
@@ -48,8 +47,19 @@ $effect.pre(() => {
 
 const animationStyle = $derived(getAnimationStyleText(accordion.animation));
 
-onMount(() => {
-  ensureCollapsibleStyles();
+let contentEl = $state<HTMLElement | null>(null);
+
+$effect(() => {
+  if (!contentEl) {
+    ensureCollapsibleStyles();
+    return;
+  }
+  const root = contentEl.getRootNode();
+  ensureCollapsibleStyles(
+    root.nodeType === 9 || (root.nodeType === 11 && "host" in root)
+      ? { root: root as Document | ShadowRoot }
+      : undefined,
+  );
 });
 
 function handleTransitionEnd(event: TransitionEvent) {
@@ -60,6 +70,7 @@ function handleTransitionEnd(event: TransitionEvent) {
 
 {#if presence.mounted}
   <section
+    bind:this={contentEl}
     id={id ?? item.contentId}
     aria-labelledby={item.triggerId}
     data-slot="accordion-content"

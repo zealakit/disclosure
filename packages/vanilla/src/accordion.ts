@@ -33,6 +33,9 @@ type AccordionItemState = {
   content: HTMLElement;
   triggerId: string;
   contentId: string;
+  originalRole: string | null;
+  originalAriaLabelledBy: string | null;
+  lastOpen: boolean | undefined;
   presence: PresenceController;
   onClick: (event: Event) => void;
   onKeyDown: (event: KeyboardEvent) => void;
@@ -99,6 +102,7 @@ export function initAccordion(root: HTMLElement): AccordionInstance {
   );
 
   const items: AccordionItemState[] = [];
+  const itemsByValue = new Map<string, AccordionItemState>();
   const enabledOrder: string[] = [];
 
   const isItemOpen = (value: string): boolean =>
@@ -106,19 +110,19 @@ export function initAccordion(root: HTMLElement): AccordionInstance {
 
   const getEnabledTriggerValues = (): string[] =>
     enabledOrder.filter((value) => {
-      const item = items.find((entry) => entry.value === value);
+      const item = itemsByValue.get(value);
       return Boolean(item && !item.disabled && !item.trigger.disabled);
     });
 
   const focusTrigger = (value: string): void => {
-    items.find((entry) => entry.value === value)?.trigger.focus();
+    itemsByValue.get(value)?.trigger.focus();
   };
 
   const toggleItem = (value: string): void => {
     if (rootDisabled) {
       return;
     }
-    const item = items.find((entry) => entry.value === value);
+    const item = itemsByValue.get(value);
     if (!item || item.disabled) {
       return;
     }
@@ -141,6 +145,10 @@ export function initAccordion(root: HTMLElement): AccordionInstance {
 
   const applyItem = (item: AccordionItemState): void => {
     const open = isItemOpen(item.value);
+    if (item.lastOpen === open) {
+      return;
+    }
+    item.lastOpen = open;
     setDataState(item.item, open);
     setDataState(item.trigger, open);
     setDisabledAttr(item.item, item.disabled);
@@ -187,6 +195,9 @@ export function initAccordion(root: HTMLElement): AccordionInstance {
     const contentId = content.id || nextId("accordion-content");
     trigger.id = triggerId;
     content.id = contentId;
+
+    const originalRole = content.getAttribute("role");
+    const originalAriaLabelledBy = content.getAttribute("aria-labelledby");
 
     itemEl.setAttribute("data-slot", "accordion-item");
     trigger.setAttribute("data-slot", "accordion-trigger");
@@ -265,11 +276,17 @@ export function initAccordion(root: HTMLElement): AccordionInstance {
       content,
       triggerId,
       contentId,
+      originalRole,
+      originalAriaLabelledBy,
+      lastOpen: undefined,
       presence,
       onClick,
       onKeyDown,
     };
     items.push(state);
+    if (!itemsByValue.has(value)) {
+      itemsByValue.set(value, state);
+    }
     if (!itemDisabled) {
       enabledOrder.push(value);
     }
@@ -293,8 +310,19 @@ export function initAccordion(root: HTMLElement): AccordionInstance {
         item.trigger.removeAttribute("aria-expanded");
         item.content.removeAttribute("data-slot");
         item.content.removeAttribute("data-state");
-        item.content.removeAttribute("role");
-        item.content.removeAttribute("aria-labelledby");
+        if (item.originalRole === null) {
+          item.content.removeAttribute("role");
+        } else {
+          item.content.setAttribute("role", item.originalRole);
+        }
+        if (item.originalAriaLabelledBy === null) {
+          item.content.removeAttribute("aria-labelledby");
+        } else {
+          item.content.setAttribute(
+            "aria-labelledby",
+            item.originalAriaLabelledBy,
+          );
+        }
         unwrapContentWrapper(item.content);
       }
       root.removeAttribute("data-slot");

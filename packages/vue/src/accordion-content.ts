@@ -4,7 +4,7 @@ import {
   h,
   inject,
   onBeforeUnmount,
-  onMounted,
+  ref,
   toRef,
   watch,
 } from "vue";
@@ -12,8 +12,10 @@ import {
   AccordionContextKey,
   AccordionItemContextKey,
 } from "./accordion-context.js";
-import { getAnimationStyle } from "@zealakit/disclosure";
-import { ensureCollapsibleStyles } from "@zealakit/disclosure";
+import {
+  ensureCollapsibleStyles,
+  getAnimationStyle,
+} from "@zealakit/disclosure";
 import { usePresence } from "./use-presence.js";
 
 export const AccordionContent = defineComponent({
@@ -57,9 +59,24 @@ export const AccordionContent = defineComponent({
       item.setContentId(undefined);
     });
 
-    onMounted(() => {
-      ensureCollapsibleStyles();
-    });
+    const contentEl = ref<HTMLElement | null>(null);
+
+    watch(
+      contentEl,
+      (el) => {
+        if (!el) {
+          ensureCollapsibleStyles();
+          return;
+        }
+        const root = el.getRootNode();
+        ensureCollapsibleStyles(
+          root.nodeType === 9 || (root.nodeType === 11 && "host" in root)
+            ? { root: root as Document | ShadowRoot }
+            : undefined,
+        );
+      },
+      { immediate: true, flush: "post" },
+    );
 
     const state = computed(() => (presence.present.value ? "open" : "closed"));
     const animationStyle = computed(() =>
@@ -74,6 +91,7 @@ export const AccordionContent = defineComponent({
       return h(
         "section",
         {
+          ref: contentEl,
           id: props.id ?? item.contentId,
           "aria-labelledby": item.triggerId,
           "data-slot": "accordion-content",

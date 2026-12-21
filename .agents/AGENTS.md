@@ -48,8 +48,17 @@ pnpm lint            # oxlint
 pnpm lint:fix        # oxlint --fix
 pnpm format          # oxfmt (write)
 pnpm format:check    # oxfmt --check (CI)
-pnpm check           # build + typecheck + test + lint + format check + animation parity
+pnpm check           # build + typecheck + test + test:step-1b + lint + format:check + check:engine-usage + check:dom-private + check:html-sinks + check:internal-leak + check:file-names + check:animation + check:size-regression + check:isolation + readme:check + test:scripts
 pnpm check:animation # no adapter keeps an animation copy; the types come from the engine (E37)
+pnpm check:engine-usage # verifies @zealakit/ui-engine peer range and usage boundaries
+pnpm check:dom-private  # verifies no private DOM helpers leak across package boundaries
+pnpm check:html-sinks   # verifies zero HTML injection sinks in src/
+pnpm check:internal-leak # verifies no @zealakit/ui-engine/internal imports
+pnpm check:file-names   # verifies kebab-case source filenames
+pnpm check:size-regression # verifies bundle size budgets
+pnpm check:isolation    # verifies package independence and zero cross-adapter imports
+pnpm test:step-1b       # hydration and SSR contract tests
+pnpm test:scripts       # unit tests for repo guard scripts
 pnpm clean           # remove build output and local tarballs
 pnpm pack:packages   # pack all five tarballs into artifacts/ (no publish)
 pnpm release:check   # full checks + tarballs (no publish)

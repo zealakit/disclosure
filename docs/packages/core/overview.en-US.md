@@ -16,7 +16,7 @@ pnpm add @zealakit/disclosure @zealakit/ui-engine
 # or: npm i / yarn add / bun add
 ```
 
-Peer dependency: `@zealakit/ui-engine` (`^1.0.0-beta.4`), used for animation timing types.
+Peer dependency: `@zealakit/ui-engine` (`^1.0.0`), used for animation timing types.
 
 ## Usage
 
@@ -41,13 +41,14 @@ const nextFocus = nextTriggerIndex("ArrowDown", 0, 3);
 
 | Export | Description |
 | --- | --- |
-| `normalizeAnimationConfig(setting?)` | Resolves a boolean or `AnimationConfig` into concrete timing defaults |
-| `getAnimationStyle(config)` | Returns CSS custom properties for `--collapsible-animation-*` |
+| `normalizeAnimationConfig(setting?)` | Resolves and sanitizes a boolean or `AnimationConfig` into concrete timing defaults |
+| `getAnimationStyle(config)` | Returns sanitized CSS custom properties for `--collapsible-animation-*` |
 | `DEFAULT_ANIMATION_DURATION`, `DEFAULT_ANIMATION_DELAY`, `DEFAULT_ANIMATION_EASING` | Default animation timing constants (`200`, `0`, `"ease-in-out"`) |
 | `isItemOpen`, `nextSingleValue`, `nextMultipleValue` | Accordion value state transitions for `"single"` and `"multiple"` modes |
 | `ACCORDION_KEYS`, `nextTriggerIndex` | APG keyboard navigation rules (`ArrowDown`, `ArrowUp`, `Home`, `End`) |
-| `resolveAnimated`, `initialPresenceState`, `nextPresenceState`, `enterFrameState`, `isExitTransitionEnd` | Framework-free mount/present state machine for height transitions |
-| `ensureCollapsibleStyles()`, `prefersReducedMotion()` | Injects the shared grid-row transition stylesheet once and checks reduced motion |
+| `resolveAnimated`, `resolveExitTimeoutMs`, `initialPresenceState`, `nextPresenceState`, `enterFrameState`, `isExitTransitionEnd`, `canFinishExit`, `exitPresenceState`, `forceMountPresenceState` | Framework-free mount/present state machine for height transitions |
+| `ensureCollapsibleStyles(options?)`, `prefersReducedMotion()`, `subscribeReducedMotion(listener)` | Injects the shared grid-row transition stylesheet once per `Document` or `ShadowRoot` (supporting `{ root, nonce }` and `<meta name="csp-nonce">`), checks reduced motion, and subscribes to reduced-motion changes |
+| `createCollapsibleController`, `toReactProps`, `getCollapsibleTriggerProps`, `getCollapsibleContentProps` | Headless collapsible controller and ARIA/DOM prop helpers (also available with `@zealakit/disclosure/attach` for direct DOM attachment) |
 
 ## License
 

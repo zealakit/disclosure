@@ -18,7 +18,7 @@ pnpm add @zealakit/disclosure @zealakit/disclosure-react @zealakit/ui-engine
 # or: npm i / yarn add / bun add
 ```
 
-Peer dependencies: `react`, `react-dom` (`^18.0.0 || ^19.0.0`), `@zealakit/disclosure`, `@zealakit/ui-engine` (`^1.0.0-beta.4`).
+Peer dependencies: `react`, `react-dom` (`^18.0.0 || ^19.0.0`), `@zealakit/disclosure`, `@zealakit/ui-engine` (`^1.0.0`).
 
 ## Collapsible
 
@@ -243,7 +243,7 @@ Animation prop ຢູ່ທີ່ Accordion root ແລະ ສືບທອດໄ
 
 ## Next.js App Router
 
-Package ນີ້**ບໍ່ໄດ້**ໃສ່ `"use client"` ມາພ້ອມ. ໃນ Next.js App Router, ໃຫ້ເພີ່ມ `"use client"` ຢູ່ດ້ານເທິງຂອງໄຟລ໌ component ຂອງທ່ານ — ຕົວຢ່າງ:
+Package ນີ້ໃສ່ `"use client"` ມາພ້ອມໃນ client entrypoints. ໃນ Next.js App Router, ໃຫ້ເພີ່ມ `"use client"` ຢູ່ດ້ານເທິງຂອງໄຟລ໌ component ຂອງທ່ານເມື່ອສົ່ງ event handlers ຫຼືໃຊ້ React hooks — ຕົວຢ່າງ:
 
 ```tsx
 // app/components/faq.tsx

@@ -4,13 +4,15 @@ import {
   h,
   inject,
   onBeforeUnmount,
-  onMounted,
+  ref,
   toRef,
   watch,
 } from "vue";
-import { getAnimationStyle } from "@zealakit/disclosure";
+import {
+  ensureCollapsibleStyles,
+  getAnimationStyle,
+} from "@zealakit/disclosure";
 import { CollapsibleContextKey } from "./collapsible-context.js";
-import { ensureCollapsibleStyles } from "@zealakit/disclosure";
 import { usePresence } from "./use-presence.js";
 
 export const CollapsibleContent = defineComponent({
@@ -53,9 +55,24 @@ export const CollapsibleContent = defineComponent({
       context.setContentId(undefined);
     });
 
-    onMounted(() => {
-      ensureCollapsibleStyles();
-    });
+    const contentEl = ref<HTMLElement | null>(null);
+
+    watch(
+      contentEl,
+      (el) => {
+        if (!el) {
+          ensureCollapsibleStyles();
+          return;
+        }
+        const root = el.getRootNode();
+        ensureCollapsibleStyles(
+          root.nodeType === 9 || (root.nodeType === 11 && "host" in root)
+            ? { root: root as Document | ShadowRoot }
+            : undefined,
+        );
+      },
+      { immediate: true, flush: "post" },
+    );
 
     const state = computed(() => (presence.present.value ? "open" : "closed"));
     const animationStyle = computed(() => getAnimationStyle(context.animation));
@@ -68,6 +85,7 @@ export const CollapsibleContent = defineComponent({
       return h(
         "div",
         {
+          ref: contentEl,
           id: props.id ?? context.contentId,
           "data-slot": "collapsible-content",
           "data-state": state.value,

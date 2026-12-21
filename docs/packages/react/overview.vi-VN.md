@@ -18,7 +18,7 @@ pnpm add @zealakit/disclosure @zealakit/disclosure-react @zealakit/ui-engine
 # or: npm i / yarn add / bun add
 ```
 
-Peer dependencies: `react`, `react-dom` (`^18.0.0 || ^19.0.0`), `@zealakit/disclosure`, `@zealakit/ui-engine` (`^1.0.0-beta.4`).
+Peer dependencies: `react`, `react-dom` (`^18.0.0 || ^19.0.0`), `@zealakit/disclosure`, `@zealakit/ui-engine` (`^1.0.0`).
 
 ## Collapsible
 
@@ -243,7 +243,7 @@ Bàn phím: Arrow Up/Down, Home, End.
 
 ## Next.js App Router
 
-Package này **không** gắn sẵn `"use client"`. Khi dùng trong Next.js App Router, thêm `"use client"` vào đầu file component của bạn — ví dụ:
+Package này đã gắn sẵn `"use client"` ở các entrypoint client. Khi dùng trong Next.js App Router, hãy thêm `"use client"` ở đầu file component của bạn nếu truyền hàm xử lý sự kiện hoặc dùng React hooks — ví dụ:
 
 ```tsx
 // app/components/faq.tsx

@@ -286,3 +286,47 @@ test("[DS-VAL-1] multiple mode appends then removes, keeping the order", () => {
   assertAttr(button("Alpha"), "aria-expanded", "true");
   assertAttr(button("Beta"), "aria-expanded", "false");
 });
+
+test("[VANILLA-SCOPE-1] createDisclosure(scope) initializes both scope and nested roots when scope matches selector", () => {
+  mount(`
+    <div id="outer" data-accordion data-animation="false" data-default-value="a">
+      <section data-accordion-item data-value="a">
+        <h3><button type="button" data-accordion-trigger>Outer</button></h3>
+        <div data-accordion-content>
+          <div id="inner" data-accordion data-animation="false">
+            <section data-accordion-item data-value="x">
+              <h3><button type="button" data-accordion-trigger>Inner</button></h3>
+              <div data-accordion-content>Inner body</div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </div>
+  `);
+  const outer = document.getElementById("outer");
+  assert.ok(outer);
+  const controller = createDisclosure(outer);
+  assertAttr(button("Outer"), "aria-expanded", "true");
+  assertAttr(button("Inner"), "aria-expanded", "false");
+  click(button("Inner"));
+  assertAttr(button("Inner"), "aria-expanded", "true");
+  controller.destroy();
+});
+
+test("[VANILLA-DESTROY-1] destroy() restores author-authored role and aria-labelledby", () => {
+  mount(`
+    <div data-accordion data-animation="false" data-default-value="a">
+      <section data-accordion-item data-value="a">
+        <h3><button type="button" data-accordion-trigger>Alpha</button></h3>
+        <div id="panel-a" data-accordion-content role="group" aria-labelledby="custom-heading">Alpha body</div>
+      </section>
+    </div>
+  `);
+  const controller = createDisclosure();
+  const panel = document.getElementById("panel-a");
+  assert.ok(panel);
+  assert.equal(panel.getAttribute("role"), "region");
+  controller.destroy();
+  assert.equal(panel.getAttribute("role"), "group");
+  assert.equal(panel.getAttribute("aria-labelledby"), "custom-heading");
+});

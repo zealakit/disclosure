@@ -14,8 +14,8 @@ export type DisclosureController = {
    */
   destroy: () => void;
   /**
-   * Destroy current instances and re-scan the root for markup.
-   * Use after dynamically inserting disclosure/accordion HTML.
+   * Prune disconnected roots and initialize any newly inserted disclosure or
+   * accordion markup under the root without tearing down connected instances.
    */
   refresh: () => void;
 };
@@ -45,12 +45,19 @@ function depthOf(element: Element): number {
 }
 
 function collectRoots(scope: ParentNode, selector: string): HTMLElement[] {
-  const roots =
-    scope instanceof Element && scope.matches(selector)
-      ? [scope as HTMLElement]
-      : Array.from(scope.querySelectorAll<HTMLElement>(selector));
+  const roots: HTMLElement[] = [];
+  if (scope instanceof Element && scope.matches(selector)) {
+    roots.push(scope as HTMLElement);
+  }
+  for (const el of scope.querySelectorAll<HTMLElement>(selector)) {
+    roots.push(el);
+  }
+  const depths = new Map<HTMLElement, number>();
+  for (const el of roots) {
+    depths.set(el, depthOf(el));
+  }
   // Deepest first so nested instances can detach before ancestors do.
-  return roots.sort((a, b) => depthOf(b) - depthOf(a));
+  return roots.sort((a, b) => (depths.get(b) ?? 0) - (depths.get(a) ?? 0));
 }
 
 function bindScope(scope: ParentNode): {

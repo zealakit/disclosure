@@ -1,4 +1,6 @@
 const STYLE_ID = "zealakit-collapsible-styles";
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+const injectedStyles = new WeakMap<Document | ShadowRoot, HTMLStyleElement>();
 
 const STYLES = `
 [data-slot="collapsible-content"][data-animated],
@@ -46,12 +48,17 @@ export function ensureCollapsibleStyles(
     return;
   }
   const root = options?.root ?? document;
+  const cached = injectedStyles.get(root);
+  if (cached?.isConnected) {
+    return;
+  }
   const ownerDoc = "head" in root ? root : (root.ownerDocument ?? document);
   const existing =
     typeof (root as Document).getElementById === "function"
       ? (root as Document).getElementById(STYLE_ID)
       : (root as ShadowRoot).querySelector(`#${STYLE_ID}`);
   if (existing) {
+    injectedStyles.set(root, existing as HTMLStyleElement);
     return;
   }
   const style = ownerDoc.createElement("style");
@@ -69,6 +76,7 @@ export function ensureCollapsibleStyles(
   } else {
     root.appendChild(style);
   }
+  injectedStyles.set(root, style);
 }
 
 export function prefersReducedMotion(): boolean {
@@ -78,5 +86,33 @@ export function prefersReducedMotion(): boolean {
   ) {
     return false;
   }
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+/**
+ * Subscribe to OS `prefers-reduced-motion: reduce` changes on the client.
+ * Safe to call in SSR (returns a no-op unsubscribe without touching `window`).
+ */
+export function subscribeReducedMotion(
+  listener: (reduced: boolean) => void,
+): () => void {
+  if (
+    typeof window === "undefined" ||
+    typeof window.matchMedia !== "function"
+  ) {
+    return () => {};
+  }
+  const mql = window.matchMedia(REDUCED_MOTION_QUERY);
+  const onChange = (event: MediaQueryListEvent) => {
+    listener(event.matches);
+  };
+  if (typeof mql.addEventListener === "function") {
+    mql.addEventListener("change", onChange);
+    return () => mql.removeEventListener("change", onChange);
+  }
+  if (typeof mql.addListener === "function") {
+    mql.addListener(onChange);
+    return () => mql.removeListener(onChange);
+  }
+  return () => {};
 }

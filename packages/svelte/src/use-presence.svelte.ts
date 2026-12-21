@@ -6,8 +6,10 @@ import {
   initialPresenceState,
   isExitTransitionEnd,
   nextPresenceState,
+  prefersReducedMotion,
   resolveAnimated,
   resolveExitTimeoutMs,
+  subscribeReducedMotion,
   type PresenceState,
 } from "@zealakit/disclosure";
 
@@ -31,15 +33,24 @@ export type Presence = {
  * close animation runs. Must be called during component initialisation.
  *
  * The rules live in `@zealakit/disclosure`; this is the Svelte state
- * container plus its frame scheduling (07-2 Step 2).
+ * container plus its frame scheduling.
  */
 export function createPresence(options: PresenceOptions): Presence {
   const isOpen = () => options.open();
   const isForceMount = () => options.forceMount?.() ?? false;
+  let reducedMotion = $state(false);
+
+  $effect(() => {
+    reducedMotion = prefersReducedMotion();
+    return subscribeReducedMotion((matches) => {
+      reducedMotion = matches;
+    });
+  });
+
   const shouldAnimate = () =>
     resolveAnimated(
       options.animated?.() ?? true,
-      undefined,
+      reducedMotion,
       options.duration?.(),
     );
 

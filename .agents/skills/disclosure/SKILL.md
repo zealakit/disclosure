@@ -45,7 +45,7 @@ docs/ (9-locale overviews + package docs) -> product documentation
 | Path | Publish name | Notes |
 | --- | --- | --- |
 | `packages/core/` | `@zealakit/disclosure` | Framework-free core rules; peer dependency of all adapters |
-| `packages/react/` | `@zealakit/disclosure-react` | No `"use client"` in the package — apps add it. Peers: React `^18.0.0 \|\| ^19.0.0` |
+| `packages/react/` | `@zealakit/disclosure-react` | Ships `"use client"` on client entrypoints. Peers: React `^18.0.0 \|\| ^19.0.0` |
 | `packages/vue/` | `@zealakit/disclosure-vue` | Vue `^3.5.0` |
 | `packages/svelte/` | `@zealakit/disclosure-svelte` | Svelte `^5.20.0` |
 | `packages/vanilla/` | `@zealakit/disclosure-vanilla` | Declarative `data-*` + `createDisclosure()`; ESM only; no framework peers |
@@ -67,7 +67,7 @@ disclosure/
 ├── .cursor      -> .agents
 ├── assets/images/                 # README cover image
 ├── examples/                      # react, vue, svelte, vanilla, nextjs
-├── packages/{react,vue,svelte,vanilla}/   # src/ + tests/ + generated dist/
+├── packages/{core,react,vue,svelte,vanilla}/ # src/ + tests/ + generated dist/
 ├── monitor/                       # local dependency dashboard
 ├── plans/                         # proposals, not docs
 ├── scripts/                       # npm-publish, pack-packages, check-readmes, check-animation-parity
@@ -110,7 +110,7 @@ tests/               # setup.ts, support/dom.ts, *.test.ts (React: createElement
 
 ### Framework notes
 
-- **React:** context + compound parts; presence via `use-presence.ts`; Strict Mode-safe effects. The package ships without `"use client"`.
+- **React:** context + compound parts; presence via `use-presence.ts`; Strict Mode-safe effects. The package ships `"use client"` on its client entrypoints.
 - **Vue:** Vue 3.5+; `defineComponent` + `h()` in `.ts` (no SFCs); typed `emits`; `watch` with `flush: "post"` in presence; `provide`/`inject` contexts.
 - **Svelte:** Svelte 5 runes; `createPresence` in `use-presence.svelte.ts`; built with `svelte-package`; tests compile `.svelte` fixtures (and `*.svelte.js` modules) through `registerHooks` in `tests/setup.ts`.
 - **Vanilla:** `createDisclosure(root?)`, `refresh()` / `destroy()`; closed content detaches through a placeholder comment; `destroy()` restores author markup.

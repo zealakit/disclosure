@@ -16,7 +16,7 @@ pnpm add @zealakit/disclosure @zealakit/ui-engine
 # or: npm i / yarn add / bun add
 ```
 
-Peer dependency：`@zealakit/ui-engine`（`^1.0.0-beta.4`），用于动画时序类型。
+Peer dependency：`@zealakit/ui-engine`（`^1.0.0`），用于动画时序类型。
 
 ## Usage
 
@@ -41,13 +41,14 @@ const nextFocus = nextTriggerIndex("ArrowDown", 0, 3);
 
 | 导出 | 说明 |
 | --- | --- |
-| `normalizeAnimationConfig(setting?)` | 将布尔值或 `AnimationConfig` 解析为具体的默认时序配置 |
-| `getAnimationStyle(config)` | 返回 `--collapsible-animation-*` CSS 自定义属性 |
+| `normalizeAnimationConfig(setting?)` | 将布尔值或 `AnimationConfig` 解析并净化为具体的默认时序配置 |
+| `getAnimationStyle(config)` | 返回净化后的 `--collapsible-animation-*` CSS 自定义属性 |
 | `DEFAULT_ANIMATION_DURATION`, `DEFAULT_ANIMATION_DELAY`, `DEFAULT_ANIMATION_EASING` | 默认动画时序常量（`200`、`0`、`"ease-in-out"`） |
 | `isItemOpen`, `nextSingleValue`, `nextMultipleValue` | `"single"` 和 `"multiple"` 模式的手风琴值状态转换 |
 | `ACCORDION_KEYS`, `nextTriggerIndex` | APG 键盘导航规则（`ArrowDown`、`ArrowUp`、`Home`、`End`） |
-| `resolveAnimated`, `initialPresenceState`, `nextPresenceState`, `enterFrameState`, `isExitTransitionEnd` | 用于高度过渡的无框架挂载/存在状态机 |
-| `ensureCollapsibleStyles()`, `prefersReducedMotion()` | 注入一次共享的 grid-row 过渡样式表并检查减少动画偏好 |
+| `resolveAnimated`, `resolveExitTimeoutMs`, `initialPresenceState`, `nextPresenceState`, `enterFrameState`, `isExitTransitionEnd`, `canFinishExit`, `exitPresenceState`, `forceMountPresenceState` | 用于高度过渡的无框架挂载/存在状态机 |
+| `ensureCollapsibleStyles(options?)`, `prefersReducedMotion()`, `subscribeReducedMotion(listener)` | 为每个 `Document` 或 `ShadowRoot` 注入一次共享的 grid-row 过渡样式表（支持 `{ root, nonce }` 和 `<meta name="csp-nonce">`），检查减少动画偏好并订阅其变化 |
+| `createCollapsibleController`, `toReactProps`, `getCollapsibleTriggerProps`, `getCollapsibleContentProps` | 无头折叠控制器及 ARIA/DOM 属性辅助函数（也可配合 `@zealakit/disclosure/attach` 直接附加到 DOM） |
 
 ## License
 

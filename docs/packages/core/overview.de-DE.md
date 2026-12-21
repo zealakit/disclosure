@@ -16,7 +16,7 @@ pnpm add @zealakit/disclosure @zealakit/ui-engine
 # or: npm i / yarn add / bun add
 ```
 
-Peer dependency: `@zealakit/ui-engine` (`^1.0.0-beta.4`), verwendet für Animations-Timing-Typen.
+Peer dependency: `@zealakit/ui-engine` (`^1.0.0`), verwendet für Animations-Timing-Typen.
 
 ## Usage
 
@@ -41,13 +41,14 @@ const nextFocus = nextTriggerIndex("ArrowDown", 0, 3);
 
 | Export | Beschreibung |
 | --- | --- |
-| `normalizeAnimationConfig(setting?)` | Löst ein boolean oder `AnimationConfig` in konkrete Standard-Timing-Werte auf |
-| `getAnimationStyle(config)` | Gibt CSS Custom Properties für `--collapsible-animation-*` zurück |
+| `normalizeAnimationConfig(setting?)` | Löst ein boolean oder `AnimationConfig` auf und bereinigt es in konkrete Standard-Timing-Werte |
+| `getAnimationStyle(config)` | Gibt bereinigte CSS Custom Properties für `--collapsible-animation-*` zurück |
 | `DEFAULT_ANIMATION_DURATION`, `DEFAULT_ANIMATION_DELAY`, `DEFAULT_ANIMATION_EASING` | Standardkonstanten für Animations-Timing (`200`, `0`, `"ease-in-out"`) |
 | `isItemOpen`, `nextSingleValue`, `nextMultipleValue` | Zustandsübergänge für Accordion-Werte im `"single"`- und `"multiple"`-Modus |
 | `ACCORDION_KEYS`, `nextTriggerIndex` | APG-Tastaturnavigationsregeln (`ArrowDown`, `ArrowUp`, `Home`, `End`) |
-| `resolveAnimated`, `initialPresenceState`, `nextPresenceState`, `enterFrameState`, `isExitTransitionEnd` | Framework-unabhängige Mount-/Presence-Zustandsmaschine für Höhenübergänge |
-| `ensureCollapsibleStyles()`, `prefersReducedMotion()` | Injiziert das gemeinsame Grid-Row-Transition-Stylesheet einmalig und prüft Reduced Motion |
+| `resolveAnimated`, `resolveExitTimeoutMs`, `initialPresenceState`, `nextPresenceState`, `enterFrameState`, `isExitTransitionEnd`, `canFinishExit`, `exitPresenceState`, `forceMountPresenceState` | Framework-unabhängige Mount-/Presence-Zustandsmaschine für Höhenübergänge |
+| `ensureCollapsibleStyles(options?)`, `prefersReducedMotion()`, `subscribeReducedMotion(listener)` | Injiziert das gemeinsame Grid-Row-Transition-Stylesheet einmalig pro `Document` oder `ShadowRoot` (mit Unterstützung für `{ root, nonce }` und `<meta name="csp-nonce">`), prüft Reduced Motion und abonniert Änderungen |
+| `createCollapsibleController`, `toReactProps`, `getCollapsibleTriggerProps`, `getCollapsibleContentProps` | Headless-Collapsible-Controller und ARIA/DOM-Prop-Helfer (auch mit `@zealakit/disclosure/attach` zur direkten DOM-Anbindung verfügbar) |
 
 ## License
 

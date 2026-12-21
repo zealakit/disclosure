@@ -18,7 +18,7 @@ pnpm add @zealakit/disclosure @zealakit/disclosure-react @zealakit/ui-engine
 # or: npm i / yarn add / bun add
 ```
 
-Peer dependencies：`react`、`react-dom`（≥ 18）、`@zealakit/disclosure`、`@zealakit/ui-engine`（`^1.0.0-beta.4`）。
+Peer dependencies：`react`、`react-dom`（≥ 18）、`@zealakit/disclosure`、`@zealakit/ui-engine`（`^1.0.0`）。
 
 ## Collapsible
 
@@ -243,7 +243,7 @@ import {
 
 ## Next.js App Router
 
-此包**没有**内置 `"use client"`。在 Next.js App Router 中使用时，请在你的组件文件顶部添加 `"use client"` — 例如：
+此包已在客户端入口内置 `"use client"`。在 Next.js App Router 中使用时，如果你的组件传递事件回调或使用 React hooks，请在组件文件顶部添加 `"use client"` — 例如：
 
 ```tsx
 // app/components/faq.tsx

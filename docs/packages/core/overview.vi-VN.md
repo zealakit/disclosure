@@ -16,7 +16,7 @@ pnpm add @zealakit/disclosure @zealakit/ui-engine
 # or: npm i / yarn add / bun add
 ```
 
-Peer dependency: `@zealakit/ui-engine` (`^1.0.0-beta.4`), dùng cho các kiểu thời gian animation.
+Peer dependency: `@zealakit/ui-engine` (`^1.0.0`), dùng cho các kiểu thời gian animation.
 
 ## Usage
 
@@ -41,13 +41,14 @@ const nextFocus = nextTriggerIndex("ArrowDown", 0, 3);
 
 | Export | Mô tả |
 | --- | --- |
-| `normalizeAnimationConfig(setting?)` | Chuẩn hóa boolean hoặc `AnimationConfig` thành cấu hình thời gian mặc định cụ thể |
-| `getAnimationStyle(config)` | Trả về các biến CSS `--collapsible-animation-*` |
+| `normalizeAnimationConfig(setting?)` | Chuẩn hóa và làm sạch boolean hoặc `AnimationConfig` thành cấu hình thời gian mặc định cụ thể |
+| `getAnimationStyle(config)` | Trả về các biến CSS đã làm sạch cho `--collapsible-animation-*` |
 | `DEFAULT_ANIMATION_DURATION`, `DEFAULT_ANIMATION_DELAY`, `DEFAULT_ANIMATION_EASING` | Các hằng số thời gian animation mặc định (`200`, `0`, `"ease-in-out"`) |
 | `isItemOpen`, `nextSingleValue`, `nextMultipleValue` | Chuyển đổi trạng thái giá trị accordion cho chế độ `"single"` và `"multiple"` |
 | `ACCORDION_KEYS`, `nextTriggerIndex` | Quy tắc điều hướng bàn phím APG (`ArrowDown`, `ArrowUp`, `Home`, `End`) |
-| `resolveAnimated`, `initialPresenceState`, `nextPresenceState`, `enterFrameState`, `isExitTransitionEnd` | Máy trạng thái mount/present không phụ thuộc framework cho hiệu ứng chuyển tiếp chiều cao |
-| `ensureCollapsibleStyles()`, `prefersReducedMotion()` | Tiêm stylesheet chuyển tiếp grid-row dùng chung một lần và kiểm tra reduced motion |
+| `resolveAnimated`, `resolveExitTimeoutMs`, `initialPresenceState`, `nextPresenceState`, `enterFrameState`, `isExitTransitionEnd`, `canFinishExit`, `exitPresenceState`, `forceMountPresenceState` | Máy trạng thái mount/present không phụ thuộc framework cho hiệu ứng chuyển tiếp chiều cao |
+| `ensureCollapsibleStyles(options?)`, `prefersReducedMotion()`, `subscribeReducedMotion(listener)` | Tiêm stylesheet chuyển tiếp grid-row dùng chung một lần cho mỗi `Document` hoặc `ShadowRoot` (hỗ trợ `{ root, nonce }` và `<meta name="csp-nonce">`), kiểm tra reduced motion và đăng ký lắng nghe thay đổi reduced-motion |
+| `createCollapsibleController`, `toReactProps`, `getCollapsibleTriggerProps`, `getCollapsibleContentProps` | Controller collapsible headless và các hàm trợ giúp prop ARIA/DOM (cũng khả dụng cùng `@zealakit/disclosure/attach` để gắn trực tiếp vào DOM) |
 
 ## License
 
